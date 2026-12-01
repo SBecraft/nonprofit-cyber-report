@@ -239,7 +239,7 @@
           '<span class="lib-cat">' + esc(item.category) + "</span>" +
           '<span class="lib-impact">' + esc(item.businessImpact) + "</span>" +
           '<span class="lib-refs">NIST CSF 2.0: ' + esc(item.nist.join(", ")) +
-            (item.cis.length ? " &middot; CIS v8: " + esc(item.cis.join(", ")) : "") + "</span>" +
+            (item.cis.length ? " &middot; CIS v8.1: " + esc(item.cis.join(", ")) : "") + "</span>" +
         "</span></label>";
     }).join("");
     $("library-list").innerHTML = html;
@@ -487,7 +487,7 @@
       (accepted ? "<section><h2>Risks formally accepted</h2><p>The following risks have been accepted rather than remediated. Acceptance should be reviewed annually.</p><ul>" + accepted + "</ul></section>" : "") +
 
       '<section class="rep-appendix"><h2>Appendix: full risk register &amp; framework mapping</h2>' +
-        '<table class="rep-table rep-small"><thead><tr><th>Issue</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8</th></tr></thead><tbody>' +
+        '<table class="rep-table rep-small"><thead><tr><th>Issue</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8.1</th></tr></thead><tbody>' +
         (appendix || '<tr><td colspan="6">No risks recorded.</td></tr>') + "</tbody></table>" +
         '<p class="rep-note">Scoring: Likelihood (1&ndash;5) &times; Impact (1&ndash;5). Critical 20&ndash;25 &middot; High 12&ndash;19 &middot; Medium 6&ndash;11 &middot; Low 1&ndash;5. ' +
         "Ratings are indicative, based on management self-assessment, and are not an audit opinion.</p>" +
@@ -549,7 +549,7 @@
     s.organization = {
       name: "Riverside Community Food Bank",
       sector: "Human services nonprofit (fictional)",
-      preparedBy: "GRC Intern, IT & Risk Committee",
+      preparedBy: "IT & Risk Committee",
       reportingPeriod: "Q4 2026"
     };
     const plan = [

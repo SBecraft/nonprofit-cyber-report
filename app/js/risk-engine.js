@@ -45,7 +45,7 @@
 
   /* ------------------------------------------------------------------ */
   /* Issue library: technical finding -> business language               */
-  /* Framework references: NIST CSF 2.0 and CIS Controls v8.             */
+  /* Framework references: NIST CSF 2.0 and CIS Controls v8.1.           */
   /* ------------------------------------------------------------------ */
 
   const ISSUE_LIBRARY = [

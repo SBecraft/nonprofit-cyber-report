@@ -49,7 +49,7 @@ Score = likelihood × impact. Bands: Critical 20–25, High 12–19, Medium 6–
 - `businessImpact`: one or two sentences, plain English, consequences for mission/donors/money/reputation. No jargon or acronyms without explanation.
 - `boardQuestion`: a question a director could ask management verbatim.
 - `recommendation`: concrete, budget-aware for small nonprofits.
-- Framework IDs: NIST CSF 2.0 format `XX.YY-NN` (tests check this); CIS Controls v8 safeguard numbers.
+- Framework IDs: NIST CSF 2.0 format `XX.YY-NN` (tests check this); CIS Controls v8.1 safeguard numbers.
 
 ## Commands
 

@@ -10,12 +10,12 @@ THIRD-PARTY MATERIAL
 This project references the following third-party material:
 
 Framework references
-  CIS Critical Security Controls v8, © Center for Internet Security,
+  CIS Critical Security Controls v8.1, © Center for Internet Security,
   licensed under CC BY-NC-ND 4.0. Safeguard numbers are cited for reference only.
   NIST Cybersecurity Framework 2.0, a U.S. government work in the public domain.
 
 FRAMEWORKS
-This software maps the issues in its library to the CIS Controls v8, from the
+This software maps the issues in its library to the CIS Controls v8.1, from the
 Center for Internet Security, and the NIST Cybersecurity Framework 2.0, from the
 U.S. National Institute of Standards and Technology.
 Those names belong to their owners.

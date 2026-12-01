@@ -61,7 +61,7 @@ Defaults are starting points. The register lets the assessor adjust both values 
 Each library issue maps to:
 
 - **NIST Cybersecurity Framework (CSF) 2.0** subcategories (e.g. `PR.AA-03`). CSF 2.0 added the **Govern** function, which is where board oversight sits (`GV.OV`, `GV.RR`).
-- **CIS Critical Security Controls v8** safeguards (e.g. `6.3`). Most library items fall in Implementation Group 1 (IG1), the baseline recommended for small organizations.
+- **CIS Critical Security Controls v8.1** safeguards (e.g. `6.3`). Most library items fall in Implementation Group 1 (IG1), the baseline recommended for small organizations.
 
 Mappings are for orientation and audit trail; verify against the current published frameworks before formal use.
 

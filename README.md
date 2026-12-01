@@ -47,6 +47,7 @@ There is **no backend server**. Everything runs in the browser.
 | No silent storage | Browser storage (localStorage) is **opt-in** and can be cleared in one click |
 | Untrusted input handled safely | Imported JSON is validated, size-limited and sanitized; all user text is HTML-escaped before rendering |
 | Exports flagged as sensitive | The UI reminds users that exported assessments describe weaknesses and should be stored securely |
+| Code checked automatically | GitHub CodeQL code scanning on every change, secret scanning with push protection, Dependabot alerts (including malware alerts), and private vulnerability reporting (see [`SECURITY.md`](SECURITY.md)) |
 
 ## Quick start
 
@@ -100,6 +101,7 @@ nonprofit-cyber-report/
 │       ├── risk-engine.js      # Pure logic: issue library, scoring, validation (testable in Node)
 │       └── app.js              # UI: tabs, forms, register, dashboard, report
 ├── coming-soon/                # Placeholder page for the website until the app is published
+├── .github/ISSUE_TEMPLATE/     # Forms for reporting a problem or suggesting an improvement
 ├── assets/
 │   ├── methodology.md          # Risk scales, mappings, limitations
 │   ├── board-report.png        # README picture: top of the sample Board report

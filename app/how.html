@@ -178,8 +178,17 @@
       <li><strong>No access to your devices.</strong> Your browser is told the site never uses your camera, microphone, location, payment details or USB devices.</li>
       <li><strong>Kept apart from other sites.</strong> Other websites' windows can't reach into the Nonprofit Cyber Report tab, and no site you go to from Nonprofit Cyber Report is told where you came from.</li>
     </ul>
+    <h3>How the code is checked</h3>
+    <p>The source code is kept on GitHub, which checks it automatically:</p>
+    <ul>
+      <li><strong>Code scanning.</strong> Every change is scanned by GitHub's CodeQL for common security mistakes, such as text that could run as a script.</li>
+      <li><strong>Secret scanning.</strong> GitHub looks for passwords and access keys in the code and blocks any change that contains one.</li>
+      <li><strong>Outside packages.</strong> The app uses none. Dependabot is turned on, so if one were ever added, GitHub would warn if it had known security problems or had been reported as malicious (deliberately harmful).</li>
+      <li><strong>Private reporting.</strong> Security problems can be reported privately through GitHub (see <a href="#report">Report a security flaw in the app</a>).</li>
+    </ul>
     <h3>Testing</h3>
     <p>Automated tests check the scoring rules, the rating bands, the import checks and the protection against scripts in typed text. They run with <code>npm test</code> and need no extra software beyond Node.js.</p>
+    <p><strong>Code scan (November 30, 2026).</strong> CodeQL checked the app's code against 87 security rules. It raised two alerts, both about how the app makes the internal ID that tells risk-register rows apart. That ID is never used to protect anything, so both were reviewed and closed as false alarms. No other problems were found.</p>
     <p><strong>Website security settings (November 30, 2026).</strong> On a test computer, the app was served with the website's security settings and every tab was used with the sample assessment loaded. The browser blocked nothing the app needs and reported no security-policy problems.</p>
     <p class="note"><b>Using a downloaded copy?</b> If you open Nonprofit Cyber Report from your own computer instead of the website, the host's settings don't apply, because the web host sends them. The page's own security policy still applies, so the app still never sends anything over the internet and runs only its own scripts, but it could be shown inside another page.</p>
   </section>
@@ -239,9 +248,8 @@
     <code class="url">https://github.com/SBecraft/nonprofit-cyber-report/releases</code>
 
     <h3 id="problem">Report a problem</h3>
-    <p>Found something that doesn't work, or wording that's unclear? Copy this address into your browser to report it on GitHub. You'll need a free GitHub account. On GitHub, reports are called "issues," so click "New issue."</p>
+    <p>Found something that doesn't work, or wording that's unclear? Copy this address into your browser to report it on GitHub. You'll need a free GitHub account. On GitHub, reports are called "issues," so click "New issue," then choose "Report a problem" or "Suggest an improvement." A short form asks for the details.</p>
     <code class="url">https://github.com/SBecraft/nonprofit-cyber-report/issues</code>
-    <p>Describe what you clicked and what happened.</p>
     <p class="note"><b>Important:</b> Please don't include your organization's real assessment or report. Use the sample nonprofit or made-up data.</p>
 
     <h3 id="report">Report a security flaw in the app</h3>

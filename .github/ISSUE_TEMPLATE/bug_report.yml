@@ -1,0 +1,59 @@
+name: Report a problem
+description: Something doesn't work, looks wrong, or is hard to understand.
+title: "[Problem] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report this.
+
+        **Found a security problem?** Please don't report it here, because issues are public. Use the repository's **Security** tab and choose **Report a vulnerability** instead (see SECURITY.md).
+
+        **Please don't paste or attach a real organization's assessment.** Assessment files describe security weaknesses. Use the sample nonprofit or made-up details.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe what went wrong, and what you expected to happen instead.
+      placeholder: When I click "Print / Save as PDF", the heat map is missing from the preview.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      description: The clicks, the tab, and anything you typed. Starting from "Load sample nonprofit" helps.
+      placeholder: |
+        1. Open the app and click "Load sample nonprofit"
+        2. Go to the "05 Board report" tab
+        3. Click "Print / Save as PDF"
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where were you using it?
+      options:
+        - On the website
+        - A copy opened from my computer (index.html)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: For example "Chrome 131 on Windows 11" or "Safari on iPad".
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown at the bottom of the app, for example "Version 1.0.0".
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots help. Please check they show no real organization's information.

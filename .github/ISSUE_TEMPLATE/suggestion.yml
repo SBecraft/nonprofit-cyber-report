@@ -1,0 +1,41 @@
+name: Suggest an improvement
+description: An idea, clearer wording, or an issue to add to the library.
+title: "[Suggestion] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping make the report more useful to nonprofit boards.
+
+        **Please don't include details of a real organization's security weaknesses.** Describe the idea in general terms.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of suggestion is it?
+      options:
+        - A new issue for the library
+        - Clearer wording (in the app, the report, or the help page)
+        - A change to how risks are rated
+        - A new feature
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your suggestion
+      description: What would you like to see, and who would it help (board directors, staff preparing the report, others)?
+    validations:
+      required: true
+  - type: textarea
+    id: library
+    attributes:
+      label: For a new library issue (optional)
+      description: Any of these help. Plain English is best; framework references are welcome but not needed.
+      placeholder: |
+        Technical finding:
+        What it means for the organization:
+        A question a director could ask:
+        Suggested fix for a small nonprofit:
+        NIST CSF 2.0 / CIS Controls v8.1 references:

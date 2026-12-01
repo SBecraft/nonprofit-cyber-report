@@ -1,0 +1,12 @@
+{
+  "name": "nonprofit-cyber-report",
+  "version": "1.0.0",
+  "description": "Browser-only dashboard that converts technical cybersecurity issues into board-level business risk and generates a Board Risk Report.",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/risk-engine.test.js",
+    "serve": "python3 -m http.server 8000 --directory app"
+  },
+  "engines": { "node": ">=18" },
+  "license": "SEE LICENSE IN LICENSE"
+}

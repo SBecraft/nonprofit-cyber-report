@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Same policy as index.html: no network requests, no inline scripts or styles. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="How Nonprofit Cyber Report works: how risks are scored, its NIST CSF 2.0 and CIS Controls v8 mappings, privacy (nothing sent online, storage only if you turn it on), printing and sharing the board report, and security.">
+  <title>How Nonprofit Cyber Report Works</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- Structure mirrors how.html in the Nonprofit Policy Builder. Keep facts here in step with the app. -->
+<main class="how">
+  <div class="eyebrow">Nonprofit Cyber Report · Help</div>
+  <h1 id="top" tabindex="-1">How this app works</h1>
+  <p class="lede">How risks are scored, what the framework labels mean, what happens to your assessment, and how the app is protected.</p>
+  <p class="back">If you opened this from Nonprofit Cyber Report, close this tab to get back to your assessment. <a href="index.html">Go to Nonprofit Cyber Report</a></p>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#scoring">How risks are scored</a>
+    <a href="#frameworks">Framework mappings</a>
+    <a href="#privacy">Your assessment and privacy</a>
+    <a href="#printing">Printing and sharing the report</a>
+    <a href="#devices">Devices and accessibility</a>
+    <a href="#security">Security</a>
+    <a href="#terms">Terms of Use</a>
+    <a href="#license">License</a>
+    <a href="#links">Source code, updates and reporting</a>
+    <a href="#about">Who maintains this</a>
+  </nav>
+
+  <section id="scoring">
+    <h2>How risks are scored</h2>
+    <p>Nonprofit Cyber Report turns technical security findings into business risk a board can act on. You work through five steps, shown as numbered tabs:</p>
+    <ol>
+      <li><strong>Organization.</strong> Enter the details that appear on the cover of the board report.</li>
+      <li><strong>Assess.</strong> Tick the issues that apply from a library of 14 common nonprofit findings, or add your own. Each library issue is already written in plain language, with a question a director can ask and a recommendation sized for a small nonprofit.</li>
+      <li><strong>Risk register.</strong> Adjust likelihood and impact for your organization, and record an owner, a target date and a status for each risk.</li>
+      <li><strong>Dashboard.</strong> See the overall risk posture, counts by rating and a heat map.</li>
+      <li><strong>Board report.</strong> Print it, save it as a PDF or download it for the board packet.</li>
+    </ol>
+
+    <h3>Score = likelihood × impact</h3>
+    <p>Each risk gets a likelihood and an impact from 1 to 5. Multiplying them gives a score from 1 to 25, and the score sets the rating.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Rating</th><th>Score</th><th>What the board should do</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-critical">Critical</span></td><td>20–25</td><td>Requires board attention now</td></tr>
+        <tr><td><span class="badge badge-high">High</span></td><td>12–19</td><td>Board should track until resolved</td></tr>
+        <tr><td><span class="badge badge-medium">Medium</span></td><td>6–11</td><td>Management handles; report progress</td></tr>
+        <tr><td><span class="badge badge-low">Low</span></td><td>1–5</td><td>Accept or monitor</td></tr>
+      </tbody>
+    </table></div>
+    <p>The <strong>overall risk posture</strong> is the rating of the highest open risk. Risks marked <strong>Mitigated</strong> drop out of the posture, the counts and the board summary. Risks marked <strong>Accepted</strong> stay in, and the report lists them separately so the board can review the decision.</p>
+
+    <h3>The likelihood and impact scales</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Level</th><th>Likelihood</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr><td>5</td><td><strong>Almost certain.</strong> Expected to happen, or already happening</td><td><strong>Severe.</strong> Mission cannot be delivered; lasting reputational or financial harm</td></tr>
+        <tr><td>4</td><td><strong>Likely.</strong> More likely than not this year</td><td><strong>Major.</strong> Weeks of disruption; public notice; regulatory or grant exposure</td></tr>
+        <tr><td>3</td><td><strong>Possible.</strong> Reasonable chance it happens this year</td><td><strong>Moderate.</strong> Days of disruption; some donor or client notice; moderate cost</td></tr>
+        <tr><td>2</td><td><strong>Unlikely.</strong> Could happen, but not expected this year</td><td><strong>Minor.</strong> Short disruption; small cost; internal only</td></tr>
+        <tr><td>1</td><td><strong>Rare.</strong> Unlikely to happen in the next few years</td><td><strong>Minimal.</strong> Minor inconvenience; no effect on mission or donors</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><b>Self-assessment, not an audit.</b> The ratings are only as good as the answers behind them. They are indicative, based on your organization's own assessment, and should be validated by qualified professionals.</p>
+  </section>
+
+  <section id="frameworks">
+    <h2>Framework mappings</h2>
+    <p>Each issue in the library is labelled with the parts of two security frameworks it relates to. This lets your board, a funder, an insurer or an auditor see that the findings follow recognized standards, not just someone's opinion. The labels appear on the Assess tab and in the appendix of the board report.</p>
+
+    <h3>NIST Cybersecurity Framework 2.0</h3>
+    <p>From the U.S. National Institute of Standards and Technology, it sorts security work into six functions: <strong>Govern, Identify, Protect, Detect, Respond and Recover</strong>. A label like <code>PR.AA-03</code> means the Protect function, the Identity Management, Authentication and Access Control category, outcome 3.</p>
+
+    <h3>CIS Critical Security Controls v8</h3>
+    <p>From the Center for Internet Security, they are 18 groups of practical security steps, listed in priority order and broken into numbered safeguards. A label like <code>6.3</code> means safeguard 3 of CIS Control 6, Access Control Management.</p>
+
+    <h3>Which issue maps to what</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Issue</th><th>Default rating</th><th>NIST CSF 2.0</th><th>CIS v8</th></tr></thead>
+      <tbody>
+        <tr><td>No multi-factor authentication (MFA)</td><td>High</td><td>PR.AA-03</td><td>6.3, 6.5</td></tr>
+        <tr><td>No tested, offline backups</td><td>Critical</td><td>PR.DS-11, RC.RP-03</td><td>11.2, 11.4, 11.5</td></tr>
+        <tr><td>No security awareness training</td><td>Medium</td><td>PR.AT-01</td><td>14.1, 14.2</td></tr>
+        <tr><td>Systems not kept up to date</td><td>High</td><td>ID.RA-01, PR.PS-02</td><td>7.3, 7.4</td></tr>
+        <tr><td>Unsupported (end-of-life) software in use</td><td>High</td><td>ID.AM-02, PR.PS-02</td><td>2.2</td></tr>
+        <tr><td>No incident response plan</td><td>High</td><td>ID.IM-04, RS.MA-01</td><td>17.1, 17.4</td></tr>
+        <tr><td>Shared or excessive admin accounts</td><td>High</td><td>PR.AA-05</td><td>5.1, 5.4</td></tr>
+        <tr><td>Former staff and volunteer accounts still active</td><td>Medium</td><td>PR.AA-01</td><td>5.3, 6.2</td></tr>
+        <tr><td>No endpoint protection on devices</td><td>High</td><td>DE.CM-09</td><td>10.1</td></tr>
+        <tr><td>Sensitive data not inventoried or encrypted</td><td>High</td><td>ID.AM-07, PR.DS-01</td><td>3.2, 3.6</td></tr>
+        <tr><td>Vendors not reviewed for security</td><td>Medium</td><td>GV.SC-07</td><td>15.1, 15.4</td></tr>
+        <tr><td>Email domain not protected from spoofing</td><td>High</td><td>PR.PS-01</td><td>9.5</td></tr>
+        <tr><td>No one accountable for cybersecurity</td><td>Medium</td><td>GV.RR-02, GV.OV-01</td><td>—</td></tr>
+        <tr><td>No cyber insurance (or coverage unknown)</td><td>Medium</td><td>GV.RM-04</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p>The default rating is a starting point. You can change likelihood and impact on the Risk register tab to fit your organization.</p>
+    <p class="note"><b>Alignment, not certification.</b> The labels show which parts of each framework an issue relates to. Using Nonprofit Cyber Report does not make an organization "compliant" or "certified". Nonprofit Cyber Report is not affiliated with or endorsed by NIST or the Center for Internet Security.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Your assessment and privacy</h2>
+    <h3>Nothing is sent over the internet</h3>
+    <ul>
+      <li><strong>No backend.</strong> Nonprofit Cyber Report is a set of files that runs entirely in your browser. There is no server, database, account or login.</li>
+      <li><strong>Your assessment stays in your browser.</strong> The app makes no network requests, so nothing you enter is sent to us or to anyone else.</li>
+      <li><strong>No outside services.</strong> The app loads no outside fonts, analytics, trackers or ads. It uses fonts already on your computer.</li>
+      <li><strong>Locked down by design.</strong> The app's security settings block outgoing connections and form submissions, so even a later change to the code could not quietly send your assessment anywhere.</li>
+    </ul>
+
+    <h3>Nothing is saved unless you turn on Remember</h3>
+    <ul>
+      <li>By default, your assessment exists only in the open browser tab. <strong>Closing or refreshing the tab erases it.</strong></li>
+      <li>If you tick <strong>Remember this assessment in this browser</strong> on the Organization tab, the assessment is saved in this browser's local storage, on this device only, and reloads next time you open Nonprofit Cyber Report here.</li>
+      <li>Unticking Remember deletes the saved copy. <strong>Clear all data</strong> also deletes it.</li>
+      <li>Only turn on Remember on a device you trust. Anyone who can use this browser profile could open the assessment.</li>
+      <li>To keep your work without browser storage, use <strong>Export assessment (.json)</strong> and store the file somewhere secure.</li>
+    </ul>
+
+    <h3>Assessment files are sensitive</h3>
+    <p>An exported assessment, a downloaded report or a printout lists your organization's security weaknesses. Once you export, print or save, your devices take over, and this app can't protect the file after it leaves the page. Store it in your organization's account, not a personal one, share it only with people who need it, and treat it like any other confidential board paper.</p>
+
+    <h3>Check it yourself</h3>
+    <ol>
+      <li>Open your browser's developer tools (F12, or right-click and choose "Inspect").</li>
+      <li>Go to the <strong>Network</strong> tab. You'll see the page's own files, which loaded when it opened. Clear the list, then work through an assessment. No new requests appear. Entries from a browser extension aren't the app: try a private window, where extensions are usually off.</li>
+      <li>Go to the <strong>Application</strong> tab (or <strong>Storage</strong> in Firefox). Nothing is in local storage unless you turned on Remember.</li>
+    </ol>
+  </section>
+
+  <section id="printing">
+    <h2>Printing and sharing the report</h2>
+    <ul>
+      <li><strong>Print / Save as PDF</strong> on the Board report tab prints only the report, without the app around it. To save a PDF, choose "Save as PDF" in the print dialog.</li>
+      <li><strong>Download report (.html)</strong> saves the report as a single web page that opens in any browser, with no internet connection needed.</li>
+      <li><strong>Export assessment (.json)</strong> saves everything you entered so you can continue later. <strong>Import assessment (.json)</strong> opens it again. Imported files are checked before use: anything that isn't a valid assessment is rejected, and files over 1 MB are refused.</li>
+      <li>The report's appendix starts on a new page and lists every risk with its score and framework mappings.</li>
+      <li>Rating colors print as shown, and every rating also carries its name, so the report still reads correctly in black and white.</li>
+    </ul>
+    <p class="note"><b>The board report is confidential.</b> It describes your organization's security weaknesses. Give it only to directors and staff who need it, and pick up printouts right away.</p>
+  </section>
+
+  <section id="devices">
+    <h2>Devices and accessibility</h2>
+    <ul>
+      <li><strong>Any up-to-date browser.</strong> Nonprofit Cyber Report is designed for a computer. On a narrow screen, the risk register scrolls sideways.</li>
+      <li><strong>Light and dark mode.</strong> Both pages follow your device's light or dark setting. The printed report always uses dark text on a white background.</li>
+      <li><strong>Accessibility.</strong> Every field has a label. The step tabs work with the arrow keys, Home and End. Ratings are never shown by color alone: every badge carries its name. The app has not yet been formally tested for accessibility (with a screen reader or against the WCAG guidelines). If something doesn't work for you, please report it (see <a href="#problem">Report a problem</a>).</li>
+    </ul>
+  </section>
+
+  <section id="security">
+    <h2>Security</h2>
+    <p>Nonprofit Cyber Report is a security tool, so it is built to follow the practices it recommends.</p>
+    <h3>Protections built in</h3>
+    <ul>
+      <li><strong>Typed and imported text can't run as code.</strong> Everything you type or import is displayed as plain text, so a malicious entry can't turn into a script (cross-site scripting).</li>
+      <li><strong>Strict security policy.</strong> The page runs only its own script files. Any other script, including one injected into the page, is refused, outgoing connections are blocked, and forms can't be submitted anywhere.</li>
+      <li><strong>Imported files are treated as untrusted.</strong> An imported assessment is size-limited, checked field by field and cleaned before the app uses it.</li>
+      <li><strong>No third-party code.</strong> No outside scripts, fonts or libraries, so there is nothing outside the app that could be tampered with to change it.</li>
+      <li><strong>Downloaded reports are locked down too.</strong> A downloaded report contains no scripts, and its own security setting blocks it from loading anything.</li>
+    </ul>
+    <h3>Extra protection on the website</h3>
+    <p>When you use Nonprofit Cyber Report on its website, the web host also sends security settings with every page:</p>
+    <ul>
+      <li><strong>An even stricter security policy.</strong> The same rules as above, sent by the host as well, so they apply before the page itself loads.</li>
+      <li><strong>Can't be hidden inside another website.</strong> The app refuses to load inside another site's frame, which blocks "clickjacking" tricks that disguise it as part of a different page.</li>
+      <li><strong>Encrypted connection.</strong> The website is served only over HTTPS, and your browser is told to keep using HTTPS for it.</li>
+      <li><strong>No access to your devices.</strong> Your browser is told the site never uses your camera, microphone, location, payment details or USB devices.</li>
+      <li><strong>Kept apart from other sites.</strong> Other websites' windows can't reach into the Nonprofit Cyber Report tab, and no site you go to from Nonprofit Cyber Report is told where you came from.</li>
+    </ul>
+    <h3>Testing</h3>
+    <p>Automated tests check the scoring rules, the rating bands, the import checks and the protection against scripts in typed text. They run with <code>npm test</code> and need no extra software beyond Node.js.</p>
+    <p><strong>Website security settings (November 30, 2026).</strong> On a test computer, the app was served with the website's security settings and every tab was used with the sample assessment loaded. The browser blocked nothing the app needs and reported no security-policy problems.</p>
+    <p class="note"><b>Using a downloaded copy?</b> If you open Nonprofit Cyber Report from your own computer instead of the website, the host's settings don't apply, because the web host sends them. The page's own security policy still applies, so the app still never sends anything over the internet and runs only its own scripts, but it could be shown inside another page.</p>
+  </section>
+
+  <!-- Keep these addresses as plain text, never links: the app does not link out to other sites. -->
+  <section id="terms">
+    <h2>Terms of Use</h2>
+    <p>Last updated: November 30, 2026</p>
+    <p>By using Nonprofit Cyber Report, you agree to these terms.</p>
+    <ul>
+      <li><strong>Free to use.</strong> The app is free for individuals and nonprofit organizations, for internal use, under the Nonprofit Cyber Report License (see <a href="#license">License</a>).</li>
+      <li><strong>Indicative ratings, not an audit.</strong> Risk ratings are based on your own self-assessment. They are not an audit opinion or professional advice, and may not reflect every risk your organization faces. Have qualified professionals validate them before relying on them.</li>
+      <li><strong>Your assessment and reports.</strong> The app doesn't send what you enter, and saves it only if you turn on Remember. Once you export, print or save a report or assessment, keeping it safe is your responsibility.</li>
+      <li><strong>Provided as is.</strong> The app and its reports are provided as is, without warranty of any kind. They may change, contain errors, or stop being available at any time.</li>
+      <li><strong>Limitation of liability.</strong> To the fullest extent the law allows, SBecraft is not liable for any loss or damage arising from your use of the app or the reports it produces.</li>
+      <li><strong>Changes to these terms.</strong> These terms may be updated. The date at the top shows the latest version.</li>
+    </ul>
+    <p>Questions? See <a href="#problem">Report a problem</a>.</p>
+  </section>
+
+  <section id="license">
+    <h2>License</h2>
+    <p>You may use this app free of charge for your organization's internal work, and you may use and share the reports it creates. Other uses need written permission. The full license is below.</p>
+    <h3>Nonprofit Cyber Report License</h3>
+    <p>Copyright © 2026 SBecraft</p>
+    <p>All rights reserved.</p>
+    <p>Permission is granted to individuals and nonprofit organizations to use this software free of charge for internal organizational purposes.</p>
+    <p>Users may use, copy, and distribute board risk reports, risk registers, assessment files, and other documents generated through normal use of the software without attribution.</p>
+    <p>Except as expressly permitted above, no rights are granted.</p>
+    <p><strong>Without prior written permission from SBecraft, you may not:</strong></p>
+    <ol>
+      <li>Modify the software</li>
+      <li>Create derivative works of the software</li>
+      <li>Redistribute the software</li>
+      <li>Redistribute the source code</li>
+      <li>Publish modified versions of the software</li>
+      <li>Incorporate any portion of the software into another product, service, website, or application</li>
+      <li>Use the software as part of commercial consulting, governance, risk, compliance, legal, or advisory services</li>
+      <li>Sell, sublicense, rent, lease, or otherwise monetize the software</li>
+      <li>Remove copyright notices or ownership information</li>
+    </ol>
+    <p>Ownership of all intellectual property rights remains with SBecraft.</p>
+    <p>The software is provided "AS IS", without warranty of any kind, express or implied.</p>
+    <p>In no event shall SBecraft be liable for any claim, damages or other liability, whether in contract, tort or otherwise, arising from, out of, or in connection with the software, the documents it produces, or their use.</p>
+  </section>
+
+  <section id="links">
+    <h2>Source code, updates and reporting</h2>
+    <p>This app has no links to other websites. To visit one of the pages below, copy its address and paste it into your browser. Nothing you entered in the app goes with it.</p>
+
+    <h3 id="source">Source code</h3>
+    <p>All of the app's code is public, so anyone can check how it works.</p>
+    <code class="url">https://github.com/SBecraft/nonprofit-cyber-report</code>
+
+    <h3 id="latest">Latest version</h3>
+    <p>Compare the newest release with the version number in the app's footer. This matters if you use a downloaded copy, because it does not update itself.</p>
+    <code class="url">https://github.com/SBecraft/nonprofit-cyber-report/releases</code>
+
+    <h3 id="problem">Report a problem</h3>
+    <p>Found something that doesn't work, or wording that's unclear? Copy this address into your browser to report it on GitHub. You'll need a free GitHub account. On GitHub, reports are called "issues," so click "New issue."</p>
+    <code class="url">https://github.com/SBecraft/nonprofit-cyber-report/issues</code>
+    <p>Describe what you clicked and what happened.</p>
+    <p class="note"><b>Important:</b> Please don't include your organization's real assessment or report. Use the sample nonprofit or made-up data.</p>
+
+    <h3 id="report">Report a security flaw in the app</h3>
+    <p>This page explains how to report a problem privately. Please don't post details anywhere public.</p>
+    <code class="url">https://github.com/SBecraft/nonprofit-cyber-report/blob/main/SECURITY.md</code>
+    <p>Fixes are announced in the release notes and, for serious problems, as a GitHub security advisory in the repository's Security tab.</p>
+  </section>
+
+  <section id="about">
+    <h2>Who maintains this</h2>
+    <p>Nonprofit Cyber Report is built and maintained by SBecraft, a cybersecurity professional with an MS in Cybersecurity and Information Assurance.</p>
+  </section>
+
+  <p class="totop"><a href="#top">Back to top ↑</a></p>
+</main>
+</body>
+</html>

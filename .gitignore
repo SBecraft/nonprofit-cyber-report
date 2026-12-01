@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+*.log
+# Real assessments describe security weaknesses; never commit them
+assessments/
+*-cyber-risk-*.json
+*-board-risk-report-*.html
+# Private working notes (see CLAUDE.md); back up separately
+HANDOFF.md
+# Local-only documents: screenshots and the guide (not published)
+docs/

@@ -1,0 +1,164 @@
+# Nonprofit Cyber Report
+
+**Board-level cyber risk reporting for nonprofits: turn technical findings into board-ready business risk.**
+
+<table>
+  <tr>
+    <td><strong>Live site</strong></td>
+    <td><a href="https://nonprofit-cyber-report.pages.dev">nonprofit-cyber-report.pages.dev</a> (coming soon)</td>
+    <td rowspan="4" valign="middle" align="center"><a href="#terms-of-use">Terms of Use</a></td>
+  </tr>
+  <tr><td><strong>Version</strong></td><td>1.0.0</td></tr>
+  <tr><td><strong>Download</strong></td><td><a href="#quick-start">Get the app</a></td></tr>
+  <tr><td><strong>Report</strong></td><td><a href="../../issues">A problem</a> · <a href="SECURITY.md">A security flaw in the app</a></td></tr>
+</table>
+
+<table>
+  <tr>
+    <td valign="middle"><a href="assets/board-report-full-page.png"><img src="assets/board-report.png" width="640" alt="The Nonprofit Cyber Report Board report for a fictional food bank: overall cyber risk posture Critical Risk, the executive summary, counts by rating and the top risks"></a></td>
+    <td valign="middle" align="center"><em>The Board Report with its sample answers.</em><br><br><em>Click the picture to see the whole page.</em></td>
+  </tr>
+</table>
+
+Nonprofit boards are legally and ethically responsible for overseeing risk, but most directors are not technologists. A finding like *"No MFA on M365 tenant"* means little in a boardroom. *"One stolen password lets a criminal redirect donations or impersonate our executive director"* means a lot.
+
+This tool translates technical cybersecurity issues into **business impact language**, scores them on a standard likelihood × impact matrix, and generates a printable **Board Risk Report**.
+
+---
+
+## Features
+
+- **Issue library** of 14 common nonprofit findings, each pre-translated into plain language with a board question, recommendation, cost/effort estimate, and mappings to **NIST CSF 2.0** and **CIS Controls v8**
+- **Custom issues** for anything not in the library
+- **Risk register** with editable likelihood, impact, owner, target date and status (Open / In progress / Accepted / Mitigated)
+- **Executive dashboard**: overall posture, counts by rating, 5×5 heat map
+- **Board Risk Report**: executive summary, top 5 risks, heat map, recommended board actions, questions directors should ask, accepted risks, and a framework-mapping appendix
+- **Print / Save as PDF** and **download as standalone HTML**
+- **Export / import** assessments as JSON
+
+## Privacy & security by design
+
+There is **no backend server**. Everything runs in the browser.
+
+| Control | How |
+|---|---|
+| No data leaves the device | Content-Security-Policy `connect-src 'none'` blocks all network requests from scripts |
+| No third-party code | No CDNs, frameworks, fonts or analytics; all assets are local |
+| No silent storage | Browser storage (localStorage) is **opt-in** and can be cleared in one click |
+| Untrusted input handled safely | Imported JSON is validated, size-limited and sanitized; all user text is HTML-escaped before rendering |
+| Exports flagged as sensitive | The UI reminds users that exported assessments describe weaknesses and should be stored securely |
+
+## Quick start
+
+No install, no build.
+
+1. Download or clone this repository.
+2. Open the **`app`** folder and double-click **`index.html`** (or open it in Chrome, Edge, Firefox or Safari).
+3. Click **Load sample nonprofit** on the Organization tab, then open **Dashboard** and **Board report**.
+
+The `app` folder holds everything the app needs, so you can copy or share that folder on its own.
+
+Optional: to serve it locally instead of from `file://`:
+
+```bash
+python3 -m http.server 8000 --directory app
+# open http://localhost:8000
+```
+
+## Workflow
+
+1. **Organization** – name, sector, preparer, reporting period
+2. **Assess** – tick the issues that apply (or add custom ones)
+3. **Risk Register** – tailor likelihood/impact, assign owners and dates
+4. **Dashboard** – review posture and heat map
+5. **Board Report** – print to PDF or download for the board packet
+
+## Scoring
+
+**Score = Likelihood (1–5) × Impact (1–5)**
+
+| Rating | Score | Board expectation |
+|---|---|---|
+| Critical | 20–25 | Requires board attention now |
+| High | 12–19 | Board should track until resolved |
+| Medium | 6–11 | Management handles; report progress |
+| Low | 1–5 | Accept or monitor |
+
+See [`assets/methodology.md`](assets/methodology.md) for the full scales and rationale.
+
+## Project structure
+
+```
+nonprofit-cyber-report/
+├── app/                        # Everything needed to run the app
+│   ├── index.html              # The app (open this)
+│   ├── how.html                # Help page: scoring, privacy, security, terms, license
+│   ├── css/styles.css          # Styles, incl. print stylesheet for the report
+│   ├── favicon.ico, favicon.svg, apple-touch-icon.png  # Browser tab and home-screen icons
+│   ├── _headers                # Security headers for the website host (Cloudflare Pages)
+│   └── js/
+│       ├── risk-engine.js      # Pure logic: issue library, scoring, validation (testable in Node)
+│       └── app.js              # UI: tabs, forms, register, dashboard, report
+├── coming-soon/                # Placeholder page for the website until the app is published
+├── assets/
+│   ├── methodology.md          # Risk scales, mappings, limitations
+│   ├── board-report.png        # README picture: top of the sample Board report
+│   └── board-report-full-page.png  # The whole sample Board report
+├── sample-data/
+│   └── sample-assessment.json  # Fictional nonprofit to demo Import
+├── tests/risk-engine.test.js   # Unit tests (Node built-in test runner)
+├── .gitignore
+├── CLAUDE.md                   # Guidance for Claude Code when working on this repo
+├── LICENSE                     # Nonprofit Cyber Report License
+├── NOTICE                      # Framework attributions; not an audit opinion
+├── package.json                # `npm test` shortcut (no dependencies)
+├── README.md
+└── SECURITY.md                 # How to report a security problem
+```
+
+## Running tests
+
+Requires Node.js 18+ (no packages to install):
+
+```bash
+npm test
+# or
+node --test tests/risk-engine.test.js
+```
+
+## Working on this with Claude Code
+
+Open the folder in a terminal and run `claude`. `CLAUDE.md` gives Claude the project's constraints (no backend, no external dependencies, CSP, escaping rules) so its suggestions stay within scope. Example prompts:
+
+- "Add a 'residual risk' score after planned controls"
+- "Add a trend view comparing two imported assessments"
+- "Add three issues for nonprofits that process card payments, with PCI DSS mappings"
+
+## Limitations
+
+- Ratings are indicative, based on self-assessment; they are **not an audit opinion**.
+- The issue library is a starting point and should be reviewed against the organization's context.
+- Framework references are for orientation; verify against the current published frameworks.
+
+## Author
+
+Built and maintained by SBecraft, 2026. Sample organizations are fictional.
+
+## Terms of Use
+
+Last updated: November 30, 2026
+
+By using Nonprofit Cyber Report, you agree to these terms.
+
+- **Free to use.** The app is free for individuals and nonprofit organizations, for internal use, under the Nonprofit Cyber Report License (see [License](#license)).
+- **Indicative ratings, not an audit.** Risk ratings are based on your own self-assessment. They are not an audit opinion or professional advice, and may not reflect every risk your organization faces. Have qualified professionals validate them before relying on them.
+- **Your assessment and reports.** The app doesn't send what you enter, and saves it only if you turn on Remember. Once you export, print or save a report or assessment, keeping it safe is your responsibility.
+- **Provided as is.** The app and its reports are provided as is, without warranty of any kind. They may change, contain errors, or stop being available at any time.
+- **Limitation of liability.** To the fullest extent the law allows, SBecraft is not liable for any loss or damage arising from your use of the app or the reports it produces.
+- **Changes to these terms.** These terms may be updated. The date at the top shows the latest version.
+
+Questions? [Report a problem](../../issues).
+
+## License
+
+Nonprofit Cyber Report © 2026 SBecraft. Free for individuals and nonprofit organizations to use for internal purposes under the Nonprofit Cyber Report License; other uses need written permission. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). To report a security problem, see [`SECURITY.md`](SECURITY.md).

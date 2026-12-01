@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "organization": {
+    "name": "Hillside Youth Arts Collective",
+    "sector": "Arts & education nonprofit (fictional)",
+    "preparedBy": "GRC Intern",
+    "reportingPeriod": "FY2027 Q1"
+  },
+  "risks": [
+    {
+      "id": "no-backups",
+      "title": "No tested, offline backups",
+      "category": "Resilience",
+      "technical": "Critical data is not backed up, or backups are untested and reachable from the main network.",
+      "businessImpact": "A ransomware attack, flood or failed laptop could permanently erase donor records, case files and financials. Recovery may be impossible at any price.",
+      "boardQuestion": "When did we last restore our critical data from backup, and how long did it take?",
+      "recommendation": "Automate backups of critical systems, keep one copy offline or immutable, and test a restore every quarter.",
+      "cost": "$$",
+      "effort": "Weeks",
+      "likelihood": 4,
+      "impact": 5,
+      "nist": [
+        "PR.DS-11",
+        "RC.RP-03"
+      ],
+      "cis": [
+        "11.2",
+        "11.4",
+        "11.5"
+      ],
+      "uid": "no-backups-sample",
+      "libraryId": "no-backups",
+      "status": "In progress",
+      "owner": "Operations Director",
+      "targetDate": "2026-12-15",
+      "notes": ""
+    },
+    {
+      "id": "no-mfa",
+      "title": "No multi-factor authentication (MFA)",
+      "category": "Identity & Access",
+      "technical": "Email, cloud and remote-access accounts are protected by password only.",
+      "businessImpact": "One stolen or guessed password lets a criminal read email, redirect donations, or impersonate leadership to staff and donors.",
+      "boardQuestion": "Is MFA turned on for every staff email and finance account, and how do we know?",
+      "recommendation": "Enable MFA on email, finance, donor database and remote access. Most nonprofit plans include it at no extra cost.",
+      "cost": "$",
+      "effort": "Days",
+      "likelihood": 4,
+      "impact": 4,
+      "nist": [
+        "PR.AA-03"
+      ],
+      "cis": [
+        "6.3",
+        "6.5"
+      ],
+      "uid": "no-mfa-sample",
+      "libraryId": "no-mfa",
+      "status": "Open",
+      "owner": "IT Contractor",
+      "targetDate": "2026-11-30",
+      "notes": ""
+    },
+    {
+      "id": "no-training",
+      "title": "No security awareness training",
+      "category": "People",
+      "technical": "Staff and volunteers receive no phishing or security awareness training.",
+      "businessImpact": "Staff are the most common entry point. Untrained people are more likely to click a phishing link or approve a fake payment request.",
+      "boardQuestion": "What share of staff and volunteers completed security training this year?",
+      "recommendation": "Run short annual training plus periodic phishing simulations. Free and low-cost nonprofit programs exist.",
+      "cost": "$",
+      "effort": "Weeks",
+      "likelihood": 3,
+      "impact": 3,
+      "nist": [
+        "PR.AT-01"
+      ],
+      "cis": [
+        "14.1",
+        "14.2"
+      ],
+      "uid": "no-training-sample",
+      "libraryId": "no-training",
+      "status": "Open",
+      "owner": "HR Manager",
+      "targetDate": "2027-02-28",
+      "notes": ""
+    },
+    {
+      "id": "no-ir-plan",
+      "title": "No incident response plan",
+      "category": "Governance",
+      "technical": "There is no documented, tested plan for what to do during a cyber incident.",
+      "businessImpact": "During a breach, the first hours are lost to confusion: who to call, whether to pay, what to tell donors and regulators. Delays increase cost and legal exposure.",
+      "boardQuestion": "If we were hit by ransomware tomorrow, who decides what, and when is the board told?",
+      "recommendation": "Write a short incident response plan with contacts (IT, legal, insurer) and run a one-hour tabletop exercise with leadership.",
+      "cost": "$",
+      "effort": "Weeks",
+      "likelihood": 3,
+      "impact": 4,
+      "nist": [
+        "ID.IM-04",
+        "RS.MA-01"
+      ],
+      "cis": [
+        "17.1",
+        "17.4"
+      ],
+      "uid": "no-ir-plan-sample",
+      "libraryId": "no-ir-plan",
+      "status": "Open",
+      "owner": "Executive Director",
+      "targetDate": "2027-01-31",
+      "notes": ""
+    }
+  ]
+}

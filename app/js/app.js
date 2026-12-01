@@ -1,0 +1,584 @@
+/*
+ * app.js — UI layer for Nonprofit Cyber Report.
+ * All state lives in memory. Optional persistence uses localStorage only when
+ * the user opts in. No network calls are made (and CSP connect-src 'none'
+ * would block them anyway).
+ */
+(function () {
+  "use strict";
+
+  const RE = window.RiskEngine;
+  const esc = RE.escapeHtml;
+  const STORAGE_KEY = "bcrr.assessment.v1";
+  const REMEMBER_KEY = "bcrr.remember";
+
+  /* ------------------------------------------------------------------ */
+  /* State                                                               */
+  /* ------------------------------------------------------------------ */
+
+  let state = emptyState();
+
+  function emptyState() {
+    return {
+      schemaVersion: 1,
+      organization: { name: "", sector: "", preparedBy: "", reportingPeriod: "" },
+      risks: []
+    };
+  }
+
+  const $ = function (id) { return document.getElementById(id); };
+
+  /* ------------------------------------------------------------------ */
+  /* Storage (opt-in)                                                    */
+  /* ------------------------------------------------------------------ */
+
+  function safeGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, val) {
+    try { window.localStorage.setItem(key, val); return true; } catch (e) { return false; }
+  }
+  function safeRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  function rememberEnabled() { return safeGet(REMEMBER_KEY) === "1"; }
+
+  function persist() {
+    if (rememberEnabled()) safeSet(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function loadPersisted() {
+    if (!rememberEnabled()) return;
+    const raw = safeGet(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const result = RE.validateAssessment(JSON.parse(raw));
+      if (result.ok) state = result.assessment;
+    } catch (e) { /* corrupted storage: ignore */ }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Tabs (accessible, keyboard navigable)                               */
+  /* ------------------------------------------------------------------ */
+
+  const tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      const selected = t === tab;
+      t.setAttribute("aria-selected", String(selected));
+      t.tabIndex = selected ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !selected;
+    });
+    renderAll();
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectTab(tab); });
+    tab.addEventListener("keydown", function (e) {
+      let next = null;
+      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === "Home") next = tabs[0];
+      if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); next.focus(); selectTab(next); }
+    });
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Helpers                                                             */
+  /* ------------------------------------------------------------------ */
+
+  function badge(rating) {
+    return '<span class="badge badge-' + esc(rating.key) + '">' + esc(rating.label) + "</span>";
+  }
+
+  function levelOptions(scale, selected) {
+    return [1, 2, 3, 4, 5].map(function (n) {
+      return '<option value="' + n + '"' + (n === selected ? " selected" : "") + ">" +
+        n + " – " + esc(scale[n].label) + "</option>";
+    }).join("");
+  }
+
+  function setStatus(msg) {
+    const el = $("status-msg");
+    el.textContent = msg;
+  }
+
+  function changed() {
+    persist();
+    renderAll();
+  }
+
+  // Today's date as YYYY-MM-DD in the user's own time zone. (toISOString() uses UTC,
+  // which gave tomorrow's date in the evening in US time zones.)
+  function todayIso() {
+    const d = new Date();
+    const pad = function (n) { return String(n).padStart(2, "0"); };
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 1. Organization                                                     */
+  /* ------------------------------------------------------------------ */
+
+  const orgFields = { "org-name": "name", "org-sector": "sector", "org-prepared": "preparedBy", "org-period": "reportingPeriod" };
+
+  function renderOrg() {
+    Object.keys(orgFields).forEach(function (id) {
+      const el = $(id);
+      if (document.activeElement !== el) el.value = state.organization[orgFields[id]] || "";
+    });
+    $("opt-remember").checked = rememberEnabled();
+  }
+
+  Object.keys(orgFields).forEach(function (id) {
+    $(id).addEventListener("input", function (e) {
+      state.organization[orgFields[id]] = e.target.value.slice(0, 200);
+      persist();
+    });
+  });
+
+  $("opt-remember").addEventListener("change", function (e) {
+    if (e.target.checked) {
+      if (safeSet(REMEMBER_KEY, "1")) {
+        persist();
+        setStatus("This assessment will be remembered in this browser only.");
+      } else {
+        e.target.checked = false;
+        setStatus("Browser storage is unavailable here. Use Export instead.");
+      }
+    } else {
+      safeRemove(REMEMBER_KEY);
+      safeRemove(STORAGE_KEY);
+      setStatus("Browser storage turned off and cleared.");
+    }
+  });
+
+  // True when replacing the state would lose something the user entered.
+  function hasWork() {
+    const org = state.organization;
+    return state.risks.length > 0 || Boolean(org.name || org.sector || org.preparedBy || org.reportingPeriod);
+  }
+
+  $("btn-load-sample").addEventListener("click", function () {
+    if (hasWork() && !window.confirm("Replace the current assessment with the sample?")) return;
+    state = buildSample();
+    changed();
+    setStatus("Sample nonprofit loaded. Open the Dashboard or Board report tab.");
+  });
+
+  $("btn-clear").addEventListener("click", function () {
+    if (!window.confirm("Clear all organization details and risks? This cannot be undone.")) return;
+    state = emptyState();
+    safeRemove(STORAGE_KEY);
+    changed();
+    setStatus("All data cleared.");
+  });
+
+  $("btn-export").addEventListener("click", function () {
+    const name = (state.organization.name || "assessment").replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+    downloadFile(name + "-cyber-risk-" + todayIso() + ".json", JSON.stringify(state, null, 2), "application/json");
+    setStatus("Assessment exported. Store the file somewhere secure — it describes your weaknesses.");
+  });
+
+  $("file-import").addEventListener("change", function (e) {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    if (file.size > 1024 * 1024) { setStatus("File too large (max 1 MB)."); return; }
+    const reader = new FileReader();
+    reader.onload = function () {
+      let parsed;
+      try { parsed = JSON.parse(String(reader.result)); }
+      catch (err) { setStatus("That file is not valid JSON."); return; }
+      const result = RE.validateAssessment(parsed);
+      if (!result.ok) { setStatus("Import failed: " + result.errors.join(" ")); return; }
+      // Asked only after the file passes validation, and only if there is work to lose.
+      if (hasWork() && !window.confirm("Replace the current assessment with the imported file? Export the current one first if you want to keep it.")) {
+        setStatus("Import cancelled. Your current assessment is unchanged.");
+        return;
+      }
+      state = result.assessment;
+      changed();
+      setStatus("Imported " + state.risks.length + " risks." + (result.errors.length ? " " + result.errors.join(" ") : ""));
+    };
+    reader.onerror = function () { setStatus("Could not read the file."); };
+    reader.readAsText(file);
+  });
+
+  function downloadFile(filename, content, type) {
+    const blob = new Blob([content], { type: type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 2. Assess                                                           */
+  /* ------------------------------------------------------------------ */
+
+  function inRegister(libId) {
+    return state.risks.some(function (r) { return r.libraryId === libId; });
+  }
+
+  function renderLibrary() {
+    const html = RE.ISSUE_LIBRARY.map(function (item) {
+      const rated = RE.rate(item);
+      const checked = inRegister(item.id);
+      return '<label class="lib-item' + (checked ? " is-checked" : "") + '">' +
+        '<input type="checkbox" data-lib="' + esc(item.id) + '"' + (checked ? " checked" : "") + ">" +
+        '<span class="lib-body">' +
+          '<span class="lib-head"><strong>' + esc(item.title) + "</strong>" + badge(rated.rating) + "</span>" +
+          '<span class="lib-cat">' + esc(item.category) + "</span>" +
+          '<span class="lib-impact">' + esc(item.businessImpact) + "</span>" +
+          '<span class="lib-refs">NIST CSF 2.0: ' + esc(item.nist.join(", ")) +
+            (item.cis.length ? " &middot; CIS v8: " + esc(item.cis.join(", ")) : "") + "</span>" +
+        "</span></label>";
+    }).join("");
+    $("library-list").innerHTML = html;
+  }
+
+  $("library-list").addEventListener("change", function (e) {
+    const id = e.target.getAttribute("data-lib");
+    if (!id) return;
+    if (e.target.checked) {
+      if (!inRegister(id)) state.risks.push(RE.fromLibrary(id));
+    } else {
+      state.risks = state.risks.filter(function (r) { return r.libraryId !== id; });
+    }
+    changed();
+  });
+
+  $("c-likelihood").innerHTML = levelOptions(RE.LIKELIHOOD, 3);
+  $("c-impactlvl").innerHTML = levelOptions(RE.IMPACT, 3);
+
+  $("custom-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const risk = RE.sanitizeRisk({
+      uid: "custom-" + Date.now().toString(36),
+      title: $("c-title").value.trim(),
+      category: "Custom",
+      technical: $("c-title").value.trim(),
+      businessImpact: $("c-impact").value.trim(),
+      recommendation: $("c-rec").value.trim(),
+      boardQuestion: "",
+      likelihood: $("c-likelihood").value,
+      impact: $("c-impactlvl").value,
+      status: "Open"
+    });
+    if (!risk) return;
+    state.risks.push(risk);
+    e.target.reset();
+    changed();
+    setStatus("Custom issue added.");
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* 3. Register                                                         */
+  /* ------------------------------------------------------------------ */
+
+  function renderRegister() {
+    const rows = RE.prioritize(state.risks).map(function (r) {
+      return '<tr data-uid="' + esc(r.uid) + '">' +
+        '<th scope="row"><span class="reg-title">' + esc(r.title) + "</span>" + badge(r.rating) +
+          '<span class="reg-score">Score ' + r.score + "/25</span></th>" +
+        '<td><select data-field="likelihood" aria-label="Likelihood">' + levelOptions(RE.LIKELIHOOD, r.likelihood) + "</select></td>" +
+        '<td><select data-field="impact" aria-label="Impact">' + levelOptions(RE.IMPACT, r.impact) + "</select></td>" +
+        '<td class="reg-impact">' + esc(r.businessImpact) + "</td>" +
+        '<td><input type="text" data-field="owner" maxlength="100" value="' + esc(r.owner) + '" aria-label="Owner" placeholder="Name / role"></td>' +
+        '<td><input type="date" data-field="targetDate" value="' + esc(r.targetDate) + '" aria-label="Target date"></td>' +
+        '<td><select data-field="status" aria-label="Status">' +
+          RE.STATUSES.map(function (s) { return "<option" + (s === r.status ? " selected" : "") + ">" + esc(s) + "</option>"; }).join("") +
+        "</select></td>" +
+        '<td><button type="button" class="icon-btn" data-remove aria-label="Remove ' + esc(r.title) + '">&times;</button></td>' +
+        "</tr>";
+    }).join("");
+    $("register-body").innerHTML = rows;
+    $("register-empty").hidden = state.risks.length > 0;
+  }
+
+  function findRisk(uid) {
+    return state.risks.find(function (r) { return r.uid === uid; });
+  }
+
+  $("register-body").addEventListener("change", function (e) {
+    const row = e.target.closest("tr");
+    const field = e.target.getAttribute("data-field");
+    if (!row || !field) return;
+    const risk = findRisk(row.getAttribute("data-uid"));
+    if (!risk) return;
+    if (field === "likelihood" || field === "impact") risk[field] = RE.clampLevel(e.target.value);
+    else if (field === "status") risk.status = RE.STATUSES.indexOf(e.target.value) >= 0 ? e.target.value : "Open";
+    else risk[field] = String(e.target.value).slice(0, 100);
+    changed();
+  });
+
+  $("register-body").addEventListener("click", function (e) {
+    if (!e.target.hasAttribute("data-remove")) return;
+    const uid = e.target.closest("tr").getAttribute("data-uid");
+    state.risks = state.risks.filter(function (r) { return r.uid !== uid; });
+    changed();
+  });
+
+  function renderScaleHelp() {
+    const rows = function (scale) {
+      return [5, 4, 3, 2, 1].map(function (n) {
+        return "<tr><td>" + n + "</td><td>" + esc(scale[n].label) + "</td><td>" + esc(scale[n].plain) + "</td></tr>";
+      }).join("");
+    };
+    $("scale-help-body").innerHTML =
+      "<p><strong>Risk score = Likelihood &times; Impact</strong> (1&ndash;25).</p>" +
+      '<table class="mini"><caption>Ratings</caption><tbody>' +
+        RE.RATINGS.map(function (r) {
+          return "<tr><td>" + badge(r) + "</td><td>" + r.min + "&ndash;" + r.max + "</td><td>" + esc(r.board) + "</td></tr>";
+        }).join("") +
+      "</tbody></table>" +
+      '<table class="mini"><caption>Likelihood</caption><tbody>' + rows(RE.LIKELIHOOD) + "</tbody></table>" +
+      '<table class="mini"><caption>Impact</caption><tbody>' + rows(RE.IMPACT) + "</tbody></table>";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 4. Dashboard                                                        */
+  /* ------------------------------------------------------------------ */
+
+  // Overall posture badge: "Critical Risk", "High Risk"... The "none" state
+  // already reads as a sentence ("No open risks recorded"), so it is left as is.
+  function postureBadge(overall) {
+    const text = overall.key === "none" ? overall.label : overall.label + " Risk";
+    return '<span class="badge badge-' + esc(overall.key) + ' badge-lg">' + esc(text) + "</span>";
+  }
+
+  function renderKpis(summary) {
+    $("kpis").innerHTML =
+      '<div class="kpi kpi-posture"><span class="kpi-label">Overall cyber risk posture</span>' +
+        '<span class="kpi-value">' + postureBadge(summary.overall) + "</span></div>" +
+      kpi("Critical", summary.counts.critical, "critical") +
+      kpi("High", summary.counts.high, "high") +
+      kpi("Medium", summary.counts.medium, "medium") +
+      kpi("Low", summary.counts.low, "low") +
+      kpi("Mitigated", summary.byStatus.Mitigated || 0, "mitigated");
+  }
+
+  function kpi(label, value, key) {
+    // The dot is decoration only; the text label always names the rating.
+    return '<div class="kpi"><span class="kpi-label">' +
+      (key ? '<span class="dot dot-' + esc(key) + '" aria-hidden="true"></span>' : "") + esc(label) +
+      '</span><span class="kpi-value">' + esc(value) + "</span></div>";
+  }
+
+  function heatMapHtml(risks) {
+    const grid = RE.heatMap(risks);
+    let html = '<table class="heatmap" aria-label="Risk heat map: impact by likelihood">' +
+      '<colgroup><col class="hm-col-axis"><col class="hm-col"><col class="hm-col"><col class="hm-col"><col class="hm-col"><col class="hm-col"></colgroup><tbody>';
+    for (let imp = 5; imp >= 1; imp--) {
+      html += '<tr><th scope="row" class="hm-axis">' + imp + " " + esc(RE.IMPACT[imp].label) + "</th>";
+      for (let lik = 1; lik <= 5; lik++) {
+        const cell = grid[imp - 1][lik - 1];
+        const rating = RE.ratingForScore(imp * lik);
+        const titles = cell.map(function (r) { return r.title; }).join("; ");
+        html += '<td class="hm-cell hm-' + rating.key + '"' +
+          (cell.length ? ' title="' + esc(titles) + '"' : "") + ">" +
+          (cell.length ? '<span class="hm-count">' + cell.length + '</span><span class="visually-hidden"> risks: ' + esc(titles) + "</span>" : "") +
+          "</td>";
+      }
+      html += "</tr>";
+    }
+    html += '<tr><td></td>' + [1, 2, 3, 4, 5].map(function (l) {
+      return '<th scope="col" class="hm-axis hm-x">' + l + "<br>" + esc(RE.LIKELIHOOD[l].label) + "</th>";
+    }).join("") + "</tr></tbody></table>" +
+      '<p class="hm-caption">Vertical: impact &middot; Horizontal: likelihood &middot; Numbers = open risks in that cell</p>';
+    return html;
+  }
+
+  function renderDashboard() {
+    const summary = RE.summarize(state.risks);
+    renderKpis(summary);
+    $("heatmap").innerHTML = state.risks.length ? heatMapHtml(state.risks) : '<p class="empty">No risks recorded.</p>';
+    $("summary-body").innerHTML = summary.rated.filter(RE.isOpen).map(function (r) {
+      return '<tr><th scope="row">' + esc(r.title) + "</th><td>" + badge(r.rating) + "</td></tr>";
+    }).join("") || '<tr><td colspan="2" class="empty">No open risks.</td></tr>';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 5. Board Report                                                     */
+  /* ------------------------------------------------------------------ */
+
+  function reportHtml() {
+    const org = state.organization;
+    const summary = RE.summarize(state.risks);
+    const open = summary.rated.filter(RE.isOpen);
+    const orgName = org.name || "Organization name not entered";
+
+    const topRows = summary.top.map(function (r, i) {
+      return "<tr><td>" + (i + 1) + "</td><td><strong>" + esc(r.title) + "</strong></td><td>" + badge(r.rating) +
+        "</td><td>" + esc(r.businessImpact) + "</td><td>" + esc(r.owner || "Unassigned") +
+        "</td><td>" + esc(r.status) + "</td></tr>";
+    }).join("");
+
+    const actions = open.filter(function (r) { return r.rating.key === "critical" || r.rating.key === "high"; })
+      .map(function (r) {
+        // Each meta item is kept on one line (a date like 2026-11-30 could otherwise break at a hyphen),
+        // and the print CSS keeps each list item on one page.
+        return "<li><strong>" + esc(r.title) + ".</strong> " + esc(r.recommendation || "Management to propose remediation.") +
+          ' <span class="rep-meta"><span class="nw">Est. cost ' + esc(r.cost || "TBD") + "</span> &middot; " +
+          '<span class="nw">Effort ' + esc(r.effort || "TBD") + "</span>" +
+          (r.targetDate ? ' &middot; <span class="nw">Target ' + esc(r.targetDate) + "</span>" : "") + "</span></li>";
+      }).join("");
+
+    const questions = open.filter(function (r) { return r.boardQuestion; }).slice(0, 6)
+      .map(function (r) { return "<li>" + esc(r.boardQuestion) + "</li>"; }).join("");
+
+    const accepted = summary.rated.filter(function (r) { return r.status === "Accepted"; })
+      .map(function (r) { return "<li>" + esc(r.title) + " (" + esc(r.rating.label) + ")" + (r.owner ? " — owner: " + esc(r.owner) : "") + "</li>"; }).join("");
+
+    const appendix = summary.rated.map(function (r) {
+      return "<tr><td>" + esc(r.title) + "</td><td>" + r.likelihood + " &times; " + r.impact + " = " + r.score +
+        "</td><td>" + badge(r.rating) + "</td><td>" + esc(r.status) + "</td><td>" + esc((r.nist || []).join(", ") || "—") +
+        "</td><td>" + esc((r.cis || []).join(", ") || "—") + "</td></tr>";
+    }).join("");
+
+    return '<header class="rep-header">' +
+        '<p class="rep-kicker">Confidential &middot; For board use only</p>' +
+        "<h1>Board Risk Report: Cybersecurity</h1>" +
+        '<p class="rep-org">' + esc(orgName) + (org.sector ? " &middot; " + esc(org.sector) : "") + "</p>" +
+        '<dl class="rep-meta-list">' +
+          "<div><dt>Reporting period</dt><dd>" + esc(org.reportingPeriod || "—") + "</dd></div>" +
+          "<div><dt>Prepared by</dt><dd>" + esc(org.preparedBy || "—") + "</dd></div>" +
+          "<div><dt>Date generated</dt><dd>" + esc(todayIso()) + "</dd></div>" +
+        "</dl>" +
+      "</header>" +
+
+      "<section>" + secHead("01", "Executive summary") +
+        '<div class="rep-posture"><span>Overall cyber risk posture</span>' +
+          postureBadge(summary.overall) + "</div>" +
+        // Same rule as the dashboard note; no link, because the report is read on paper.
+        '<p class="rep-posture-note">The overall posture is the rating of the single highest-scoring open risk (likelihood &times; impact), not an average. ' +
+          "Mitigated risks don&rsquo;t count; open, in-progress and accepted risks do. For each risk&rsquo;s likelihood, impact and score, see the <strong>Appendix: full risk register &amp; framework mapping</strong> at the end of this report.</p>" +
+        "<p>" + esc(RE.executiveSummary(summary, org.name)) + "</p>" +
+        '<div class="kpis kpis-report">' +
+          kpi("Critical", summary.counts.critical, "critical") + kpi("High", summary.counts.high, "high") +
+          kpi("Medium", summary.counts.medium, "medium") + kpi("Low", summary.counts.low, "low") +
+        "</div></section>" +
+
+      "<section>" + secHead("02", "Top risks") +
+        (topRows ? '<table class="rep-table"><thead><tr><th>#</th><th>Issue</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table>"
+                 : "<p>No open risks.</p>") +
+      "</section>" +
+
+      '<section class="rep-avoid-break">' + secHead("03", "Risk heat map") +
+        (open.length ? heatMapHtml(state.risks) : "<p>No open risks to plot.</p>") +
+      "</section>" +
+
+      "<section>" + secHead("04", "Recommended board actions") +
+        (actions ? "<p>The board is asked to endorse management&rsquo;s plan to address the following critical and high risks:</p><ol>" + actions + "</ol>"
+                 : "<p>No critical or high risks are open. Management will continue routine monitoring.</p>") +
+        "<p><strong>Requested resolution:</strong> The board directs management to report progress on these items at the next meeting.</p>" +
+      "</section>" +
+
+      (questions ? "<section>" + secHead("05", "Questions directors should ask") + "<ul>" + questions + "</ul></section>" : "") +
+
+      (accepted ? "<section><h2>Risks formally accepted</h2><p>The following risks have been accepted rather than remediated. Acceptance should be reviewed annually.</p><ul>" + accepted + "</ul></section>" : "") +
+
+      '<section class="rep-appendix"><h2>Appendix: full risk register &amp; framework mapping</h2>' +
+        '<table class="rep-table rep-small"><thead><tr><th>Issue</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8</th></tr></thead><tbody>' +
+        (appendix || '<tr><td colspan="6">No risks recorded.</td></tr>') + "</tbody></table>" +
+        '<p class="rep-note">Scoring: Likelihood (1&ndash;5) &times; Impact (1&ndash;5). Critical 20&ndash;25 &middot; High 12&ndash;19 &middot; Medium 6&ndash;11 &middot; Low 1&ndash;5. ' +
+        "Ratings are indicative, based on management self-assessment, and are not an audit opinion.</p>" +
+      "</section>";
+  }
+
+  // Numbered like board minutes: the number is mono, the title stays serif.
+  function secHead(num, title) {
+    return '<h2><span class="sec-num">' + num + "</span>" + esc(title) + "</h2>";
+  }
+
+  function renderReport() {
+    $("report").innerHTML = reportHtml();
+  }
+
+  $("btn-print").addEventListener("click", function () { window.print(); });
+
+  // Minimal standalone stylesheet for the downloaded report (no external links).
+  const REPORT_CSS = [
+    "body{font-family:Georgia,'Times New Roman',serif;color:#1d2433;max-width:900px;margin:2rem auto;padding:0 1.5rem;line-height:1.5;font-variant-numeric:tabular-nums}",
+    "h1{font-size:2rem;font-weight:400;margin:.5rem 0 .25rem}",
+    "h2{font-size:1.25rem;font-weight:400;border-bottom:1px solid #1d2433;padding-bottom:.5rem;margin:2.5rem 0 1rem;display:flex;align-items:baseline;gap:.75rem}",
+    ".sec-num{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8125rem;color:#656d7d}",
+    "table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.8125rem}th,td{border-bottom:1px solid #e2ded5;padding:.5rem .75rem .5rem 0;text-align:left;vertical-align:top}",
+    "thead th{font-size:.75rem;font-weight:500;color:#656d7d;border-bottom-color:#1d2433}",
+    ".badge{display:inline-block;padding:.125rem .5rem;border-radius:4px;font-family:system-ui,sans-serif;font-size:.75rem;font-weight:600;color:#fff;white-space:nowrap}.badge-lg{font-size:1rem;padding:.25rem .75rem}",
+    ".badge-critical{background:#c62828}.badge-high{background:#f57c00;color:#000}.badge-medium{background:#fdd835;color:#000}.badge-low{background:#2e7d32;color:#000}.badge-none{background:#475569}",
+    ".dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%}.dot-critical{background:#c62828}.dot-high{background:#f57c00}.dot-medium{background:#fdd835}.dot-low{background:#2e7d32}",
+    ".kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;font-family:system-ui,sans-serif}.kpi{border:1px solid #e2ded5;border-radius:12px;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.5rem}",
+    ".kpi-label{display:flex;align-items:center;gap:.5rem;font-size:.8125rem;color:#4a5468}.kpi-value{font-size:1.75rem;font-weight:500;line-height:1}",
+    ".heatmap{border-collapse:separate;border-spacing:4px;table-layout:fixed;width:100%}.heatmap td,.heatmap th{border:none;padding:0}.hm-col-axis{width:20%}.hm-col{width:16%}",
+    ".hm-cell{height:3rem;text-align:center;vertical-align:middle;border-radius:4px}.hm-critical{background:#c62828}.hm-high{background:#f57c00}.hm-medium{background:#fdd835}.hm-low{background:#2e7d32}",
+    ".hm-count{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#fff;color:#1d2433;box-shadow:0 0 0 1px rgba(29,36,51,.2);font-weight:600;font-size:.875rem}",
+    ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.75rem;color:#656d7d}",
+    ".visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
+    ".rep-kicker{font-family:system-ui,sans-serif;font-size:.8125rem;font-weight:500;color:#c62828;margin:0}.rep-org{font-size:1.125rem;margin:0 0 1.5rem;color:#4a5468}",
+    ".rep-meta-list{display:flex;flex-wrap:wrap;gap:2.5rem;font-family:system-ui,sans-serif;margin:0;padding-top:1rem;border-top:1px solid #e2ded5}.rep-meta-list dt{font-size:.75rem;color:#656d7d;margin-bottom:.25rem}.rep-meta-list dd{margin:0;font-weight:500}",
+    ".rep-posture{display:flex;gap:1rem;align-items:center;font-family:system-ui,sans-serif;font-weight:500;margin:1rem 0}.rep-posture-note{font-family:system-ui,sans-serif;font-size:.8125rem;color:#656d7d;margin:-.5rem 0 1rem}.rep-meta{color:#4a5468;font-size:.8125rem;font-family:system-ui,sans-serif}",
+    ".rep-small{font-size:.75rem}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.5rem}.nw{white-space:nowrap}",
+    "@media print{@page{margin:16mm}body{margin:0;max-width:none}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}.rep-appendix{break-before:page}}"
+  ].join("");
+
+  $("btn-download-report").addEventListener("click", function () {
+    const title = "Board Risk Report - " + (state.organization.name || "Organization");
+    const doc = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
+      "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">" +
+      "<title>" + esc(title) + "</title><style>" + REPORT_CSS + "</style></head><body>" +
+      reportHtml() + "</body></html>";
+    const name = (state.organization.name || "board").replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+    downloadFile(name + "-board-risk-report-" + todayIso() + ".html", doc, "text/html");
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Sample data (fictional organization)                                */
+  /* ------------------------------------------------------------------ */
+
+  function buildSample() {
+    const s = emptyState();
+    s.organization = {
+      name: "Riverside Community Food Bank",
+      sector: "Human services nonprofit (fictional)",
+      preparedBy: "GRC Intern, IT & Risk Committee",
+      reportingPeriod: "Q4 2026"
+    };
+    const plan = [
+      ["no-backups", { owner: "Operations Director", targetDate: "2026-12-15", status: "In progress" }],
+      ["no-mfa", { owner: "IT Contractor", targetDate: "2026-11-30", status: "Open" }],
+      ["no-ir-plan", { owner: "Executive Director", targetDate: "2027-01-31", status: "Open" }],
+      ["no-email-auth", { owner: "IT Contractor", status: "Open" }],
+      ["no-training", { owner: "HR Manager", targetDate: "2027-02-28", status: "Open" }],
+      ["unsupported-software", { owner: "Finance Director", status: "Accepted", notes: "Two legacy PCs; replacement in FY27 budget." }],
+      ["stale-accounts", { owner: "HR Manager", status: "Mitigated" }],
+      ["no-vendor-risk", { status: "Open" }]
+    ];
+    s.risks = plan.map(function (p) { return Object.assign(RE.fromLibrary(p[0]), p[1]); });
+    return s;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Render                                                              */
+  /* ------------------------------------------------------------------ */
+
+  function renderAll() {
+    renderOrg();
+    renderLibrary();
+    renderRegister();
+    renderDashboard();
+    renderReport();
+  }
+
+  loadPersisted();
+  renderScaleHelp();
+  renderAll();
+})();

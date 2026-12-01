@@ -1,0 +1,28 @@
+Nonprofit Cyber Report
+
+This software is covered by the Nonprofit Cyber Report License.
+See the LICENSE file.
+
+THIRD-PARTY SOFTWARE
+This software contains no third-party code, libraries or fonts.
+
+THIRD-PARTY MATERIAL
+This project references the following third-party material:
+
+Framework references
+  CIS Critical Security Controls v8, © Center for Internet Security,
+  licensed under CC BY-NC-ND 4.0. Safeguard numbers are cited for reference only.
+  NIST Cybersecurity Framework 2.0, a U.S. government work in the public domain.
+
+FRAMEWORKS
+This software maps the issues in its library to the CIS Controls v8, from the
+Center for Internet Security, and the NIST Cybersecurity Framework 2.0, from the
+U.S. National Institute of Standards and Technology.
+Those names belong to their owners.
+This software is not affiliated with or endorsed by either organization, and
+using it does not make an organization certified or compliant.
+
+NOT AN AUDIT OPINION
+Risk ratings produced by this software are indicative, based on the user's own
+self-assessment. They are not an audit opinion and should be validated by
+qualified professionals.

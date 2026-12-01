@@ -1,0 +1,67 @@
+# CLAUDE.md
+
+Guidance for Claude Code when working in this repository. For where the work stands, read `HANDOFF.md` (local only, not in Git).
+
+## What this project is
+
+**Nonprofit Cyber Report** is a **browser-only** dashboard that converts technical cybersecurity issues into business-impact ratings for nonprofit boards and generates a printable "Board Risk Report". Audience for the output is non-technical board directors; audience for the code is the maintainer and reviewers.
+
+## Hard constraints (do not violate)
+
+1. **No backend.** No server code, no API calls, no `fetch`/`XMLHttpRequest`/WebSocket/beacon. The CSP in `app/index.html` (and `app/how.html`) sets `connect-src 'none'`; do not loosen it. `app/_headers` sends the same policy (stricter: `default-src 'none'`) when the app is hosted on Cloudflare Pages; keep the two in step.
+2. **No external dependencies at runtime.** No CDNs, npm packages in the browser, web fonts, or analytics. Everything ships in the `app/` folder.
+3. **Must open from `file://` by double-clicking `app/index.html`.** Therefore: classic `<script src>` tags only — **no ES modules** (`type="module"` fails on `file://` in Chrome) and no build step.
+4. **No inline scripts or inline `style="..."` attributes** in HTML (CSP has no `'unsafe-inline'`). Style via classes in `app/css/styles.css`. Setting `el.style.x` from JS is fine.
+5. **Escape all user/imported text** with `RiskEngine.escapeHtml()` before putting it in an HTML string, or use `textContent`. Never interpolate raw values into `innerHTML`.
+6. **Storage is opt-in.** Only write to `localStorage` when the "Remember" checkbox is on (`rememberEnabled()` in `app/js/app.js`). Wrap storage access in try/catch.
+7. **Imported JSON is untrusted.** All imports go through `RiskEngine.validateAssessment()`; extend `sanitizeRisk()` when adding fields.
+
+## Architecture
+
+- `app/` holds only the files needed to run the app (`index.html`, `how.html`, `css/`, `js/`, and the icons `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`), so it can be copied, zipped or hosted on its own. Keep tests, docs, sample data and project files outside it.
+- `app/js/risk-engine.js` — pure functions and data (issue library, scales, scoring, summary, heat map, validation, escaping). **No DOM, no storage.** UMD wrapper: `window.RiskEngine` in browser, `module.exports` in Node.
+- `app/js/app.js` — all DOM work. Single in-memory `state` object; every mutation calls `changed()` → `persist()` + `renderAll()`. Rendering is full re-render per tab section (small data, keep it simple).
+- `app/css/styles.css` — CSS custom properties on `:root`, dark mode via `prefers-color-scheme`, and an `@media print` block that prints only `#report`.
+- The report is also downloadable as standalone HTML; its stylesheet is the `REPORT_CSS` string in `app.js`. Keep it in sync with report-related rules in `styles.css`.
+- The README's Terms of Use section is a word-for-word copy of `app/how.html#terms`, and its top table and Board report picture follow the Nonprofit Policy Builder README. When the terms change, update both. When the report's look changes, retake `assets/board-report.png` (1440×1100) and `assets/board-report-full-page.png` (full height) with the sample loaded.
+
+## Data model
+
+```js
+state = {
+  schemaVersion: 1,
+  organization: { name, sector, preparedBy, reportingPeriod },
+  risks: [{ uid, libraryId?, title, category, technical, businessImpact, boardQuestion,
+            recommendation, cost, effort, likelihood (1-5), impact (1-5),
+            status ("Open"|"In progress"|"Accepted"|"Mitigated"), owner, targetDate, notes,
+            nist: [..], cis: [..] }]
+}
+```
+
+If you change the schema, bump `schemaVersion`, update `validateAssessment()`, regenerate `sample-data/sample-assessment.json`, and add a test.
+
+## Scoring rules
+
+Score = likelihood × impact. Bands: Critical 20–25, High 12–19, Medium 6–11, Low 1–5. Overall posture = rating of the highest open (non-Mitigated) risk. The brief requires: No MFA → High, No Backups → Critical, No Training → Medium — a test enforces this.
+
+## Writing style for issue library text
+
+- `businessImpact`: one or two sentences, plain English, consequences for mission/donors/money/reputation. No jargon or acronyms without explanation.
+- `boardQuestion`: a question a director could ask management verbatim.
+- `recommendation`: concrete, budget-aware for small nonprofits.
+- Framework IDs: NIST CSF 2.0 format `XX.YY-NN` (tests check this); CIS Controls v8 safeguard numbers.
+
+## Commands
+
+```bash
+npm test                               # or: node --test tests/risk-engine.test.js
+python3 -m http.server 8000 --directory app   # optional local server
+```
+
+## Before finishing a change
+
+- Run the tests.
+- Open `app/index.html`, click **Load sample nonprofit**, check every tab and the browser console (CSP violations show there).
+- Check Print preview of the Board Report.
+- Keep accessibility: labeled inputs, keyboard-navigable tabs, ratings never conveyed by color alone (badges carry text).
+- Update `HANDOFF.md` with every change: it records where the work stands (current state, a dated log, open items). It is ignored by Git and stays on this computer, so private notes go there, never in this file.

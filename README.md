@@ -143,6 +143,8 @@ Open the folder in a terminal and run `claude`. `CLAUDE.md` gives Claude the pro
 - Ratings are indicative, based on self-assessment; they are **not an audit opinion**.
 - The issue library is a starting point and should be reviewed against the organization's context.
 - Framework references are for orientation; verify against the current published frameworks.
+- **The framework mappings show alignment, not compliance or certification.**
+- No tool can prevent every incident. Your organization is responsible for its own security decisions.
 
 ## Author
 

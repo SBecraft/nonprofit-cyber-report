@@ -454,7 +454,9 @@
       }).join("");
     };
     $("scale-help-body").innerHTML =
-      "<p><strong>Risk score = Likelihood &times; Impact</strong> (1&ndash;25).</p>" +
+      "<p><strong>Risk score = Likelihood &times; Impact</strong></p>" +
+      '<p class="scale-intro">Likelihood and impact are each rated from 1 to 5, so the score can range from 1&nbsp;(1&nbsp;&times;&nbsp;1) to 25&nbsp;(5&nbsp;&times;&nbsp;5). ' +
+      "A higher score means a more serious risk. For example, Likely&nbsp;(4) &times; Major&nbsp;(4) = 16, which is a High risk.</p>" +
       '<table class="mini"><caption>Ratings</caption><tbody>' +
         RE.RATINGS.map(function (r) {
           return "<tr><td>" + badge(r) + "</td><td>" + r.min + "&ndash;" + r.max + "</td><td>" + esc(r.board) + "</td></tr>";

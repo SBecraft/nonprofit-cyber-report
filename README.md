@@ -89,6 +89,8 @@ See [`assets/methodology.md`](assets/methodology.md) for the full scales and rat
 
 ## Project structure
 
+**Only `app/` is deployed. Everything else stays in the repository.**
+
 ```
 nonprofit-cyber-report/
 ├── app/                        # Everything needed to run the app
@@ -164,3 +166,5 @@ Questions? [Report a problem](../../issues).
 ## License
 
 Nonprofit Cyber Report © 2026 SBecraft. Free for individuals and nonprofit organizations to use for internal purposes under the Nonprofit Cyber Report License; other uses need written permission. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). To report a security problem, see [`SECURITY.md`](SECURITY.md).
+
+[Back to top](#nonprofit-cyber-report)

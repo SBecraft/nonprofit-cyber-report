@@ -135,7 +135,7 @@
     $("opt-remember").checked = rememberEnabled();
   }
 
-  // "Prepared by": one row per person (name, title or department). Built with
+  // "Prepared by": one row per person (name; title and department). Built with
   // DOM calls and .value, so typed text never goes through innerHTML.
   function preparerList() {
     const org = state.organization;
@@ -151,7 +151,7 @@
     input.dataset.field = field;
     input.value = value || "";
     input.setAttribute("aria-label", label);
-    input.placeholder = field === "name" ? "e.g. Jordan Lee" : "e.g. Treasurer, Finance Committee";
+    input.placeholder = field === "name" ? "e.g. Jordan Lee" : "e.g. Finance Manager, Operations";
     return input;
   }
 
@@ -165,7 +165,7 @@
       row.dataset.index = String(i);
       const n = list.length > 1 ? " " + (i + 1) : "";
       row.appendChild(preparerInput("name", p.name, "Person" + n + " name"));
-      row.appendChild(preparerInput("title", p.title, "Person" + n + " title or department"));
+      row.appendChild(preparerInput("title", p.title, "Person" + n + " title and/or department"));
       if (list.length > 1) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -489,7 +489,7 @@
 
   function reportHtml() {
     const org = state.organization;
-    // One person per line: "Name, Title or department".
+    // One person per line: "Name, Title and department".
     const preparedBy = (org.preparers || []).map(RE.formatPreparer).filter(Boolean).map(esc).join("<br>");
     const summary = RE.summarize(state.risks);
     const open = summary.rated.filter(RE.isOpen);

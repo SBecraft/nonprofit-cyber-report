@@ -357,6 +357,28 @@
     return out;
   }
 
+  const SCHEMA_VERSION = 2;
+  const MAX_PREPARERS = 10;
+
+  /**
+   * The people who prepared the report: [{ name, title }]. Schema 1 files
+   * had a single "preparedBy" string; it becomes the first person's name.
+   */
+  function sanitizePreparers(org) {
+    let list = org.preparers;
+    if (!Array.isArray(list)) list = org.preparedBy ? [{ name: org.preparedBy }] : [];
+    return list.slice(0, MAX_PREPARERS).map(function (p) {
+      if (!p || typeof p !== "object") return null;
+      return { name: cleanText(p.name).slice(0, 200), title: cleanText(p.title).slice(0, 200) };
+    }).filter(function (p) { return p && (p.name.trim() || p.title.trim()); });
+  }
+
+  /** "Name, Title", or whichever part is filled in. */
+  function formatPreparer(p) {
+    return [p.name, p.title].map(function (v) { return String(v || "").trim(); })
+      .filter(Boolean).join(", ");
+  }
+
   /** Validate a parsed assessment object. Returns { ok, assessment, errors }. */
   function validateAssessment(obj) {
     const errors = [];
@@ -376,10 +398,10 @@
       ok: true,
       errors: errors,
       assessment: {
-        schemaVersion: 1,
+        schemaVersion: SCHEMA_VERSION,
         organization: {
           name: cleanText(org.name),
-          preparedBy: cleanText(org.preparedBy),
+          preparers: sanitizePreparers(org),
           reportingPeriod: cleanText(org.reportingPeriod),
           sector: cleanText(org.sector)
         },
@@ -416,6 +438,9 @@
     fromLibrary: fromLibrary,
     sanitizeRisk: sanitizeRisk,
     validateAssessment: validateAssessment,
+    formatPreparer: formatPreparer,
+    SCHEMA_VERSION: SCHEMA_VERSION,
+    MAX_PREPARERS: MAX_PREPARERS,
     escapeHtml: escapeHtml
   };
 });

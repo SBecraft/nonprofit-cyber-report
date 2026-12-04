@@ -87,19 +87,24 @@
         <label>Sector
           <input type="text" id="org-sector" maxlength="200" placeholder="e.g. Human services nonprofit">
         </label>
-        <label>Prepared by
-          <input type="text" id="org-prepared" maxlength="200" placeholder="e.g. IT &amp; Risk Committee">
-        </label>
         <label>Reporting period
           <input type="text" id="org-period" maxlength="200" placeholder="e.g. Q4 2026">
         </label>
+        <fieldset class="span-2 preparers-field">
+          <legend>Prepared by</legend>
+          <p class="field-hint">Name and title or department of each person who prepared the report.</p>
+          <div class="preparer-head" aria-hidden="true"><span>Name</span><span>Title or department</span></div>
+          <div id="preparers"></div>
+          <button type="button" class="btn-link" id="btn-add-preparer">+ Add another person</button>
+        </fieldset>
       </form>
     </section>
 
     <!-- 2. ASSESS ------------------------------------------------------ -->
     <section role="tabpanel" id="panel-assess" aria-labelledby="tab-assess" class="panel" hidden>
       <h2>Which of these issues apply?</h2>
-      <p class="lede">Tick each technical issue found. Each one is pre-translated into business language and mapped to NIST CSF 2.0 and CIS Controls v8.1.</p>
+      <p class="lede">Tick each technical issue found. Each one is pre-translated into business language and mapped to NIST CSF 2.0 and CIS Controls v8.1 (<a href="how.html#frameworks" target="_blank" rel="noopener">what these frameworks are</a>).</p>
+      <p class="lede">To add an issue that isn&rsquo;t listed, open <strong>Add a custom issue</strong> below the list, describe it and its business impact, set its likelihood and impact, and select <strong>Add to register</strong>.</p>
       <div id="library-list" class="library-list"></div>
 
       <details class="card">
@@ -119,6 +124,10 @@
     <section role="tabpanel" id="panel-register" aria-labelledby="tab-register" class="panel" hidden>
       <h2>Risk register</h2>
       <p class="lede">Adjust likelihood and impact for your organization, assign owners, and track status. Mitigated risks drop out of the board summary.</p>
+      <details class="card scale-help">
+        <summary>How are risks scored?</summary>
+        <div id="scale-help-body"></div>
+      </details>
       <div class="table-wrap">
         <table class="register">
           <thead>
@@ -137,11 +146,6 @@
         </table>
       </div>
       <p id="register-empty" class="empty">No risks yet. Tick issues on the <strong>Assess</strong> tab or load the sample nonprofit.</p>
-
-      <details class="card scale-help">
-        <summary>How are risks scored?</summary>
-        <div id="scale-help-body"></div>
-      </details>
     </section>
 
     <!-- 4. DASHBOARD --------------------------------------------------- -->

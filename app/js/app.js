@@ -20,8 +20,8 @@
 
   function emptyState() {
     return {
-      schemaVersion: 1,
-      organization: { name: "", sector: "", preparedBy: "", reportingPeriod: "" },
+      schemaVersion: RE.SCHEMA_VERSION,
+      organization: { name: "", sector: "", preparers: [{ name: "", title: "" }], reportingPeriod: "" },
       risks: []
     };
   }
@@ -123,15 +123,91 @@
   /* 1. Organization                                                     */
   /* ------------------------------------------------------------------ */
 
-  const orgFields = { "org-name": "name", "org-sector": "sector", "org-prepared": "preparedBy", "org-period": "reportingPeriod" };
+  const orgFields = { "org-name": "name", "org-sector": "sector", "org-period": "reportingPeriod" };
 
   function renderOrg() {
     Object.keys(orgFields).forEach(function (id) {
       const el = $(id);
       if (document.activeElement !== el) el.value = state.organization[orgFields[id]] || "";
     });
+    // Rebuilding the rows while someone types in one would lose their place.
+    if (!$("preparers").contains(document.activeElement)) renderPreparers();
     $("opt-remember").checked = rememberEnabled();
   }
+
+  // "Prepared by": one row per person (name, title or department). Built with
+  // DOM calls and .value, so typed text never goes through innerHTML.
+  function preparerList() {
+    const org = state.organization;
+    if (!Array.isArray(org.preparers)) org.preparers = [];
+    if (!org.preparers.length) org.preparers.push({ name: "", title: "" });
+    return org.preparers;
+  }
+
+  function preparerInput(field, value, label) {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.maxLength = 200;
+    input.dataset.field = field;
+    input.value = value || "";
+    input.setAttribute("aria-label", label);
+    input.placeholder = field === "name" ? "e.g. Jordan Lee" : "e.g. Treasurer, Finance Committee";
+    return input;
+  }
+
+  function renderPreparers() {
+    const list = preparerList();
+    const box = $("preparers");
+    box.textContent = "";
+    list.forEach(function (p, i) {
+      const row = document.createElement("div");
+      row.className = "preparer-row";
+      row.dataset.index = String(i);
+      const n = list.length > 1 ? " " + (i + 1) : "";
+      row.appendChild(preparerInput("name", p.name, "Person" + n + " name"));
+      row.appendChild(preparerInput("title", p.title, "Person" + n + " title or department"));
+      if (list.length > 1) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "icon-btn";
+        btn.dataset.removePreparer = "";
+        btn.setAttribute("aria-label", "Remove person " + (i + 1));
+        btn.textContent = "×";
+        row.appendChild(btn);
+      }
+      box.appendChild(row);
+    });
+    $("btn-add-preparer").hidden = list.length >= RE.MAX_PREPARERS;
+  }
+
+  $("preparers").addEventListener("input", function (e) {
+    const row = e.target.closest(".preparer-row");
+    const field = e.target.dataset.field;
+    if (!row || (field !== "name" && field !== "title")) return;
+    preparerList()[Number(row.dataset.index)][field] = e.target.value.slice(0, 200);
+    persist();
+  });
+
+  $("preparers").addEventListener("click", function (e) {
+    if (!e.target.hasAttribute("data-remove-preparer")) return;
+    const i = Number(e.target.closest(".preparer-row").dataset.index);
+    const list = preparerList();
+    list.splice(i, 1);
+    renderPreparers();
+    persist();
+    const rows = $("preparers").querySelectorAll(".preparer-row");
+    rows[Math.min(i, rows.length - 1)].querySelector("input").focus();
+  });
+
+  $("btn-add-preparer").addEventListener("click", function () {
+    const list = preparerList();
+    if (list.length >= RE.MAX_PREPARERS) return;
+    list.push({ name: "", title: "" });
+    renderPreparers();
+    persist();
+    const rows = $("preparers").querySelectorAll(".preparer-row");
+    rows[rows.length - 1].querySelector("input").focus();
+  });
 
   Object.keys(orgFields).forEach(function (id) {
     $(id).addEventListener("input", function (e) {
@@ -159,7 +235,8 @@
   // True when replacing the state would lose something the user entered.
   function hasWork() {
     const org = state.organization;
-    return state.risks.length > 0 || Boolean(org.name || org.sector || org.preparedBy || org.reportingPeriod);
+    return state.risks.length > 0 || Boolean(org.name || org.sector || org.reportingPeriod) ||
+      (org.preparers || []).some(function (p) { return RE.formatPreparer(p); });
   }
 
   $("btn-load-sample").addEventListener("click", function () {
@@ -412,6 +489,8 @@
 
   function reportHtml() {
     const org = state.organization;
+    // One person per line: "Name, Title or department".
+    const preparedBy = (org.preparers || []).map(RE.formatPreparer).filter(Boolean).map(esc).join("<br>");
     const summary = RE.summarize(state.risks);
     const open = summary.rated.filter(RE.isOpen);
     const orgName = org.name || "Organization name not entered";
@@ -450,7 +529,7 @@
         '<p class="rep-org">' + esc(orgName) + (org.sector ? " &middot; " + esc(org.sector) : "") + "</p>" +
         '<dl class="rep-meta-list">' +
           "<div><dt>Reporting period</dt><dd>" + esc(org.reportingPeriod || "—") + "</dd></div>" +
-          "<div><dt>Prepared by</dt><dd>" + esc(org.preparedBy || "—") + "</dd></div>" +
+          "<div><dt>Prepared by</dt><dd>" + (preparedBy || "—") + "</dd></div>" +
           "<div><dt>Date generated</dt><dd>" + esc(todayIso()) + "</dd></div>" +
         "</dl>" +
       "</header>" +
@@ -549,7 +628,10 @@
     s.organization = {
       name: "Riverside Community Food Bank",
       sector: "Human services nonprofit (fictional)",
-      preparedBy: "IT & Risk Committee",
+      preparers: [
+        { name: "Maria Santos", title: "Treasurer, IT & Risk Committee" },
+        { name: "James Okafor", title: "Operations Director" }
+      ],
       reportingPeriod: "Q4 2026"
     };
     const plan = [

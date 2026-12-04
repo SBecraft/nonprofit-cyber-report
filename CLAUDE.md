@@ -31,8 +31,9 @@ Guidance for Claude Code when working in this repository. For where the work sta
 
 ```js
 state = {
-  schemaVersion: 1,
-  organization: { name, sector, preparedBy, reportingPeriod },
+  schemaVersion: 2,
+  organization: { name, sector, reportingPeriod,
+                  preparers: [{ name, title }] },   // up to 10; title = title or department
   risks: [{ uid, libraryId?, title, category, technical, businessImpact, boardQuestion,
             recommendation, cost, effort, likelihood (1-5), impact (1-5),
             status ("Open"|"In progress"|"Accepted"|"Mitigated"), owner, targetDate, notes,
@@ -40,7 +41,7 @@ state = {
 }
 ```
 
-If you change the schema, bump `schemaVersion`, update `validateAssessment()`, regenerate `sample-data/sample-assessment.json`, and add a test.
+Schema 1 files (one `preparedBy` string) still import: `validateAssessment()` turns it into the first person's name. If you change the schema, bump `schemaVersion`, update `validateAssessment()`, regenerate `sample-data/sample-assessment.json`, and add a test.
 
 ## Scoring rules
 

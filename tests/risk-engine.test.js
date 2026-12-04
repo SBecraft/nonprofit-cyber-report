@@ -101,6 +101,26 @@ test("import validation rejects junk and sanitizes fields", () => {
   assert.equal(r.errors.length, 1);
 });
 
+test("prepared-by people are sanitized and old files still import", () => {
+  // Schema 1 files had one "preparedBy" string.
+  const old = RE.validateAssessment({ schemaVersion: 1, organization: { preparedBy: "IT Committee" }, risks: [] });
+  assert.equal(old.assessment.schemaVersion, RE.SCHEMA_VERSION);
+  assert.deepEqual(old.assessment.organization.preparers, [{ name: "IT Committee", title: "" }]);
+  assert.equal(old.assessment.organization.preparedBy, undefined);
+
+  const many = [{ name: "A", title: "Treasurer", extra: "<b>" }, { name: "", title: "" }, "junk", null, { title: 42 }];
+  for (let i = 0; i < 20; i++) many.push({ name: "P" + i });
+  const r = RE.validateAssessment({ organization: { preparers: many }, risks: [] });
+  const list = r.assessment.organization.preparers;
+  assert.deepEqual(list[0], { name: "A", title: "Treasurer" }); // unknown keys dropped
+  assert.deepEqual(list[1], { name: "", title: "42" });          // blank and non-object entries skipped
+  assert.ok(list.length <= RE.MAX_PREPARERS);
+
+  assert.equal(RE.formatPreparer({ name: " Jo ", title: "Treasurer" }), "Jo, Treasurer");
+  assert.equal(RE.formatPreparer({ name: "", title: "Finance" }), "Finance");
+  assert.equal(RE.formatPreparer({ name: "Jo" }), "Jo");
+});
+
 test("escapeHtml neutralizes markup", () => {
   assert.equal(RE.escapeHtml('<img src=x onerror="alert(1)">'),
     "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;");

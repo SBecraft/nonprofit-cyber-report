@@ -1,9 +1,12 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "organization": {
     "name": "Hillside Youth Arts Collective",
     "sector": "Arts & education nonprofit (fictional)",
-    "preparedBy": "IT & Risk Committee",
+    "preparers": [
+      { "name": "Priya Shah", "title": "Executive Director" },
+      { "name": "Tom Alvarez", "title": "Chair, IT & Risk Committee" }
+    ],
     "reportingPeriod": "FY2027 Q1"
   },
   "risks": [

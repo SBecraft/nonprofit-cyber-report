@@ -9,7 +9,7 @@
     <td rowspan="4" valign="middle" align="center"><a href="#terms-of-use">Terms of Use</a></td>
   </tr>
   <tr><td><strong>Version</strong></td><td>1.0.0</td></tr>
-  <tr><td><strong>Download</strong></td><td><a href="#quick-start">Get the app</a></td></tr>
+  <tr><td><strong>Download</strong></td><td><a href="#download-the-app">Get the app</a></td></tr>
   <tr><td><strong>Report</strong></td><td><a href="../../issues">A problem</a> · <a href="SECURITY.md">A security flaw in the app</a></td></tr>
 </table>
 
@@ -19,6 +19,12 @@
     <td valign="middle" align="center"><em>The Board Report with its sample answers.</em><br><br><em>Click the picture to see the whole page.</em></td>
   </tr>
 </table>
+
+---
+
+<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [Running tests](#running-tests) · [Working on this with Claude Code](#working-on-this-with-claude-code) · [Limitations](#limitations) · [Author](#author) · [Terms of Use](#terms-of-use) · [License](#license)
+
+---
 
 Nonprofit boards are legally and ethically responsible for overseeing risk, but most directors are not technologists. A finding like *"No MFA on M365 tenant"* means little in a boardroom. *"One stolen password lets a criminal redirect donations or impersonate our executive director"* means a lot.
 
@@ -54,22 +60,34 @@ There is **no backend server**. Everything runs in the browser.
 - **`robots.txt`** lets search engines and AI search tools list the site, and asks AI training crawlers (such as GPTBot, ClaudeBot, Google-Extended and CCBot) not to copy it. It is a request, not a security control, and it lists no private paths, because the site has none. The crawlers that build share previews are allowed.
 - **`sitemap.xml`** lists the site's two pages for search engines. `robots.txt` points to it with a `Sitemap:` line.
 
-## Quick start
+## Download the app
 
-No install, no build.
+You can keep your own copy of the app on your computer. It's free, needs no installation and works without an internet connection. Use this if your organization doesn't allow staff to use websites or online tools for this kind of work.
 
-1. Download or clone this repository.
-2. Open the **`app`** folder and double-click **`index.html`** (or open it in Chrome, Edge, Firefox or Safari).
-3. Click **Load sample nonprofit** on the Organization tab, then open **Dashboard** and **Board report**.
+1. Go to the [latest release](../../releases/latest).
+2. Under **Assets**, download `nonprofit-cyber-report-<version>.zip` (for example, `nonprofit-cyber-report-1.0.0.zip`). It holds only the app, plus the `LICENSE`, `NOTICE` and `TERMS-OF-USE` files. You don't need the **Source code** files that GitHub adds to every release.
+3. Unzip the file.
+4. Open the `app` folder and double-click `index.html`. The app opens in your browser. To see an example, click **Load sample nonprofit**.
 
-The `app` folder holds everything the app needs, so you can copy or share that folder on its own.
+**Optional: check the download.** Each release lists the zip's SHA-256 hash. If your copy's hash matches, the file hasn't been changed. On Windows, run `certutil -hashfile nonprofit-cyber-report-1.0.0.zip SHA256` in Command Prompt; on a Mac, run `shasum -a 256 nonprofit-cyber-report-1.0.0.zip` in Terminal.
 
-Optional: to serve it locally instead of from `file://`:
+A downloaded copy doesn't update itself. To check for a newer version, compare the version number in the app's footer with the latest release.
 
-```bash
-python3 -m http.server 8000 --directory app
-# open http://localhost:8000
-```
+A downloaded copy works like the website: it saves your assessment in the browser only if you tick **Remember this assessment in this browser**, and it never sends it over the internet. To keep your work without that, use **Export assessment (.json)** and later **Import assessment (.json)**. Some of the site's security settings are sent by the web host, so they don't apply to a copy on your computer; the ones built into the page, including the block on sending anything over the internet, still do.
+
+## Running it locally
+
+The app needs no build step and no server.
+
+- **Quickest:** open `app/index.html` in a browser.
+- **Closer to the live site:** serve the folder locally, then open http://localhost:8000:
+
+  ```bash
+  cd app
+  python3 -m http.server 8000
+  ```
+
+The security headers in `app/_headers` are sent by Cloudflare, so they only apply on the live site. A local copy still never sends your assessment over the internet, and saves it only if you turn on Remember.
 
 ## Workflow
 

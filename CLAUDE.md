@@ -27,7 +27,7 @@ Guidance for Claude Code when working in this repository. For where the work sta
 - The report is also downloadable as standalone HTML; its stylesheet is the `REPORT_CSS` string in `app.js`. Keep it in sync with report-related rules in `styles.css`.
 - Security documentation lives in three places that must agree: `app/how.html#security` ("How the code is checked" and dated results under Testing), `SECURITY.md` ("How the code is checked") and the README's "Privacy & security by design" table. When GitHub security settings change or a new dated scan or test result is added, update all three.
 - GitHub CodeQL runs on every push. Review new alerts before changing code; dismiss false positives on GitHub with a recorded reason (the row-ID `Math.random()` calls in `risk-engine.js` are known false positives). Issue forms live in `.github/ISSUE_TEMPLATE/`.
-- The README's Terms of Use section is a word-for-word copy of `app/how.html#terms`, and its top table and Board report picture follow the Nonprofit Policy Builder README. When the terms change, update both. When the report's look changes, retake `assets/board-report.png` (1440×1100) and `assets/board-report-full-page.png` (full height) with the sample loaded.
+- The README's Terms of Use section and the plain-text `TERMS-OF-USE` file (for the release package, beside `LICENSE` and `NOTICE`) are word-for-word copies of `app/how.html#terms`; the README's top table and Board report picture follow the Nonprofit Policy Builder README. When the terms change, update all three. When the report's look changes, retake `assets/board-report.png` (1440×1100) and `assets/board-report-full-page.png` (full height) with the sample loaded.
 
 ## Data model
 

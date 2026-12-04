@@ -124,7 +124,8 @@ nonprofit-cyber-report/
 ├── NOTICE                      # Framework attributions; not an audit opinion
 ├── package.json                # `npm test` shortcut (no dependencies)
 ├── README.md
-└── SECURITY.md                 # How to report a security problem
+├── SECURITY.md                 # How to report a security problem
+└── TERMS-OF-USE                # Terms of Use as a plain-text file, for the release package
 ```
 
 ## Running tests

@@ -20,15 +20,13 @@
   </tr>
 </table>
 
----
-
-<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [Running tests](#running-tests) · [Working on this with Claude Code](#working-on-this-with-claude-code) · [Limitations](#limitations) · [Author](#author) · [Terms of Use](#terms-of-use) · [License](#license)
-
----
-
 Nonprofit boards are legally and ethically responsible for overseeing risk, but most directors are not technologists. A finding like *"No MFA on M365 tenant"* means little in a boardroom. *"One stolen password lets a criminal redirect donations or impersonate our executive director"* means a lot.
 
 This tool translates technical cybersecurity issues into **business impact language**, scores them on a standard likelihood × impact matrix, and generates a printable **Board Risk Report**.
+
+---
+
+<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [Running tests](#running-tests) · [Working on this with Claude Code](#working-on-this-with-claude-code) · [Limitations](#limitations) · [Author](#author) · [Terms of Use](#terms-of-use) · [License](#license)
 
 ---
 

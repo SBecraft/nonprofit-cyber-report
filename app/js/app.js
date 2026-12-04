@@ -387,6 +387,7 @@
     const wrap = $("register-wrap");
     const hiddenRight = wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft > 1;
     $("register-scroll-hint").hidden = !(state.risks.length && hiddenRight);
+    wrap.classList.toggle("is-scrolled", wrap.scrollLeft > 0); // shadow beside the fixed Issue column
   }
   window.addEventListener("resize", updateScrollHint);
   $("register-wrap").addEventListener("scroll", updateScrollHint, { passive: true });

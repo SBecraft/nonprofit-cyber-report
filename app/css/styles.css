@@ -470,6 +470,7 @@ textarea { resize: vertical; }
   .report { border: none; padding: 0; max-width: none; box-shadow: none; }
   .badge, .dot, .hm-cell, .hm-count, .kpi { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .rep-avoid-break, .rep-table tr, .report li { break-inside: avoid; } /* each action or question stays on one page */
+  .report h2, .report h2 + p { break-after: avoid; } /* a heading and its intro stay with what follows */
   .rep-appendix { break-before: page; }
   /* Help page: dark text on white, no page navigation */
   .how { padding: 0; max-width: none; color: #1d2433; }

@@ -20,8 +20,10 @@ Guidance for Claude Code when working in this repository. For where the work sta
 
 - `app/` holds only the files needed to run the app (`index.html`, `how.html`, `css/`, `js/`, and the icons `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`), so it can be copied, zipped or hosted on its own. Keep tests, docs, sample data and project files outside it.
 - `app/js/risk-engine.js` — pure functions and data (issue library, scales, scoring, summary, heat map, validation, escaping). **No DOM, no storage.** UMD wrapper: `window.RiskEngine` in browser, `module.exports` in Node.
-- `app/js/app.js` — all DOM work. Single in-memory `state` object; every mutation calls `changed()` → `persist()` + `renderAll()`. Rendering is full re-render per tab section (small data, keep it simple).
-- `app/css/styles.css` — CSS custom properties on `:root`, dark mode via `prefers-color-scheme`, and an `@media print` block that prints only `#report`.
+- `app/js/app.js` — all DOM work. Single in-memory `state` object; every mutation calls `changed()` → `persist()` + `renderAll()`. Rendering is full re-render per tab section (small data, keep it simple). Text boxes that must keep the cursor (organization fields, Prepared by rows, register Owner) update `state` and call `persist()` on `input` without re-rendering.
+- Leave-page warning: `persist()` sets an `unsaved` flag and a `beforeunload` handler asks before the tab closes (not when Remember is on). Every edit path must go through `persist()`; any new way of loading or saving a whole assessment (like Load sample, Import, Clear, Export) must set `unsaved = false` afterwards.
+- `app/css/styles.css` — CSS custom properties on `:root`, dark mode via `prefers-color-scheme`, and an `@media print` block that prints only `#report`. Print rules keep rows, list items and the heat map whole (`break-inside: avoid`), keep each report heading and its intro with what follows (`break-after: avoid`), and start the appendix on a new page.
+- Risk register: the table scrolls sideways inside `#register-wrap`, with the Issue column sticky, scroll shadows and a "Scroll right…" hint driven by `updateScrollHint()`. Sticky cells need solid backgrounds; `box-shadow` on cells does not draw with `border-collapse: collapse`, so edge shadows use `::after`.
 - The report is also downloadable as standalone HTML; its stylesheet is the `REPORT_CSS` string in `app.js`. Keep it in sync with report-related rules in `styles.css`.
 - Security documentation lives in three places that must agree: `app/how.html#security` ("How the code is checked" and dated results under Testing), `SECURITY.md` ("How the code is checked") and the README's "Privacy & security by design" table. When GitHub security settings change or a new dated scan or test result is added, update all three.
 - GitHub CodeQL runs on every push. Review new alerts before changing code; dismiss false positives on GitHub with a recorded reason (the row-ID `Math.random()` calls in `risk-engine.js` are known false positives). Issue forms live in `.github/ISSUE_TEMPLATE/`.
@@ -65,6 +67,6 @@ python3 -m http.server 8000 --directory app   # optional local server
 
 - Run the tests.
 - Open `app/index.html`, click **Load sample nonprofit**, check every tab and the browser console (CSP violations show there).
-- Check Print preview of the Board Report.
+- Check Print preview of the Board Report, including where pages break (no heading left alone at the bottom of a page).
 - Keep accessibility: labeled inputs, keyboard-navigable tabs, ratings never conveyed by color alone (badges carry text).
 - Update `HANDOFF.md` with every change: it records where the work stands (current state, a dated log, open items). It is ignored by Git and stays on this computer, so private notes go there, never in this file.

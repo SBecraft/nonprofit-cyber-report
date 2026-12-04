@@ -44,9 +44,24 @@
 
   function rememberEnabled() { return safeGet(REMEMBER_KEY) === "1"; }
 
+  // True once the user changes something that is not yet kept anywhere:
+  // cleared after loading the sample, importing, clearing or exporting.
+  let unsaved = false;
+
   function persist() {
+    unsaved = true;
     if (rememberEnabled()) safeSet(STORAGE_KEY, JSON.stringify(state));
   }
+
+  // Closing or reloading the tab with unsaved work asks first. Browsers show
+  // their own "Leave site?" wording; pages cannot set the text.
+  window.addEventListener("beforeunload", function (e) {
+    // A half-filled "Add a custom issue" form counts too: it is not saved anywhere.
+    const draft = ["c-title", "c-impact", "c-rec"].some(function (id) { return $(id).value.trim(); });
+    if (!draft && (!unsaved || rememberEnabled() || !hasWork())) return;
+    e.preventDefault();
+    e.returnValue = ""; // older browsers need this to show the dialog
+  });
 
   function loadPersisted() {
     if (!rememberEnabled()) return;
@@ -228,6 +243,7 @@
     } else {
       safeRemove(REMEMBER_KEY);
       safeRemove(STORAGE_KEY);
+      unsaved = true; // the work now exists only in this tab
       setStatus("Browser storage turned off and cleared.");
     }
   });
@@ -243,6 +259,7 @@
     if (hasWork() && !window.confirm("Replace the current assessment with the sample?")) return;
     state = buildSample();
     changed();
+    unsaved = false; // the sample can be loaded again
     setStatus("Sample nonprofit loaded. Open the Dashboard or Board report tab.");
   });
 
@@ -251,12 +268,14 @@
     state = emptyState();
     safeRemove(STORAGE_KEY);
     changed();
+    unsaved = false;
     setStatus("All data cleared.");
   });
 
   $("btn-export").addEventListener("click", function () {
     const name = (state.organization.name || "assessment").replace(/[^a-z0-9]+/gi, "-").toLowerCase();
     downloadFile(name + "-cyber-risk-" + todayIso() + ".json", JSON.stringify(state, null, 2), "application/json");
+    unsaved = false;
     setStatus("Assessment exported. Store the file somewhere secure — it describes your weaknesses.");
   });
 
@@ -279,6 +298,7 @@
       }
       state = result.assessment;
       changed();
+      unsaved = false; // the file still holds it
       setStatus("Imported " + state.risks.length + " risks." + (result.errors.length ? " " + result.errors.join(" ") : ""));
     };
     reader.onerror = function () { setStatus("Could not read the file."); };
@@ -406,6 +426,18 @@
     else if (field === "status") risk.status = RE.STATUSES.indexOf(e.target.value) >= 0 ? e.target.value : "Open";
     else risk[field] = String(e.target.value).slice(0, 100);
     changed();
+  });
+
+  // Text boxes save as you type (no re-render, so the cursor stays put), so an
+  // edit made just before closing the tab is kept and counts as unsaved work.
+  $("register-body").addEventListener("input", function (e) {
+    if (e.target.type !== "text") return;
+    const row = e.target.closest("tr");
+    const field = e.target.getAttribute("data-field");
+    const risk = row && field && findRisk(row.getAttribute("data-uid"));
+    if (!risk) return;
+    risk[field] = String(e.target.value).slice(0, 100);
+    persist();
   });
 
   $("register-body").addEventListener("click", function (e) {
@@ -617,7 +649,7 @@
     ".rep-meta-list{display:flex;flex-wrap:wrap;gap:2.5rem;font-family:system-ui,sans-serif;margin:0;padding-top:1rem;border-top:1px solid #e2ded5}.rep-meta-list dt{font-size:.75rem;color:#656d7d;margin-bottom:.25rem}.rep-meta-list dd{margin:0;font-weight:500}",
     ".rep-posture{display:flex;gap:1rem;align-items:center;font-family:system-ui,sans-serif;font-weight:500;margin:1rem 0}.rep-posture-note{font-family:system-ui,sans-serif;font-size:.8125rem;color:#656d7d;margin:-.5rem 0 1rem}.rep-meta{color:#4a5468;font-size:.8125rem;font-family:system-ui,sans-serif}",
     ".rep-small{font-size:.75rem}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.5rem}.nw{white-space:nowrap}",
-    "@media print{@page{margin:16mm}body{margin:0;max-width:none}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}.rep-appendix{break-before:page}}"
+    "@media print{@page{margin:16mm}body{margin:0;max-width:none}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
   ].join("");
 
   $("btn-download-report").addEventListener("click", function () {

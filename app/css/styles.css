@@ -262,6 +262,28 @@ textarea { resize: vertical; }
 
 /* Register ------------------------------------------------------------ */
 .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
+/* Scroll shadows: a soft shadow shows on whichever side has hidden columns.
+   The "local" covers move with the content and hide the shadow at each end. */
+#register-wrap {
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) left / 3rem 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, transparent) right / 3rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .18), transparent) left / 1rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .18), transparent) right / 1rem 100% no-repeat scroll,
+    var(--surface);
+}
+@media (prefers-color-scheme: dark) {
+  #register-wrap {
+    background:
+      linear-gradient(to right, var(--surface) 30%, transparent) left / 3rem 100% no-repeat local,
+      linear-gradient(to left, var(--surface) 30%, transparent) right / 3rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .6), transparent) left / 1rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .6), transparent) right / 1rem 100% no-repeat scroll,
+      var(--surface);
+  }
+}
+#register-wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.scroll-hint { margin: 0 0 .5rem; font-size: .8125rem; color: var(--ink-muted); text-align: right; }
 .register { width: 100%; border-collapse: collapse; font-size: .875rem; min-width: 1000px; }
 .register th, .register td { padding: .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .register tbody tr:last-child > * { border-bottom: none; }

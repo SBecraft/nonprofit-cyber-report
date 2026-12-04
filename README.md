@@ -1,6 +1,6 @@
 # Nonprofit Cyber Report
 
-**Board-level cyber risk reporting for nonprofits: turn technical findings into board-ready business risk.**
+**Board-level cyber risk reporting for nonprofits: turn technical security findings into a plain-language risk report for your board.**
 
 <table>
   <tr>

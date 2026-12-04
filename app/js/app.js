@@ -379,7 +379,17 @@
     }).join("");
     $("register-body").innerHTML = rows;
     $("register-empty").hidden = state.risks.length > 0;
+    updateScrollHint();
   }
+
+  // Show "Scroll right..." only while columns are hidden off the right edge.
+  function updateScrollHint() {
+    const wrap = $("register-wrap");
+    const hiddenRight = wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft > 1;
+    $("register-scroll-hint").hidden = !(state.risks.length && hiddenRight);
+  }
+  window.addEventListener("resize", updateScrollHint);
+  $("register-wrap").addEventListener("scroll", updateScrollHint, { passive: true });
 
   function findRisk(uid) {
     return state.risks.find(function (r) { return r.uid === uid; });

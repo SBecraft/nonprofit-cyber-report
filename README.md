@@ -167,4 +167,4 @@ Questions? [Report a problem](../../issues).
 
 Nonprofit Cyber Report © 2026 SBecraft. Free for individuals and nonprofit organizations to use for internal purposes under the Nonprofit Cyber Report License; other uses need written permission. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). To report a security problem, see [`SECURITY.md`](SECURITY.md).
 
-[Back to top](#nonprofit-cyber-report)
+<p align="center"><a href="#nonprofit-cyber-report">↑ Back to top</a></p>

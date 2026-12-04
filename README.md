@@ -49,6 +49,11 @@ There is **no backend server**. Everything runs in the browser.
 | Exports flagged as sensitive | The UI reminds users that exported assessments describe weaknesses and should be stored securely |
 | Code checked automatically | GitHub CodeQL code scanning on every change, secret scanning with push protection, Dependabot alerts (including malware alerts), and private vulnerability reporting (see [`SECURITY.md`](SECURITY.md)) |
 
+## Search engines and AI crawlers
+
+- **`robots.txt`** lets search engines and AI search tools list the site, and asks AI training crawlers (such as GPTBot, ClaudeBot, Google-Extended and CCBot) not to copy it. It is a request, not a security control, and it lists no private paths, because the site has none. The crawlers that build share previews are allowed.
+- **`sitemap.xml`** lists the site's two pages for search engines. `robots.txt` points to it with a `Sitemap:` line.
+
 ## Quick start
 
 No install, no build.
@@ -99,6 +104,8 @@ nonprofit-cyber-report/
 │   ├── css/styles.css          # Styles, incl. print stylesheet for the report
 │   ├── favicon.ico, favicon.svg, apple-touch-icon.png  # Browser tab and home-screen icons
 │   ├── _headers                # Security headers for the website host (Cloudflare Pages)
+│   ├── robots.txt              # Lets search engines list the site; asks AI training crawlers to stay out
+│   ├── sitemap.xml             # Lists the site's two pages for search engines
 │   └── js/
 │       ├── risk-engine.js      # Pure logic: issue library, scoring, validation (testable in Node)
 │       └── app.js              # UI: tabs, forms, register, dashboard, report

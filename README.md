@@ -26,7 +26,7 @@ This tool translates technical cybersecurity issues into **business impact langu
 
 ---
 
-<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [Running tests](#running-tests) · [Working on this with Claude Code](#working-on-this-with-claude-code) · [Limitations](#limitations) · [Author](#author) · [Terms of Use](#terms-of-use) · [License](#license)
+<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [Running tests](#running-tests) · [How it was built](#how-it-was-built) · [Tools used](#tools-used) · [Limitations](#limitations) · [Author](#author) · [Terms of Use](#terms-of-use) · [License](#license)
 
 ---
 
@@ -154,13 +154,22 @@ npm test
 node --test tests/risk-engine.test.js
 ```
 
-## Working on this with Claude Code
+## How it was built
 
-Open the folder in a terminal and run `claude`. `CLAUDE.md` gives Claude the project's constraints (no backend, no external dependencies, CSP, escaping rules) so its suggestions stay within scope. Example prompts:
+Nonprofit Cyber Report was conceived, designed, and developed by the creator as a GRC project to help nonprofit boards understand and oversee cybersecurity risk. The creator defined the application's purpose, scope, user experience, scoring method, issue library, plain-language business impact text, framework mappings, report layout, and security requirements.
 
-- "Add a 'residual risk' score after planned controls"
-- "Add a trend view comparing two imported assessments"
-- "Add three issues for nonprofits that process card payments, with PCI DSS mappings"
+**Claude Code**, Anthropic's AI coding assistant, was used as a development tool to help implement the application. It assisted with coding tasks, drafting issue and report text, reviewing code, and identifying potential issues.
+
+[`CLAUDE.md`](CLAUDE.md) provides standing instructions for the AI assistant, including security requirements such as escaping all input, avoiding inline scripts, and never loading external resources. These guardrails help maintain the application's security design during future development.
+
+AI-generated code and content were treated as drafts. The creator reviewed, edited, tested, and approved all code, issue text, scoring rules, framework mappings, and security controls before publication. Final decisions regarding application design, content, framework alignment, and security requirements were made by the creator.
+
+## Tools used
+
+- **Visual Studio Code:** code editor.
+- **Claude Code:** AI coding assistant used in the terminal to help write and review the code and draft content.
+- **Git:** version control for every change.
+- **GitHub CLI (`gh`):** command-line tool for working with the GitHub repository, releases and settings.
 
 ## Limitations
 

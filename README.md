@@ -16,7 +16,7 @@
 <table>
   <tr>
     <td valign="middle"><a href="assets/board-report-full-page.png"><img src="assets/board-report.png" width="640" alt="The Nonprofit Cyber Report Board report for a fictional food bank: overall cyber risk posture Critical Risk, the executive summary, counts by rating and the top risks"></a></td>
-    <td valign="middle" align="center"><em>The Board Report with its sample answers.</em><br><br><em>Click the picture to see the whole page.</em></td>
+    <td valign="middle" align="center"><em>The Board Report with its sample answers.</em><br><em>Sample organizations are fictional.</em><br><br><em>Click the picture to see the whole page.</em></td>
   </tr>
 </table>
 
@@ -26,7 +26,7 @@ This tool translates technical cybersecurity issues into **business impact langu
 
 ---
 
-<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [Running tests](#running-tests) · [How it was built](#how-it-was-built) · [Tools used](#tools-used) · [Limitations](#limitations) · [Author](#author) · [Terms of Use](#terms-of-use) · [License](#license)
+<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [Running tests](#running-tests) · [How it was built](#how-it-was-built) · [Tools used](#tools-used) · [Limitations](#limitations) · [Terms of Use](#terms-of-use) · [License](#license)
 
 ---
 
@@ -178,10 +178,6 @@ AI-generated code and content were treated as drafts. The creator reviewed, edit
 - Framework references are for orientation; verify against the current published frameworks.
 - **The framework mappings show alignment, not compliance or certification.**
 - No tool can prevent every incident. Your organization is responsible for its own security decisions.
-
-## Author
-
-Built and maintained by SBecraft, 2026. Sample organizations are fictional.
 
 ## Terms of Use
 

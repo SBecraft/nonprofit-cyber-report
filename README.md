@@ -77,7 +77,7 @@ A downloaded copy works like the website: it saves your assessment in the browse
 
 The app needs no build step and no server.
 
-- **Quickest:** open `app/index.html` in a browser.
+- **Quickest:** open the `app` folder and double-click `index.html`. The app opens in a browser tab.
 - **Closer to the live site:** serve the folder locally, then open http://localhost:8000:
 
   ```bash

@@ -26,7 +26,7 @@ This tool translates technical cybersecurity issues into **business impact langu
 
 ---
 
-<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [Running tests](#running-tests) · [How it was built](#how-it-was-built) · [Tools used](#tools-used) · [Limitations](#limitations) · [Terms of Use](#terms-of-use) · [License](#license)
+<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [How it was built](#how-it-was-built) · [Tools used](#tools-used) · [Limitations](#limitations) · [Terms of Use](#terms-of-use) · [License](#license)
 
 ---
 
@@ -142,16 +142,6 @@ nonprofit-cyber-report/
 ├── README.md
 ├── SECURITY.md                 # How to report a security problem
 └── TERMS-OF-USE                # Terms of Use as a plain-text file, for the release package
-```
-
-## Running tests
-
-Requires Node.js 18+ (no packages to install):
-
-```bash
-npm test
-# or
-node --test tests/risk-engine.test.js
 ```
 
 ## How it was built

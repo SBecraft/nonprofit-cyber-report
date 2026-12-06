@@ -18,7 +18,7 @@ Guidance for Claude Code when working in this repository. For where the work sta
 
 ## Architecture
 
-- `app/` holds only the files needed to run the app (`index.html`, `how.html`, `css/`, `js/`, the icons `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, and the host files `_headers`, `robots.txt`, `sitemap.xml`), so it can be copied, zipped or hosted on its own. Keep tests, docs, sample data and project files outside it.
+- `app/` holds only the files needed to run the app (`index.html`, `how.html`, `css/`, `js/`, the icons `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, the walkthrough video's poster `walkthrough-poster.png` (and later the video), and the host files `_headers`, `robots.txt`, `sitemap.xml`), so it can be copied, zipped or hosted on its own. Keep tests, docs, sample data and project files outside it.
 - `app/js/risk-engine.js` — pure functions and data (issue library, scales, scoring, summary, heat map, validation, escaping). **No DOM, no storage.** UMD wrapper: `window.RiskEngine` in browser, `module.exports` in Node.
 - `app/js/app.js` — all DOM work. Single in-memory `state` object; every mutation calls `changed()` → `persist()` + `renderAll()`. Rendering is full re-render per tab section (small data, keep it simple). Text boxes that must keep the cursor (organization fields, Prepared by rows, register Owner) update `state` and call `persist()` on `input` without re-rendering.
 - Leave-page warning: `persist()` sets an `unsaved` flag and a `beforeunload` handler asks before the tab closes (not when Remember is on). Every edit path must go through `persist()`; any new way of loading or saving a whole assessment (like Load sample, Import, Clear, Export) must set `unsaved = false` afterwards.

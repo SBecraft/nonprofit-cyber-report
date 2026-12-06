@@ -186,6 +186,28 @@ textarea { resize: vertical; }
 .status-msg { min-height: 1.5em; margin: 1rem 0 0; font-size: .875rem; font-weight: 500; color: var(--accent); }
 .status-msg:empty { display: none; }
 
+/* Organization tab intro and disclaimer, above "Before you start" (as in the Nonprofit Policy Builder) */
+.intro { color: var(--ink-soft); max-width: 75ch; margin: 0; }
+.disclaimer { max-width: 70ch; margin: .75rem 0 1.25rem; font-size: .875rem; border-left: 3px solid var(--medium); padding: .25rem .75rem; }
+.disclaimer strong { color: var(--ink); }
+
+/* Walkthrough video (as in the Nonprofit Policy Builder): below "Before you start" by default,
+   to the right of the intro, disclaimer and panel when there is room */
+.walk { width: 480px; max-width: 100%; margin: 0 0 1.5rem; }
+.walk figcaption { font-size: .875rem; font-weight: 500; color: var(--ink-soft); margin-bottom: .375rem; }
+.walk-soon { font-weight: 400; color: var(--ink-muted); }
+.walk img, .walk video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-sm);
+}
+@media (min-width: 1200px) { /* below this the panel's summary wraps to two lines and the bottoms no longer meet */
+  .org-top { display: grid; grid-template-columns: minmax(0, 1fr) 480px; column-gap: 2rem; align-items: start; }
+  .org-top > :not(.walk) { grid-column: 1; }
+  /* Beside the intro and disclaimer; its bottom reaches down to the bottom of the closed "Before you start" box
+     (3rem summary: 1.5rem line + 1.5rem padding, plus 2px border), so opening the panel doesn't move it */
+  .org-top > .walk { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0 0 calc(-3rem - 2px); }
+}
+
 /* "Before you start" panel (same pattern as the Nonprofit Policy Builder) */
 details.before-start {
   width: fit-content; max-width: 80ch; margin: 0 0 1.5rem;
@@ -193,7 +215,7 @@ details.before-start {
 }
 details.before-start[open] { width: auto; }
 details.before-start summary {
-  padding: .75rem 1rem; cursor: pointer; font-weight: 600; color: var(--accent);
+  padding: .75rem 1rem; line-height: 1.5rem; cursor: pointer; font-weight: 600; color: var(--accent); /* height is fixed for the video's alignment */
 }
 details.before-start summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .before-body { padding: 0 1.25rem 1rem; max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
@@ -201,14 +223,18 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .before-body ol, .before-body ul { padding-left: 1.25em; margin: .25rem 0; }
 .before-body li { margin: .25rem 0; }
 .before-body p { margin: .4rem 0; }
-.before-body a { color: var(--accent); text-underline-offset: 3px; }
+/* Links in the panel: navy text like every other link, with the disclaimer's yellow as the underline */
+.before-body a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--medium); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.before-body a:hover { color: var(--accent-hover); }
+.before-body a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .before-body .before-close { margin-top: 1rem; text-align: center; }
 
 /* Start card: sample and import. Data card: remember, export, clear */
 .start-card { padding: 1.5rem; }
 .start-card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin-bottom: .5rem; }
-.start-card .start-copy { color: var(--ink-soft); margin: 0 0 1.25rem; max-width: 60ch; }
-.start-card .button-row { margin-bottom: 0; }
+/* Compact: the sentence has set line breaks (<br>), and the box is only as wide as its longest line */
+.start-card { width: fit-content; max-width: 100%; }
+.start-card .start-copy { color: var(--ink-soft); margin: 0 0 1.25rem; }
 .data-row {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;
 }

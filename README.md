@@ -119,6 +119,7 @@ nonprofit-cyber-report/
 │   ├── how.html                # Help page: scoring, privacy, security, terms, license
 │   ├── css/styles.css          # Styles, incl. print stylesheet for the report
 │   ├── favicon.ico, favicon.svg, apple-touch-icon.png  # Browser tab and home-screen icons
+│   ├── walkthrough-poster.png  # First frame of the how-to video (a picture of the home page)
 │   ├── _headers                # Security headers for the website host (Cloudflare Pages)
 │   ├── robots.txt              # Lets search engines list the site; asks AI training crawlers to stay out
 │   ├── sitemap.xml             # Lists the site's two pages for search engines

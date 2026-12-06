@@ -22,7 +22,7 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">&#9670;</span>
         <div>
-          <p class="tagline">Turn technical security findings into a plain-language risk report for your board</p>
+          <p class="tagline">Turn technical security findings into a plain-English risk report for your board</p>
           <h1>Nonprofit Cyber Report</h1>
         </div>
       </div>
@@ -49,11 +49,11 @@
     <!-- 1. ORGANIZATION ------------------------------------------------ -->
     <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" class="panel">
       <div class="org-top">
-      <p class="intro">Fill in a few details about your organization, tick the security issues it has, and Nonprofit Cyber Report turns them into an easy-to-understand, plain-language report for your board: what each issue could cost your mission, donors and reputation, how serious it is, what to fix first, and what directors should ask management. Change a rating and the dashboard and report update instantly. Built for small nonprofits, including organizations without IT staff. Your assessment stays in your browser. This app never sends it over the internet and saves it only if you ask. Once you print, export or save, handle the files like any other confidential board paper.</p>
+      <p class="intro">Fill in a few details about your organization, tick the security issues it has, and Nonprofit Cyber Report turns them into a plain-English report for your board: what each issue could cost your mission, donors and reputation, how serious it is, what to fix first, and what directors should ask management. Change a rating and the dashboard and report update instantly. Built for small nonprofits, including organizations without IT staff. Your assessment stays in your browser. This app never sends it over the internet and saves it only if you ask. Once you print, export or save, handle the files like any other confidential board paper.</p>
       <p class="disclaimer"><strong>Self-assessment, not an audit.</strong> The ratings are only as good as the answers behind them. Use them to start the board&rsquo;s conversation, and have a qualified security professional confirm them before you rely on them for insurance, funding or compliance decisions.</p>
 
       <details class="before-start" id="before-start">
-        <summary>Before you start: how it works and how your data is protected (2-minute read)</summary>
+        <summary>Before you start: what to know and what to gather (2-minute read)</summary>
         <div class="before-body">
           <h3>Free, private, nothing to install</h3>
           <ul>
@@ -109,21 +109,24 @@
       </figure>
       </div>
 
-      <div class="card start-card">
-        <h3>See a sample report first</h3>
-        <p class="start-copy">Load a fictional community food bank with eight<br> findings already rated, to see what a finished board<br> report looks like.</p>
-        <button type="button" class="btn primary btn-lg" id="btn-load-sample">Load sample nonprofit</button>
+      <div class="start-cards">
+        <div class="card start-card">
+          <h3>See a sample report first</h3>
+          <p class="start-copy">Load a fictional community food bank with eight<br> findings already rated, to see what a finished board<br> report looks like.</p>
+          <button type="button" class="btn primary btn-lg" id="btn-load-sample">Load sample nonprofit</button>
+        </div>
+
+        <div class="card remember-card">
+          <label class="checkbox">
+            <input type="checkbox" id="opt-remember">
+            Remember this assessment in this browser
+          </label>
+          <p class="fine-print">Off by default. Stored on this device only (localStorage). If off, data is lost when you close the tab, so export a .json file to keep it.</p>
+        </div>
       </div>
 
       <div class="card data-card">
         <div class="data-row">
-          <div>
-            <label class="checkbox">
-              <input type="checkbox" id="opt-remember">
-              Remember this assessment in this browser
-            </label>
-            <p class="fine-print">Off by default. Stored on this device only (localStorage). If off, data is lost when you close the tab, so export a .json file to keep it.</p>
-          </div>
           <div class="link-row">
             <button type="button" class="btn-link" id="btn-export">Export assessment (.json)</button>
             <input type="file" id="file-import" accept="application/json,.json" class="visually-hidden">

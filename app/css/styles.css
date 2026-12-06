@@ -232,6 +232,11 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 /* Start card: sample and import. Data card: remember, export, clear */
 .start-card { padding: 1.5rem; }
 .start-card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin-bottom: .5rem; }
+/* Sample box and Remember box side by side; Remember drops below on narrow screens */
+.start-cards { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1.5rem; margin: 1.5rem 0; }
+.start-cards > .card { margin: 0; }
+.remember-card { flex: 0 1 26rem; }
+
 /* Compact: the sentence has set line breaks (<br>), and the box is only as wide as its longest line */
 .start-card { width: fit-content; max-width: 100%; }
 .start-card .start-copy { color: var(--ink-soft); margin: 0 0 1.25rem; }

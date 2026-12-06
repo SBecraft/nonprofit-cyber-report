@@ -111,10 +111,17 @@
     <h2>Your assessment and privacy</h2>
     <h3>Nothing is sent over the internet</h3>
     <ul>
-      <li><strong>No backend.</strong> Nonprofit Cyber Report is a set of files that runs entirely in your browser. There is no server, database, account or login.</li>
+      <li><strong>No backend.</strong> Nonprofit Cyber Report is a set of files that runs entirely in your browser. On the website, Cloudflare stores those files and sends them to your browser. That's all it does: no code runs on a server, and there is no database, account or login.</li>
       <li><strong>Your assessment stays in your browser.</strong> The app makes no network requests, so nothing you enter is sent to us or to anyone else.</li>
       <li><strong>No outside services.</strong> The app loads no outside fonts, analytics, trackers or ads. It uses fonts already on your computer.</li>
       <li><strong>Locked down by design.</strong> The app's security settings block outgoing connections and form submissions, so even a later change to the code could not quietly send your assessment anywhere.</li>
+    </ul>
+
+    <h3 id="host">What the web host sees</h3>
+    <ul>
+      <li><strong>What Cloudflare sees.</strong> Like any web host, Cloudflare receives a standard request for each file it sends: your IP address, your browser type, which file and when. It never receives anything you type.</li>
+      <li><strong>What Cloudflare keeps.</strong> Cloudflare keeps standard server logs of each request, including your IP address, under its own privacy policy (www.cloudflare.com/privacypolicy). This site adds no cookies, analytics or tracking scripts.</li>
+      <li><strong>Want no host involved at all?</strong> Download the app and run it on your own computer. See <a href="#download">Download the app</a>.</li>
     </ul>
 
     <h3>Nothing is saved unless you turn on Remember</h3>
@@ -241,6 +248,10 @@
 
     <h3 id="source">Source code</h3>
     <p>All of the app's code is public, so anyone can check how it works.</p>
+    <code class="url">https://github.com/SBecraft/nonprofit-cyber-report</code>
+
+    <h3 id="download">Download the app</h3>
+    <p>Use this if your organization doesn't allow staff to use websites or online tools for this kind of work, or if you want the most privacy. The README file on the repository's main page has the download and the steps for running your own copy. A downloaded copy runs from your own computer, so no web host is involved at all.</p>
     <code class="url">https://github.com/SBecraft/nonprofit-cyber-report</code>
 
     <h3 id="latest">Latest version</h3>

@@ -255,6 +255,16 @@
       (org.preparers || []).some(function (p) { return RE.formatPreparer(p); });
   }
 
+  // "Close this section" at the bottom of "Before you start": closes the panel and brings its heading back into view.
+  $("before-close").addEventListener("click", function () {
+    const panel = $("before-start");
+    const summary = panel.querySelector("summary");
+    panel.open = false;
+    panel.querySelector(".before-body").scrollTop = 0;
+    summary.scrollIntoView({ block: "nearest" });
+    summary.focus({ preventScroll: true });
+  });
+
   $("btn-load-sample").addEventListener("click", function () {
     if (hasWork() && !window.confirm("Replace the current assessment with the sample?")) return;
     state = buildSample();

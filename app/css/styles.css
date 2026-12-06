@@ -190,7 +190,8 @@ textarea { resize: vertical; }
 .disclaimer strong { color: var(--ink); }
 
 /* "Continue to …" button at the bottom of each tab */
-.next-step { margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); text-align: right; }
+.next-step { margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .75rem; }
+.next-step [data-next] { margin-left: auto; } /* Continue stays at the right; Export, where there is one, at the left */
 .next-step .btn { gap: .5rem; } /* .btn is a flex box, which drops the space before the arrow */
 
 /* Walkthrough video (as in the Nonprofit Policy Builder): below "Before you start" by default,

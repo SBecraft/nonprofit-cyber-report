@@ -57,7 +57,7 @@ There is **no backend server**. Everything runs in the browser.
 
 The app saves nothing. An assessment exists only in the open browser tab: **closing or refreshing the tab erases it.** If you try to close or refresh after typing, the browser asks you to confirm first.
 
-- **Export assessment (.json)**, in the "Save your work" box on the Organization tab, downloads a file with everything you entered. **Import assessment (.json)** opens it again later, so you can pick up where you left off.
+- **Export assessment (.json)**, in the "Save your work" box on the Organization tab (and at the bottom of the Assess, Risk register and Dashboard tabs, and beside the Board report's print button), downloads a file with everything you entered. **Import assessment (.json)** opens it again later, so you can pick up where you left off.
 - The file works anywhere: in another browser, on another computer, for a colleague, or next year, when you can import this year's file and update it instead of starting over.
 - Export whenever you stop, and again after big changes.
 - The file lists your organization's security weaknesses. Store it in your organization's account, not a personal one, and share it only with people who need it.

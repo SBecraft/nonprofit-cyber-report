@@ -255,11 +255,17 @@
     $("sample-msg").textContent = "";
   });
 
-  $("btn-export").addEventListener("click", function () {
+  // Export lives in "Save your work" on the Organization tab, and as a [data-export] button
+  // beside "Continue" on later tabs and in the Board report's buttons, so people can save where they work.
+  function exportAssessment() {
     const name = (state.organization.name || "assessment").replace(/[^a-z0-9]+/gi, "-").toLowerCase();
     downloadFile(name + "-cyber-risk-" + todayIso() + ".json", JSON.stringify(state, null, 2), "application/json");
     unsaved = false;
     setStatus("Assessment exported. Store the file somewhere secure — it describes your weaknesses.");
+  }
+  $("btn-export").addEventListener("click", exportAssessment);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-export]"), function (btn) {
+    btn.addEventListener("click", exportAssessment);
   });
 
   $("file-import").addEventListener("change", function (e) {

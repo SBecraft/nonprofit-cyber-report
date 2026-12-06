@@ -50,7 +50,7 @@
     <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" class="panel">
       <div class="org-top">
       <div class="intro-block">
-      <p class="intro">Enter a few details about your organization and select its security issues. Nonprofit Cyber Report instantly creates a plain-English board report explaining impacts, priorities, and questions for management. The dashboard, risk register, and report update in real time. Built for small nonprofits, even those without IT staff. Your assessment stays in your browser and is never saved or sent online. Handle any printed, exported, or saved files as confidential board&nbsp;documents.</p>
+      <p class="intro">Enter a few details about your organization and select its security issues. Nonprofit Cyber Report instantly creates a plain-English board report explaining impacts, priorities, and questions for management. The risk register, dashboard, and report update as soon as you change an answer. Built for small nonprofits, even those without IT staff. Your assessment stays in your browser and is never saved or sent online. Handle any printed, exported, or saved files as confidential board&nbsp;documents.</p>
       <p class="disclaimer"><strong>Self-assessment, not an audit.</strong> The ratings are only as good as the answers behind them. Use them to start the board&rsquo;s conversation, and have a qualified security professional confirm them before you rely on them for insurance, funding or compliance decisions.</p>
       </div>
 
@@ -182,7 +182,7 @@
           <div class="span-2"><button type="submit" class="btn primary">Add to register</button></div>
         </form>
       </details>
-      <p class="next-step no-print"><button type="button" class="btn primary" data-next="tab-register">Continue to Risk register <span aria-hidden="true">&rarr;</span></button></p>
+      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-register">Continue to Risk register <span aria-hidden="true">&rarr;</span></button></p>
     </section>
 
     <!-- 3. REGISTER ---------------------------------------------------- -->
@@ -219,7 +219,7 @@
         </table>
       </div>
       <p id="register-empty" class="empty">No risks yet. Tick issues on the <strong>Assess</strong> tab or load the sample nonprofit.</p>
-      <p class="next-step no-print"><button type="button" class="btn primary" data-next="tab-dashboard">Continue to Dashboard <span aria-hidden="true">&rarr;</span></button></p>
+      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-dashboard">Continue to Dashboard <span aria-hidden="true">&rarr;</span></button></p>
     </section>
 
     <!-- 4. DASHBOARD --------------------------------------------------- -->
@@ -240,7 +240,7 @@
           </table>
         </div>
       </div>
-      <p class="next-step no-print"><button type="button" class="btn primary" data-next="tab-report">Continue to Board report <span aria-hidden="true">&rarr;</span></button></p>
+      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-report">Continue to Board report <span aria-hidden="true">&rarr;</span></button></p>
     </section>
 
     <!-- 5. REPORT ------------------------------------------------------ -->
@@ -248,6 +248,7 @@
       <div class="button-row report-actions no-print">
         <button type="button" class="btn primary" id="btn-print">Print / Save as PDF</button>
         <button type="button" class="btn" id="btn-download-report">Download report (.html)</button>
+        <button type="button" class="btn" data-export>Export assessment (.json)</button>
       </div>
       <article id="report" class="report"></article>
     </section>

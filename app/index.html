@@ -22,7 +22,7 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">&#9670;</span>
         <div>
-          <p class="tagline">Turn technical security findings into a plain-English risk report for your board</p>
+          <p class="tagline">A plain-English cyber risk report for your board, no IT experience needed</p>
           <h1>Nonprofit Cyber Report</h1>
         </div>
       </div>
@@ -114,7 +114,10 @@
         <div class="card start-card">
           <h3>See a sample report first</h3>
           <p class="start-copy">Load a fictional community food bank with eight findings already rated, to see what a finished board report looks like. Then just click through the tabs to see each step.</p>
-          <button type="button" class="btn primary btn-lg" id="btn-load-sample">Load sample nonprofit</button>
+          <div class="sample-row">
+            <button type="button" class="btn primary btn-lg" id="btn-load-sample">Load sample nonprofit</button>
+            <p id="sample-msg" class="sample-msg" role="status"></p>
+          </div>
         </div>
 
         <div class="card save-card">
@@ -125,7 +128,7 @@
             <input type="file" id="file-import" accept="application/json,.json" class="visually-hidden">
             <label class="btn btn-lg" for="file-import">Import assessment (.json)</label>
           </div>
-          <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+          <p id="status-msg" class="visually-hidden" role="status" aria-live="polite"></p><!-- screen readers only: confirmations are announced, not shown -->
         </div>
       </div>
 

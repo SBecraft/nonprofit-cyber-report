@@ -1,6 +1,6 @@
 # Nonprofit Cyber Report
 
-**Board-level cyber risk reporting for nonprofits: turn technical security findings into a plain-language risk report for your board.**
+**Board-level cyber risk reporting for nonprofits: a plain-English risk report for your board, no IT experience needed.**
 
 <table>
   <tr>
@@ -100,7 +100,7 @@ The security headers in `app/_headers` are sent by Cloudflare, so they only appl
 
 1. **Organization** – name, sector, preparer, reporting period
 2. **Assess** – tick the issues that apply (or add custom ones)
-3. **Risk Register** – tailor likelihood/impact, assign owners and dates
+3. **Risk Register** – tailor likelihood/impact, assign owners, due dates and statuses
 4. **Dashboard** – review posture and heat map
 5. **Board Report** – print to PDF or download for the board packet
 

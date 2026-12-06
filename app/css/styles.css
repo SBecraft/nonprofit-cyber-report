@@ -183,8 +183,6 @@ input[type="text"]:hover, input[type="date"]:hover, select:hover, textarea:hover
 input::placeholder, textarea::placeholder { color: var(--ink-muted); }
 textarea { resize: vertical; }
 
-.status-msg { min-height: 1.5em; margin: 1rem 0 0; font-size: .875rem; font-weight: 500; color: var(--accent); }
-.status-msg:empty { display: none; }
 
 /* Organization tab intro and disclaimer, above "Before you start" (as in the Nonprofit Policy Builder) */
 .intro { color: var(--ink-soft); max-width: 75ch; margin: 0; text-wrap: pretty; } /* no single word left on the last line */
@@ -236,6 +234,9 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 
 /* "See a sample report first" and "Save your work": two equal boxes across the app width,
    stacked on narrow screens */
+.sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.sample-msg { margin: 0; font-size: .875rem; font-weight: 500; color: var(--accent); }
+.sample-msg:empty { display: none; }
 .start-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
 .start-cards > .card { margin: 0; padding: 1.5rem; }
 .start-cards h3 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin-bottom: .5rem; }

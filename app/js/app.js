@@ -101,9 +101,14 @@
     }).join("");
   }
 
+  // Confirmations ("Imported 8 risks.") go to a visually hidden live region: screen readers
+  // announce them, nothing shows on screen. Problems must not go unnoticed, so they pop up.
   function setStatus(msg) {
-    const el = $("status-msg");
-    el.textContent = msg;
+    $("status-msg").textContent = msg;
+  }
+  function showProblem(msg) {
+    setStatus("");
+    window.alert(msg);
   }
 
   function changed() {
@@ -237,7 +242,8 @@
     state = buildSample();
     changed();
     unsaved = false; // the sample can be loaded again
-    setStatus("Sample nonprofit loaded. Open the Dashboard or Board report tab.");
+    setStatus("");
+    $("sample-msg").textContent = "Sample nonprofit loaded."; // shown beside the button, and announced
   });
 
   $("btn-clear").addEventListener("click", function () {
@@ -246,6 +252,7 @@
     changed();
     unsaved = false;
     setStatus(""); // no message here: the confirm dialog and the emptied fields say it; this also clears any earlier message
+    $("sample-msg").textContent = "";
   });
 
   $("btn-export").addEventListener("click", function () {
@@ -259,14 +266,14 @@
     const file = e.target.files && e.target.files[0];
     e.target.value = "";
     if (!file) return;
-    if (file.size > 1024 * 1024) { setStatus("File too large (max 1 MB)."); return; }
+    if (file.size > 1024 * 1024) { showProblem("That file is too large to import (the limit is 1 MB)."); return; }
     const reader = new FileReader();
     reader.onload = function () {
       let parsed;
       try { parsed = JSON.parse(String(reader.result)); }
-      catch (err) { setStatus("That file is not valid JSON."); return; }
+      catch (err) { showProblem("That file could not be imported. Choose an assessment file (.json) exported from Nonprofit Cyber Report."); return; }
       const result = RE.validateAssessment(parsed);
-      if (!result.ok) { setStatus("Import failed: " + result.errors.join(" ")); return; }
+      if (!result.ok) { showProblem("That file could not be imported. " + result.errors.join(" ")); return; }
       // Asked only after the file passes validation, and only if there is work to lose.
       if (hasWork() && !window.confirm("Replace the current assessment with the imported file? Export the current one first if you want to keep it.")) {
         setStatus("Import cancelled. Your current assessment is unchanged.");
@@ -275,9 +282,11 @@
       state = result.assessment;
       changed();
       unsaved = false; // the file still holds it
-      setStatus("Imported " + state.risks.length + " risks." + (result.errors.length ? " " + result.errors.join(" ") : ""));
+      setStatus("Imported " + state.risks.length + " risks.");
+      $("sample-msg").textContent = ""; // the sample is no longer what is loaded
+      if (result.errors.length) window.alert("The file was imported, with these notes: " + result.errors.join(" "));
     };
-    reader.onerror = function () { setStatus("Could not read the file."); };
+    reader.onerror = function () { showProblem("The file could not be read. Try choosing it again."); };
     reader.readAsText(file);
   });
 

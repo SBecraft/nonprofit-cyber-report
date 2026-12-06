@@ -53,8 +53,8 @@ Defaults are starting points. The register lets the assessor adjust both values 
 |---|---|---|
 | Open | Identified, no action yet | Yes |
 | In progress | Remediation underway | Yes |
-| Accepted | Management/board formally accepts the risk | Yes, and listed separately |
-| Mitigated | Controls in place; residual risk acceptable | No (shown in appendix) |
+| Accepted | Leadership has decided not to fix it for now and to live with the risk, usually because fixing it would cost more than the harm it could cause | Yes, and listed separately |
+| Mitigated | Fixed, or improved enough that it is no longer a concern (controls in place; residual risk acceptable) | No (shown in appendix) |
 
 ## Framework alignment
 

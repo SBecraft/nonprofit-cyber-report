@@ -26,7 +26,7 @@ This tool translates technical cybersecurity issues into **business impact langu
 
 ---
 
-<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [How it was built](#how-it-was-built) · [Tools used](#tools-used) · [Limitations](#limitations) · [Terms of Use](#terms-of-use) · [License](#license)
+<a id="contents"></a>**Contents:** [Features](#features) · [Privacy & security by design](#privacy--security-by-design) · [Saving your work](#saving-your-work) · [Search engines and AI crawlers](#search-engines-and-ai-crawlers) · [Download the app](#download-the-app) · [Running it locally](#running-it-locally) · [Workflow](#workflow) · [Scoring](#scoring) · [Project structure](#project-structure) · [How it was built](#how-it-was-built) · [Tools used](#tools-used) · [Limitations](#limitations) · [Terms of Use](#terms-of-use) · [License](#license)
 
 ---
 
@@ -48,10 +48,19 @@ There is **no backend server**. Everything runs in the browser.
 |---|---|
 | No data leaves the device | Content-Security-Policy `connect-src 'none'` blocks all network requests from scripts |
 | No third-party code | No CDNs, frameworks, fonts or analytics; all assets are local |
-| No silent storage | Browser storage (localStorage) is **opt-in** and can be cleared in one click |
+| Nothing stored | The app uses **no browser storage** (no cookies, localStorage or IndexedDB); work is kept only in a file the user exports |
 | Untrusted input handled safely | Imported JSON is validated, size-limited and sanitized; all user text is HTML-escaped before rendering |
 | Exports flagged as sensitive | The UI reminds users that exported assessments describe weaknesses and should be stored securely |
 | Code checked automatically | GitHub CodeQL code scanning on every change, secret scanning with push protection, Dependabot alerts (including malware alerts), and private vulnerability reporting (see [`SECURITY.md`](SECURITY.md)) |
+
+## Saving your work
+
+The app saves nothing. An assessment exists only in the open browser tab: **closing or refreshing the tab erases it.** If you try to close or refresh after typing, the browser asks you to confirm first.
+
+- **Export assessment (.json)**, in the "Save your work" box on the Organization tab, downloads a file with everything you entered. **Import assessment (.json)** opens it again later, so you can pick up where you left off.
+- The file works anywhere: in another browser, on another computer, for a colleague, or next year, when you can import this year's file and update it instead of starting over.
+- Export whenever you stop, and again after big changes.
+- The file lists your organization's security weaknesses. Store it in your organization's account, not a personal one, and share it only with people who need it.
 
 ## Search engines and AI crawlers
 
@@ -71,7 +80,7 @@ You can keep your own copy of the app on your computer. It's free, needs no inst
 
 A downloaded copy doesn't update itself. To check for a newer version, compare the version number in the app's footer with the latest release.
 
-A downloaded copy works like the website: it saves your assessment in the browser only if you tick **Remember this assessment in this browser**, and it never sends it over the internet. To keep your work without that, use **Export assessment (.json)** and later **Import assessment (.json)**. Some of the site's security settings are sent by the web host, so they don't apply to a copy on your computer; the ones built into the page, including the block on sending anything over the internet, still do.
+A downloaded copy works like the website: it never saves your assessment or sends it over the internet. To keep your work, use **Export assessment (.json)** and later **Import assessment (.json)**. Some of the site's security settings are sent by the web host, so they don't apply to a copy on your computer; the ones built into the page, including the block on sending anything over the internet, still do.
 
 ## Running it locally
 
@@ -85,7 +94,7 @@ The app needs no build step and no server.
   python3 -m http.server 8000
   ```
 
-The security headers in `app/_headers` are sent by Cloudflare, so they only apply on the live site. A local copy still never sends your assessment over the internet, and saves it only if you turn on Remember.
+The security headers in `app/_headers` are sent by Cloudflare, so they only apply on the live site. A local copy still never saves your assessment or sends it over the internet.
 
 ## Workflow
 
@@ -172,13 +181,13 @@ AI-generated code and content were treated as drafts. The creator reviewed, edit
 
 ## Terms of Use
 
-Last updated: November 30, 2026
+Last updated: December 6, 2026
 
 By using Nonprofit Cyber Report, you agree to these terms.
 
 - **Free to use.** The app is free for individuals and nonprofit organizations, for internal use, under the Nonprofit Cyber Report License (see [License](#license)).
 - **Indicative ratings, not an audit.** Risk ratings are based on your own self-assessment. They are not an audit opinion or professional advice, and may not reflect every risk your organization faces. Have qualified professionals validate them before relying on them.
-- **Your assessment and reports.** The app doesn't send what you enter, and saves it only if you turn on Remember. Once you export, print or save a report or assessment, keeping it safe is your responsibility.
+- **Your assessment and reports.** The app doesn't send or save what you enter. Once you export, print or save a report or assessment, keeping it safe is your responsibility.
 - **Provided as is.** The app and its reports are provided as is, without warranty of any kind. They may change, contain errors, or stop being available at any time.
 - **Limitation of liability.** To the fullest extent the law allows, SBecraft is not liable for any loss or damage arising from your use of the app or the reports it produces.
 - **Changes to these terms.** These terms may be updated. The date at the top shows the latest version.

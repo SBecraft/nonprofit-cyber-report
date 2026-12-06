@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="How Nonprofit Cyber Report works: how risks are scored, its NIST CSF 2.0 and CIS Controls v8.1 mappings, privacy (nothing sent online, storage only if you turn it on), printing and sharing the board report, and security.">
+  <meta name="description" content="How Nonprofit Cyber Report works: how risks are scored, its NIST CSF 2.0 and CIS Controls v8.1 mappings, privacy (nothing sent online or saved in your browser), printing and sharing the board report, and security.">
   <title>How Nonprofit Cyber Report Works</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -124,13 +124,13 @@
       <li><strong>Want no host involved at all?</strong> Download the app and run it on your own computer. See <a href="#download">Download the app</a>.</li>
     </ul>
 
-    <h3>Nothing is saved unless you turn on Remember</h3>
+    <h3 id="saving">Nothing is saved: export a file to keep your work</h3>
     <ul>
-      <li>By default, your assessment exists only in the open browser tab. <strong>Closing or refreshing the tab erases it.</strong></li>
-      <li>If you tick <strong>Remember this assessment in this browser</strong> on the Organization tab, the assessment is saved in this browser's local storage, on this device only, and reloads next time you open Nonprofit Cyber Report here.</li>
-      <li>Unticking Remember deletes the saved copy. <strong>Clear all data</strong> also deletes it.</li>
-      <li>Only turn on Remember on a device you trust. Anyone who can use this browser profile could open the assessment.</li>
-      <li>To keep your work without browser storage, use <strong>Export assessment (.json)</strong> and store the file somewhere secure.</li>
+      <li>Your assessment exists only in the open browser tab. <strong>Closing or refreshing the tab erases it.</strong> The app uses no cookies, local storage or any other browser storage.</li>
+      <li><strong>If you try to close or refresh the page after typing,</strong> your browser will ask you to confirm first.</li>
+      <li><strong>To keep your work,</strong> use <strong>Export assessment (.json)</strong>, under &ldquo;Save your work&rdquo; on the Organization tab. It downloads a file with everything you entered. Later, use <strong>Import assessment (.json)</strong> to open it and pick up where you left off.</li>
+      <li><strong>The file works anywhere.</strong> Open it in another browser or on another computer, hand it to a colleague, or import this year&rsquo;s file next year and update it instead of starting over.</li>
+      <li><strong>Export whenever you stop,</strong> and again after big changes.</li>
     </ul>
 
     <h3>Assessment files are sensitive</h3>
@@ -140,7 +140,7 @@
     <ol>
       <li>Open your browser's developer tools (F12, or right-click and choose "Inspect").</li>
       <li>Go to the <strong>Network</strong> tab. You'll see the page's own files, which loaded when it opened. Clear the list, then work through an assessment. No new requests appear. Entries from a browser extension aren't the app: try a private window, where extensions are usually off.</li>
-      <li>Go to the <strong>Application</strong> tab (or <strong>Storage</strong> in Firefox). Nothing is in local storage unless you turned on Remember.</li>
+      <li>Go to the <strong>Application</strong> tab (or <strong>Storage</strong> in Firefox). Local storage, cookies and the other storage areas are empty for this page.</li>
     </ol>
   </section>
 
@@ -203,12 +203,12 @@
   <!-- Keep these addresses as plain text, never links: the app does not link out to other sites. -->
   <section id="terms">
     <h2>Terms of Use</h2>
-    <p>Last updated: November 30, 2026</p>
+    <p>Last updated: December 6, 2026</p>
     <p>By using Nonprofit Cyber Report, you agree to these terms.</p>
     <ul>
       <li><strong>Free to use.</strong> The app is free for individuals and nonprofit organizations, for internal use, under the Nonprofit Cyber Report License (see <a href="#license">License</a>).</li>
       <li><strong>Indicative ratings, not an audit.</strong> Risk ratings are based on your own self-assessment. They are not an audit opinion or professional advice, and may not reflect every risk your organization faces. Have qualified professionals validate them before relying on them.</li>
-      <li><strong>Your assessment and reports.</strong> The app doesn't send what you enter, and saves it only if you turn on Remember. Once you export, print or save a report or assessment, keeping it safe is your responsibility.</li>
+      <li><strong>Your assessment and reports.</strong> The app doesn't send or save what you enter. Once you export, print or save a report or assessment, keeping it safe is your responsibility.</li>
       <li><strong>Provided as is.</strong> The app and its reports are provided as is, without warranty of any kind. They may change, contain errors, or stop being available at any time.</li>
       <li><strong>Limitation of liability.</strong> To the fullest extent the law allows, SBecraft is not liable for any loss or damage arising from your use of the app or the reports it produces.</li>
       <li><strong>Changes to these terms.</strong> These terms may be updated. The date at the top shows the latest version.</li>

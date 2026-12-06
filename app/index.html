@@ -49,7 +49,7 @@
     <!-- 1. ORGANIZATION ------------------------------------------------ -->
     <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" class="panel">
       <div class="org-top">
-      <p class="intro">Fill in a few details about your organization, tick the security issues it has, and Nonprofit Cyber Report turns them into a plain-English report for your board: what each issue could cost your mission, donors and reputation, how serious it is, what to fix first, and what directors should ask management. Change a rating and the dashboard and report update instantly. Built for small nonprofits, including organizations without IT staff. Your assessment stays in your browser. This app never sends it over the internet and saves it only if you ask. Once you print, export or save, handle the files like any other confidential board paper.</p>
+      <p class="intro">Fill in a few details about your organization, tick the security issues it has, and Nonprofit Cyber Report turns them into a plain-English report for your board: what each issue could cost your mission, donors and reputation, how serious it is, what to fix first, and what directors should ask management. Change an answer and the risk register, dashboard and report update instantly. Built for small nonprofits, including organizations without IT staff. Your assessment stays in your browser. This app never saves it or sends it over the internet. Once you print, export or save, handle the files like any other confidential board&nbsp;paper.</p>
       <p class="disclaimer"><strong>Self-assessment, not an audit.</strong> The ratings are only as good as the answers behind them. Use them to start the board&rsquo;s conversation, and have a qualified security professional confirm them before you rely on them for insurance, funding or compliance decisions.</p>
 
       <details class="before-start" id="before-start">
@@ -77,9 +77,8 @@
           <h3>Your answers are not saved unless you save them</h3>
           <p>Everything you enter stays in this browser tab only. <strong>Closing or refreshing the tab erases it.</strong> If you try to close or refresh the page after typing, your browser will ask you to confirm first.</p>
           <ul>
-            <li><strong>Export your answers to keep them.</strong> The <strong>Export assessment (.json)</strong> link below downloads a small file with everything you entered. Later, choose <strong>Import assessment (.json)</strong>, right next to it, to open the file and pick up where you left off. Export whenever you stop, and again after big changes, so you never lose your work.</li>
+            <li><strong>Export your answers to keep them.</strong> The <strong>Export assessment (.json)</strong> button below, under &ldquo;Save your work&rdquo;, downloads a small file with everything you entered. Later, choose <strong>Import assessment (.json)</strong>, right next to it, to open the file and pick up where you left off. Export whenever you stop, and again after big changes, so you never lose your work.</li>
             <li><strong>Use the file to share or hand over the work.</strong> A colleague can import it on their own computer, and next year you can import this year&rsquo;s file and update it instead of starting over.</li>
-            <li><strong>Or let this browser remember it.</strong> Tick <strong>Remember this assessment in this browser</strong> to keep it on this device only. Use this only on a computer you trust. It is not a backup: clearing your browser data erases it, so export a file as well.</li>
             <li><strong>Pin this tab</strong> so it&rsquo;s harder to close by accident: right-click the tab and choose &ldquo;Pin&rdquo;.</li>
             <li><strong>Printing doesn&rsquo;t leave this page.</strong> <strong>Print / Save as PDF</strong> on the Board report tab prints only the report. Your answers will still be here afterward.</li>
             <li><strong>When you export, print or save, keeping the files safe is up to you.</strong> The exported file and the report list your organization&rsquo;s security weaknesses, and this app can&rsquo;t protect them once they leave this page. Use a trusted network (not public Wi-Fi), a printer you trust and your organization&rsquo;s storage. Shared printers and folders that copy to the cloud, like OneDrive, Google Drive or Dropbox, may keep a copy. Pick up printouts right away, save only to your organization&rsquo;s account, not a personal one, and share them only with people who need them.</li>
@@ -112,28 +111,20 @@
       <div class="start-cards">
         <div class="card start-card">
           <h3>See a sample report first</h3>
-          <p class="start-copy">Load a fictional community food bank with eight<br> findings already rated, to see what a finished board<br> report looks like.</p>
+          <p class="start-copy">Load a fictional community food bank with eight findings already rated, to see what a finished board report looks like. Then just click through the tabs to see each step.</p>
           <button type="button" class="btn primary btn-lg" id="btn-load-sample">Load sample nonprofit</button>
         </div>
 
-        <div class="card remember-card">
-          <label class="checkbox">
-            <input type="checkbox" id="opt-remember">
-            Remember this assessment in this browser
-          </label>
-          <p class="fine-print">Off by default. Stored on this device only (localStorage). If off, data is lost when you close the tab, so export a .json file to keep it.</p>
-        </div>
-      </div>
-
-      <div class="card data-card">
-        <div class="data-row">
-          <div class="link-row">
-            <button type="button" class="btn-link" id="btn-export">Export assessment (.json)</button>
+        <div class="card save-card">
+          <h3>Save your work</h3>
+          <p class="start-copy">This app does not save your answers. Closing or refreshing the tab will erase them, though your browser will ask for confirmation first. To save your progress, export a file and import it later to continue where you left off.</p>
+          <div class="button-row">
+            <button type="button" class="btn btn-lg" id="btn-export">Export assessment (.json)</button>
             <input type="file" id="file-import" accept="application/json,.json" class="visually-hidden">
-            <label class="btn-link" for="file-import">Import assessment (.json)</label>
+            <label class="btn btn-lg" for="file-import">Import assessment (.json)</label>
           </div>
+          <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
         </div>
-        <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
       </div>
 
       <h2 class="get-started">Get started</h2>
@@ -250,7 +241,7 @@
        so the assessment in this tab (held only in memory) is not lost. -->
   <footer class="app-footer no-print">
     <div class="shell foot-inner">
-      <p><strong>Privacy:</strong> Your assessment stays in your browser. This page loads no outside fonts, trackers or scripts and sends nothing over the internet. Nothing is saved unless you turn on Remember, and then only on this device.</p>
+      <p><strong>Privacy:</strong> Your assessment stays in this browser tab. This page loads no outside fonts, trackers or scripts and sends nothing over the internet. Nothing is saved in your browser: export a file to keep your work.</p>
       <p>Ratings are indicative and should be validated by qualified professionals.</p>
       <p>Version 1.0.0 · Mapped to NIST CSF 2.0 and CIS Controls v8.1</p>
       <p class="foot-links"><a href="how.html" target="_blank" rel="noopener">How this app works</a>&nbsp;· <a href="how.html#source" target="_blank" rel="noopener">Source code</a>&nbsp;· <a href="how.html#latest" target="_blank" rel="noopener">Latest version</a>&nbsp;· <a href="how.html#terms" target="_blank" rel="noopener">Terms of Use</a>&nbsp;· <a href="how.html#license" target="_blank" rel="noopener">License</a>&nbsp;· <a href="how.html#problem" target="_blank" rel="noopener">Report a problem</a>&nbsp;· <a href="how.html#report" target="_blank" rel="noopener">Report a security flaw in the app</a>&nbsp;· <a href="how.html#about" target="_blank" rel="noopener">Who maintains this</a></p>

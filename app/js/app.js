@@ -1,16 +1,15 @@
 /*
  * app.js — UI layer for Nonprofit Cyber Report.
- * All state lives in memory. Optional persistence uses localStorage only when
- * the user opts in. No network calls are made (and CSP connect-src 'none'
- * would block them anyway).
+ * All state lives in memory, in this tab only: the app uses no browser storage
+ * (no localStorage, cookies or IndexedDB). To keep an assessment, the user
+ * exports a .json file and imports it later. No network calls are made (and
+ * CSP connect-src 'none' would block them anyway).
  */
 (function () {
   "use strict";
 
   const RE = window.RiskEngine;
   const esc = RE.escapeHtml;
-  const STORAGE_KEY = "bcrr.assessment.v1";
-  const REMEMBER_KEY = "bcrr.remember";
 
   /* ------------------------------------------------------------------ */
   /* State                                                               */
@@ -29,49 +28,24 @@
   const $ = function (id) { return document.getElementById(id); };
 
   /* ------------------------------------------------------------------ */
-  /* Storage (opt-in)                                                    */
+  /* Unsaved work                                                        */
   /* ------------------------------------------------------------------ */
-
-  function safeGet(key) {
-    try { return window.localStorage.getItem(key); } catch (e) { return null; }
-  }
-  function safeSet(key, val) {
-    try { window.localStorage.setItem(key, val); return true; } catch (e) { return false; }
-  }
-  function safeRemove(key) {
-    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
-  }
-
-  function rememberEnabled() { return safeGet(REMEMBER_KEY) === "1"; }
 
   // True once the user changes something that is not yet kept anywhere:
   // cleared after loading the sample, importing, clearing or exporting.
   let unsaved = false;
 
-  function persist() {
-    unsaved = true;
-    if (rememberEnabled()) safeSet(STORAGE_KEY, JSON.stringify(state));
-  }
+  function markUnsaved() { unsaved = true; }
 
   // Closing or reloading the tab with unsaved work asks first. Browsers show
   // their own "Leave site?" wording; pages cannot set the text.
   window.addEventListener("beforeunload", function (e) {
     // A half-filled "Add a custom issue" form counts too: it is not saved anywhere.
     const draft = ["c-title", "c-impact", "c-rec"].some(function (id) { return $(id).value.trim(); });
-    if (!draft && (!unsaved || rememberEnabled() || !hasWork())) return;
+    if (!draft && (!unsaved || !hasWork())) return;
     e.preventDefault();
     e.returnValue = ""; // older browsers need this to show the dialog
   });
-
-  function loadPersisted() {
-    if (!rememberEnabled()) return;
-    const raw = safeGet(STORAGE_KEY);
-    if (!raw) return;
-    try {
-      const result = RE.validateAssessment(JSON.parse(raw));
-      if (result.ok) state = result.assessment;
-    } catch (e) { /* corrupted storage: ignore */ }
-  }
 
   /* ------------------------------------------------------------------ */
   /* Tabs (accessible, keyboard navigable)                               */
@@ -122,7 +96,7 @@
   }
 
   function changed() {
-    persist();
+    markUnsaved();
     renderAll();
   }
 
@@ -147,7 +121,6 @@
     });
     // Rebuilding the rows while someone types in one would lose their place.
     if (!$("preparers").contains(document.activeElement)) renderPreparers();
-    $("opt-remember").checked = rememberEnabled();
   }
 
   // "Prepared by": one row per person (name; title and department). Built with
@@ -200,7 +173,7 @@
     const field = e.target.dataset.field;
     if (!row || (field !== "name" && field !== "title")) return;
     preparerList()[Number(row.dataset.index)][field] = e.target.value.slice(0, 200);
-    persist();
+    markUnsaved();
   });
 
   $("preparers").addEventListener("click", function (e) {
@@ -209,7 +182,7 @@
     const list = preparerList();
     list.splice(i, 1);
     renderPreparers();
-    persist();
+    markUnsaved();
     const rows = $("preparers").querySelectorAll(".preparer-row");
     rows[Math.min(i, rows.length - 1)].querySelector("input").focus();
   });
@@ -219,7 +192,7 @@
     if (list.length >= RE.MAX_PREPARERS) return;
     list.push({ name: "", title: "" });
     renderPreparers();
-    persist();
+    markUnsaved();
     const rows = $("preparers").querySelectorAll(".preparer-row");
     rows[rows.length - 1].querySelector("input").focus();
   });
@@ -227,25 +200,8 @@
   Object.keys(orgFields).forEach(function (id) {
     $(id).addEventListener("input", function (e) {
       state.organization[orgFields[id]] = e.target.value.slice(0, 200);
-      persist();
+      markUnsaved();
     });
-  });
-
-  $("opt-remember").addEventListener("change", function (e) {
-    if (e.target.checked) {
-      if (safeSet(REMEMBER_KEY, "1")) {
-        persist();
-        setStatus("This assessment will be remembered in this browser only.");
-      } else {
-        e.target.checked = false;
-        setStatus("Browser storage is unavailable here. Use Export instead.");
-      }
-    } else {
-      safeRemove(REMEMBER_KEY);
-      safeRemove(STORAGE_KEY);
-      unsaved = true; // the work now exists only in this tab
-      setStatus("Browser storage turned off and cleared.");
-    }
   });
 
   // True when replacing the state would lose something the user entered.
@@ -276,7 +232,6 @@
   $("btn-clear").addEventListener("click", function () {
     if (!window.confirm("Clear all organization details and risks? This cannot be undone.")) return;
     state = emptyState();
-    safeRemove(STORAGE_KEY);
     changed();
     unsaved = false;
     setStatus("All data cleared.");
@@ -447,7 +402,7 @@
     const risk = row && field && findRisk(row.getAttribute("data-uid"));
     if (!risk) return;
     risk[field] = String(e.target.value).slice(0, 100);
-    persist();
+    markUnsaved();
   });
 
   $("register-body").addEventListener("click", function (e) {
@@ -715,7 +670,6 @@
     renderReport();
   }
 
-  loadPersisted();
   renderScaleHelp();
   renderAll();
 })();

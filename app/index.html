@@ -48,9 +48,6 @@
   <main id="main" class="shell">
     <!-- 1. ORGANIZATION ------------------------------------------------ -->
     <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" class="panel">
-      <h2>Get started</h2>
-      <p class="lede">Fill in your organization&rsquo;s details below, then work through the tabs in order: tick the issues that apply, adjust the ratings, and print the board report. Everything runs in this browser and nothing you enter is sent anywhere.</p>
-
       <details class="before-start" id="before-start">
         <summary>Before you start: how it works and how your data is protected (2-minute read)</summary>
         <div class="before-body">
@@ -61,6 +58,7 @@
             <li><strong>Locked down by design.</strong> The app&rsquo;s security settings block outgoing connections and form submissions, so even a later change to the code could not quietly send your assessment anywhere.</li>
             <li><strong>Like any website, the host (Cloudflare) sees your IP address when it sends you the page,</strong> but never anything you type. See <a href="how.html#host" target="_blank" rel="noopener">What the web host sees</a>.</li>
             <li><strong>Can&rsquo;t use a website at work, or want the most privacy?</strong> You can download the app and run it on your own computer. See <a href="how.html#download" target="_blank" rel="noopener">Download the app</a>.</li>
+            <li><strong>Know the terms.</strong> By using this app, you agree to the <a href="how.html#terms" target="_blank" rel="noopener">Terms&nbsp;of&nbsp;Use</a>.</li>
           </ul>
 
           <h3>How it works</h3>
@@ -75,7 +73,7 @@
           <h3>Your answers are not saved unless you save them</h3>
           <p>Everything you enter stays in this browser tab only. <strong>Closing or refreshing the tab erases it.</strong> If you try to close or refresh the page after typing, your browser will ask you to confirm first.</p>
           <ul>
-            <li><strong>Export your answers to keep them.</strong> The <strong>Export assessment (.json)</strong> link below downloads a small file with everything you entered. Later, choose <strong>Import assessment (.json)</strong> to open it and pick up where you left off. Export whenever you stop, and again after big changes, so you never lose your work.</li>
+            <li><strong>Export your answers to keep them.</strong> The <strong>Export assessment (.json)</strong> link below downloads a small file with everything you entered. Later, choose <strong>Import assessment (.json)</strong>, right next to it, to open the file and pick up where you left off. Export whenever you stop, and again after big changes, so you never lose your work.</li>
             <li><strong>Use the file to share or hand over the work.</strong> A colleague can import it on their own computer, and next year you can import this year&rsquo;s file and update it instead of starting over.</li>
             <li><strong>Or let this browser remember it.</strong> Tick <strong>Remember this assessment in this browser</strong> to keep it on this device only. Use this only on a computer you trust. It is not a backup: clearing your browser data erases it, so export a file as well.</li>
             <li><strong>Pin this tab</strong> so it&rsquo;s harder to close by accident: right-click the tab and choose &ldquo;Pin&rdquo;.</li>
@@ -98,12 +96,10 @@
       </details>
 
       <div class="card start-card">
-        <h3>See a finished report first</h3>
-        <p class="start-copy">Load a fictional community food bank with eight findings already rated, or open an assessment you exported earlier.</p>
+        <h3>See a sample report first</h3>
+        <p class="start-copy">Load a fictional community food bank with eight findings already rated, to see what a finished board report looks like.</p>
         <div class="button-row">
           <button type="button" class="btn primary btn-lg" id="btn-load-sample">Load sample nonprofit</button>
-          <label class="btn btn-lg" for="file-import">Import assessment (.json)</label>
-          <input type="file" id="file-import" accept="application/json,.json" class="visually-hidden">
         </div>
       </div>
 
@@ -118,14 +114,22 @@
           </div>
           <div class="link-row">
             <button type="button" class="btn-link" id="btn-export">Export assessment (.json)</button>
-            <button type="button" class="btn-link danger" id="btn-clear">Clear all data</button>
+            <input type="file" id="file-import" accept="application/json,.json" class="visually-hidden">
+            <label class="btn-link" for="file-import">Import assessment (.json)</label>
           </div>
         </div>
         <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
       </div>
 
+      <h2 class="get-started">Get started</h2>
+      <p class="lede">Fill in your organization&rsquo;s details below, then work through the tabs in order: tick the issues that apply, adjust the ratings, and print the board report. Everything runs in this browser and nothing you enter is sent anywhere.</p>
+      <p class="lede terms-line"><strong>Know the terms.</strong> By using this app, you agree to the <a href="how.html#terms" target="_blank" rel="noopener">Terms&nbsp;of&nbsp;Use</a>.</p>
+
       <div class="section-head">
-        <h3>Organization details</h3>
+        <div class="section-head-row">
+          <h3>Organization details</h3>
+          <button type="button" class="btn-link danger" id="btn-clear">Clear all data</button>
+        </div>
         <p>These appear on the cover of the board report</p>
       </div>
       <form id="org-form" class="grid-form" autocomplete="off">

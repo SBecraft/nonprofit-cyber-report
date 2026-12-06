@@ -180,14 +180,13 @@ textarea { resize: vertical; }
 .status-msg { min-height: 1.5em; margin: 1rem 0 0; font-size: .875rem; font-weight: 500; color: var(--accent); }
 .status-msg:empty { display: none; }
 
-/* Start card: one primary path, one secondary, data controls below a rule */
+/* Start card: sample and import. Data card: remember, export, clear */
 .start-card { padding: 1.5rem; }
 .start-card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin-bottom: .5rem; }
 .start-card .start-copy { color: var(--ink-soft); margin: 0 0 1.25rem; max-width: 60ch; }
 .start-card .button-row { margin-bottom: 0; }
 .data-row {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;
-  margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
 }
 .link-row { display: flex; gap: 1.5rem; align-items: center; }
 

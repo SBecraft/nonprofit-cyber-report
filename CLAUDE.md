@@ -23,7 +23,7 @@ Guidance for Claude Code when working in this repository. For where the work sta
 - `app/js/app.js` — all DOM work. Single in-memory `state` object; every mutation calls `changed()` → `markUnsaved()` + `renderAll()`. Rendering is full re-render per tab section (small data, keep it simple). Text boxes that must keep the cursor (organization fields, Prepared by rows, register Owner) update `state` and call `markUnsaved()` on `input` without re-rendering.
 - Leave-page warning: `markUnsaved()` sets an `unsaved` flag and a `beforeunload` handler asks before the tab closes. Every edit path must go through `markUnsaved()`; any new way of loading or saving a whole assessment (like Load sample, Import, Clear, Export) must set `unsaved = false` afterwards.
 - `app/css/styles.css` — CSS custom properties on `:root`, dark mode via `prefers-color-scheme`, and an `@media print` block that prints only `#report`. Print rules keep rows, list items and the heat map whole (`break-inside: avoid`), keep each report heading and its intro with what follows (`break-after: avoid`), and start the appendix on a new page.
-- Risk register: the table scrolls sideways inside `#register-wrap`, with the Issue column sticky, scroll shadows and a "Scroll right…" hint driven by `updateScrollHint()`. Sticky cells need solid backgrounds; `box-shadow` on cells does not draw with `border-collapse: collapse`, so edge shadows use `::after`.
+- Risk register: the table scrolls sideways inside `#register-wrap`, with the Issue column sticky, the editable columns (Status, Owner, Due date, Likelihood, Impact) first and the long read-only Business impact last, scroll shadows and a "Scroll right…" hint driven by `updateScrollHint()`. Sticky cells need solid backgrounds; `box-shadow` on cells does not draw with `border-collapse: collapse`, so edge shadows use `::after`. `.table-wrap` needs `position: relative`, or absolutely positioned children (the visually hidden "Remove" header) escape it and make the whole page scroll sideways.
 - The report is also downloadable as standalone HTML; its stylesheet is the `REPORT_CSS` string in `app.js`. Keep it in sync with report-related rules in `styles.css`.
 - Security documentation lives in three places that must agree: `app/how.html#security` ("How the code is checked" and dated results under Testing), `SECURITY.md` ("How the code is checked") and the README's "Privacy & security by design" table. When GitHub security settings change or a new dated scan or test result is added, update all three.
 - GitHub CodeQL runs on every push. Review new alerts before changing code; dismiss false positives on GitHub with a recorded reason (the row-ID `Math.random()` calls in `risk-engine.js` are known false positives). Issue forms live in `.github/ISSUE_TEMPLATE/`.
@@ -38,7 +38,7 @@ state = {
                   preparers: [{ name, title }] },   // up to 10; title = title or department
   risks: [{ uid, libraryId?, title, category, technical, businessImpact, boardQuestion,
             recommendation, cost, effort, likelihood (1-5), impact (1-5),
-            status ("Open"|"In progress"|"Accepted"|"Mitigated"), owner, targetDate, notes,
+            status ("Open"|"In progress"|"Accepted"|"Mitigated"), owner, targetDate (shown as "Due date"), notes,
             nist: [..], cis: [..] }]
 }
 ```

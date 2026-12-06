@@ -75,6 +75,17 @@
     });
   });
 
+  // "Continue to …" at the bottom of each tab: opens the next tab and goes back to the top,
+  // with focus on that tab so keyboard and screen reader users land in the right place.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-next]"), function (btn) {
+    btn.addEventListener("click", function () {
+      const tab = $(btn.dataset.next);
+      selectTab(tab);
+      tab.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+  });
+
   /* ------------------------------------------------------------------ */
   /* Helpers                                                             */
   /* ------------------------------------------------------------------ */
@@ -230,11 +241,11 @@
   });
 
   $("btn-clear").addEventListener("click", function () {
-    if (!window.confirm("Clear all organization details and risks? This cannot be undone.")) return;
+    if (!window.confirm("Clear all data on every tab: organization details, every risk, the dashboard and the report? This cannot be undone.")) return;
     state = emptyState();
     changed();
     unsaved = false;
-    setStatus("All data cleared.");
+    setStatus(""); // no message here: the confirm dialog and the emptied fields say it; this also clears any earlier message
   });
 
   $("btn-export").addEventListener("click", function () {
@@ -351,14 +362,16 @@
       return '<tr data-uid="' + esc(r.uid) + '">' +
         '<th scope="row"><span class="reg-title">' + esc(r.title) + "</span>" + badge(r.rating) +
           '<span class="reg-score">Score ' + r.score + "/25</span></th>" +
-        '<td><select data-field="likelihood" aria-label="Likelihood">' + levelOptions(RE.LIKELIHOOD, r.likelihood) + "</select></td>" +
-        '<td><select data-field="impact" aria-label="Impact">' + levelOptions(RE.IMPACT, r.impact) + "</select></td>" +
-        '<td class="reg-impact">' + esc(r.businessImpact) + "</td>" +
-        '<td><input type="text" data-field="owner" maxlength="100" value="' + esc(r.owner) + '" aria-label="Owner" placeholder="Name / role"></td>' +
-        '<td><input type="date" data-field="targetDate" value="' + esc(r.targetDate) + '" aria-label="Target date"></td>' +
+        // Columns people edit come first, so they show without scrolling; the long read-only
+        // business impact text is last.
         '<td><select data-field="status" aria-label="Status">' +
           RE.STATUSES.map(function (s) { return "<option" + (s === r.status ? " selected" : "") + ">" + esc(s) + "</option>"; }).join("") +
         "</select></td>" +
+        '<td><input type="text" data-field="owner" maxlength="100" value="' + esc(r.owner) + '" aria-label="Owner" placeholder="Name / role"></td>' +
+        '<td><input type="date" data-field="targetDate" value="' + esc(r.targetDate) + '" aria-label="Due date"></td>' +
+        '<td><select data-field="likelihood" aria-label="Likelihood">' + levelOptions(RE.LIKELIHOOD, r.likelihood) + "</select></td>" +
+        '<td><select data-field="impact" aria-label="Impact">' + levelOptions(RE.IMPACT, r.impact) + "</select></td>" +
+        '<td class="reg-impact">' + esc(r.businessImpact) + "</td>" +
         '<td><button type="button" class="icon-btn" data-remove aria-label="Remove ' + esc(r.title) + '">&times;</button></td>' +
         "</tr>";
     }).join("");
@@ -518,7 +531,7 @@
         return "<li><strong>" + esc(r.title) + ".</strong> " + esc(r.recommendation || "Management to propose remediation.") +
           ' <span class="rep-meta"><span class="nw">Est. cost ' + esc(r.cost || "TBD") + "</span> &middot; " +
           '<span class="nw">Effort ' + esc(r.effort || "TBD") + "</span>" +
-          (r.targetDate ? ' &middot; <span class="nw">Target ' + esc(r.targetDate) + "</span>" : "") + "</span></li>";
+          (r.targetDate ? ' &middot; <span class="nw">Due ' + esc(r.targetDate) + "</span>" : "") + "</span></li>";
       }).join("");
 
     const questions = open.filter(function (r) { return r.boardQuestion; }).slice(0, 6)

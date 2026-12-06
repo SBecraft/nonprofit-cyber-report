@@ -134,6 +134,9 @@ h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; line-height: 1
 main.shell { padding-top: 2.5rem; padding-bottom: 3rem; }
 .lede { color: var(--ink-soft); margin: 0 0 2rem; max-width: 68ch; }
 .lede:has(+ .lede) { margin-bottom: .75rem; } /* two intro paragraphs sit close together */
+.lede:has(+ .status-list) { margin-bottom: .375rem; } /* "Choose a status:" sits right above its list */
+.status-list { padding-left: 1.25rem; }
+.status-list li + li { margin-top: .25rem; }
 .section-head { margin-top: 2.5rem; }
 /* Organization tab: "Get started" sits below the sample and data cards, just above Organization details */
 .get-started { margin-top: 2.5rem; }
@@ -188,9 +191,13 @@ textarea { resize: vertical; }
 .disclaimer { max-width: 70ch; margin: .75rem 0 1.25rem; font-size: .875rem; border-left: 3px solid var(--medium); padding: .25rem .75rem; }
 .disclaimer strong { color: var(--ink); }
 
+/* "Continue to …" button at the bottom of each tab */
+.next-step { margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); text-align: right; }
+.next-step .btn { gap: .5rem; } /* .btn is a flex box, which drops the space before the arrow */
+
 /* Walkthrough video (as in the Nonprofit Policy Builder): below "Before you start" by default,
    to the right of the intro, disclaimer and panel when there is room */
-.walk { width: 480px; max-width: 100%; margin: 0 0 1.5rem; }
+.walk { width: 520px; max-width: 100%; margin: 0 0 1.5rem; }
 .walk figcaption { font-size: .875rem; font-weight: 500; color: var(--ink-soft); margin-bottom: .375rem; }
 .walk-soon { font-weight: 400; color: var(--ink-muted); }
 .walk img, .walk video {
@@ -198,11 +205,12 @@ textarea { resize: vertical; }
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-sm);
 }
 @media (min-width: 1200px) { /* below this the panel's summary wraps to two lines and the bottoms no longer meet */
-  .org-top { display: grid; grid-template-columns: minmax(0, 1fr) 480px; column-gap: 2rem; align-items: start; }
+  .org-top { display: grid; grid-template-columns: minmax(0, 1fr) 520px; column-gap: 5rem; align-items: start; }
   .org-top > :not(.walk) { grid-column: 1; }
-  /* Beside the intro and disclaimer; its bottom reaches down to the bottom of the closed "Before you start" box
+  /* Beside the intro and disclaimer (kept together in .intro-block, so any extra height goes below them, not between);
+     its bottom reaches down to the bottom of the closed "Before you start" box
      (3rem summary: 1.5rem line + 1.5rem padding, plus 2px border), so opening the panel doesn't move it */
-  .org-top > .walk { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0 0 calc(-3rem - 2px); }
+  .org-top > .walk { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 calc(-3rem - 2px); }
 }
 
 /* "Before you start" panel (same pattern as the Nonprofit Policy Builder) */
@@ -310,7 +318,9 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .lib-refs { font-size: .75rem; color: var(--ink-muted); font-family: var(--mono); }
 
 /* Register ------------------------------------------------------------ */
-.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
+/* position: relative keeps absolutely positioned children (like the screen-reader-only "Remove" header)
+   inside the scrolling box; without it they escaped and made the whole page scroll sideways */
+.table-wrap { position: relative; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
 /* Scroll shadows: a soft shadow shows on whichever side has hidden columns.
    The "local" covers move with the content and hide the shadow at each end. */
 #register-wrap {
@@ -337,6 +347,7 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .register th, .register td { padding: .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .register tbody tr:last-child > * { border-bottom: none; }
 .register thead th { font-size: .8125rem; font-weight: 500; color: var(--ink-muted); background: var(--raised); }
+.th-sub { display: block; font-size: .75rem; font-weight: 400; margin-top: .125rem; } /* plain-English line under a column name */
 .register tbody th { font-weight: 600; min-width: 200px; }
 .register tbody tr:hover { background: color-mix(in srgb, var(--raised) 50%, transparent); }
 /* The Issue column stays in view while the rest of the table scrolls sideways,
@@ -475,12 +486,14 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 /* Help page (how.html) ------------------------------------------------ */
 .how { max-width: 52rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 1.25rem) 3.5rem; }
 .how .eyebrow { font-family: var(--mono); font-size: .75rem; color: var(--accent); }
-.how h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.15; margin: .25rem 0 .5rem; }
+.how h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.15; margin: .75rem 0 1rem; }
 .how h1:focus { outline: none; } /* "Back to top" moves focus here; it is not a control */
 .how h1#top { scroll-margin-top: 200px; }
 .how .lede { margin-bottom: .5rem; }
 .how .back { font-size: .875rem; color: var(--ink-soft); margin: 0; }
-.how nav.toc { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1.25rem 0 .5rem; font-size: .875rem; }
+.how .back + .back { margin-top: .375rem; }
+.how .toc-head { font-family: var(--sans); font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0; }
+.how nav.toc { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .5rem 0 .5rem; font-size: .875rem; }
 .how section {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
   padding: clamp(1.25rem, 4vw, 2rem); margin-top: 1.25rem;
@@ -524,7 +537,7 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
   .rep-appendix { break-before: page; }
   /* Help page: dark text on white, no page navigation */
   .how { padding: 0; max-width: none; color: #1d2433; }
-  .how nav.toc, .how .back, .how .totop { display: none; }
+  .how .toc-head, .how nav.toc, .how .back, .how .totop { display: none; }
   .how section { border: 0; padding: 0; background: #fff; }
   .how table { min-width: 0; }
   .how tr, .how .note { break-inside: avoid; }

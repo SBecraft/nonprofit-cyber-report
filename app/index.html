@@ -49,8 +49,10 @@
     <!-- 1. ORGANIZATION ------------------------------------------------ -->
     <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" class="panel">
       <div class="org-top">
-      <p class="intro">Fill in a few details about your organization, tick the security issues it has, and Nonprofit Cyber Report turns them into a plain-English report for your board: what each issue could cost your mission, donors and reputation, how serious it is, what to fix first, and what directors should ask management. Change an answer and the risk register, dashboard and report update instantly. Built for small nonprofits, including organizations without IT staff. Your assessment stays in your browser. This app never saves it or sends it over the internet. Once you print, export or save, handle the files like any other confidential board&nbsp;paper.</p>
+      <div class="intro-block">
+      <p class="intro">Enter a few details about your organization and select its security issues. Nonprofit Cyber Report instantly creates a plain-English board report explaining impacts, priorities, and questions for management. The dashboard, risk register, and report update in real time. Built for small nonprofits, even those without IT staff. Your assessment stays in your browser and is never saved or sent online. Handle any printed, exported, or saved files as confidential board&nbsp;documents.</p>
       <p class="disclaimer"><strong>Self-assessment, not an audit.</strong> The ratings are only as good as the answers behind them. Use them to start the board&rsquo;s conversation, and have a qualified security professional confirm them before you rely on them for insurance, funding or compliance decisions.</p>
+      </div>
 
       <details class="before-start" id="before-start">
         <summary>Before you start: what to know and what to gather (2-minute read)</summary>
@@ -69,7 +71,7 @@
           <ol>
             <li><strong>Organization:</strong> enter your organization&rsquo;s name, sector, reporting period and who prepared the report.</li>
             <li><strong>Assess:</strong> tick the security issues that apply. Each one comes with a plain-English explanation of the business impact.</li>
-            <li><strong>Risk register:</strong> adjust how likely and how damaging each issue is, and record the owner, status and target date.</li>
+            <li><strong>Risk register:</strong> adjust how likely and how damaging each issue is, and record the owner, status and due date.</li>
             <li><strong>Dashboard:</strong> see your overall rating and a heat map of all your risks.</li>
             <li><strong>Board report:</strong> print it, save it as a PDF, or download it as a web page to share with your board.</li>
           </ol>
@@ -89,7 +91,7 @@
             <li>Organization name, sector and the reporting period (for example, Q4 2026)</li>
             <li>Names and titles of the people preparing the report</li>
             <li>What you know about your security today: for example, whether staff use multi-factor sign-in, how files are backed up, and whether staff have had security training. Your IT provider can help.</li>
-            <li>Who will own fixing each issue, and realistic target dates (they go in the Owner and Target date columns on the Risk register tab; scroll the table right to see them)</li>
+            <li>Who will own fixing each issue, and realistic due dates (they go in the Owner and Due date columns on the Risk register tab)</li>
           </ul>
 
           <h3>More help</h3>
@@ -117,7 +119,7 @@
 
         <div class="card save-card">
           <h3>Save your work</h3>
-          <p class="start-copy">This app does not save your answers. Closing or refreshing the tab will erase them, though your browser will ask for confirmation first. To save your progress, export a file and import it later to continue where you left off.</p>
+          <p class="start-copy">This app does not save your answers. Closing or refreshing the tab will erase them (with a confirmation prompt first). To save your progress, export a file and import it later to continue where you left off.</p>
           <div class="button-row">
             <button type="button" class="btn btn-lg" id="btn-export">Export assessment (.json)</button>
             <input type="file" id="file-import" accept="application/json,.json" class="visually-hidden">
@@ -134,7 +136,7 @@
       <div class="section-head">
         <div class="section-head-row">
           <h3>Organization details</h3>
-          <button type="button" class="btn-link danger" id="btn-clear">Clear all data</button>
+          <button type="button" class="btn-link danger" id="btn-clear">Clear all data on every tab</button>
         </div>
         <p>These appear on the cover of the board report</p>
       </div>
@@ -156,6 +158,7 @@
           <button type="button" class="btn-link" id="btn-add-preparer">+ Add another person</button>
         </fieldset>
       </form>
+      <p class="next-step no-print"><button type="button" class="btn primary" data-next="tab-assess">Continue to Assess <span aria-hidden="true">&rarr;</span></button></p>
     </section>
 
     <!-- 2. ASSESS ------------------------------------------------------ -->
@@ -176,28 +179,36 @@
           <div class="span-2"><button type="submit" class="btn primary">Add to register</button></div>
         </form>
       </details>
+      <p class="next-step no-print"><button type="button" class="btn primary" data-next="tab-register">Continue to Risk register <span aria-hidden="true">&rarr;</span></button></p>
     </section>
 
     <!-- 3. REGISTER ---------------------------------------------------- -->
     <section role="tabpanel" id="panel-register" aria-labelledby="tab-register" class="panel" hidden>
       <h2>Risk register</h2>
-      <p class="lede">Adjust likelihood and impact for your organization, assign owners, and track status. Mitigated risks drop out of the board summary.</p>
+      <p class="lede">A risk register is your organization&rsquo;s to-do list for security issues: each issue, how serious it is, who is fixing it, by when, and where things stand. Fill in those details for each issue, and adjust its two ratings to fit your organization. <strong>Likelihood</strong> is how likely the issue is to lead to a real problem, such as a break-in or data loss, this year: from 1 (rare) to 5 (almost certain). <strong>Impact</strong> is how much harm that problem would do to your mission, money, donors and reputation: from 1 (minimal) to 5 (severe). The two multiplied give each issue&rsquo;s score out of 25. For what each number means, open <strong>How are risks scored?</strong> below.</p>
+      <p class="lede">Choose a status:</p>
+      <ul class="lede status-list">
+        <li><strong>Open:</strong> not started.</li>
+        <li><strong>In progress:</strong> being worked on.</li>
+        <li><strong>Accepted:</strong> leadership has decided not to fix it for now and to live with the risk, usually because fixing it would cost more than the harm it could cause. It still counts toward the overall rating and is listed in the report under &ldquo;Risks formally accepted&rdquo; so the board can review the decision.</li>
+        <li><strong>Mitigated:</strong> the issue has been fixed, or improved enough that it is no longer a concern. It no longer counts toward the overall rating or the report&rsquo;s top risks.</li>
+      </ul>
       <details class="card scale-help">
         <summary>How are risks scored?</summary>
         <div id="scale-help-body"></div>
       </details>
-      <p id="register-scroll-hint" class="scroll-hint" hidden>Scroll right to see Owner, Target date and Status <span aria-hidden="true">&rarr;</span></p>
+      <p id="register-scroll-hint" class="scroll-hint" hidden>Scroll right to see the business impact <span aria-hidden="true">&rarr;</span></p>
       <div class="table-wrap" id="register-wrap" tabindex="0" role="region" aria-label="Risk register (scrolls sideways)">
         <table class="register">
           <thead>
             <tr>
               <th scope="col">Issue</th>
-              <th scope="col">Likelihood</th>
-              <th scope="col">Impact</th>
-              <th scope="col">Business impact</th>
-              <th scope="col">Owner</th>
-              <th scope="col">Target date</th>
               <th scope="col">Status</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Due date</th>
+              <th scope="col">Likelihood <span class="th-sub">How likely to happen</span></th>
+              <th scope="col">Impact <span class="th-sub">How much harm</span></th>
+              <th scope="col">Business impact</th>
               <th scope="col"><span class="visually-hidden">Remove</span></th>
             </tr>
           </thead>
@@ -205,6 +216,7 @@
         </table>
       </div>
       <p id="register-empty" class="empty">No risks yet. Tick issues on the <strong>Assess</strong> tab or load the sample nonprofit.</p>
+      <p class="next-step no-print"><button type="button" class="btn primary" data-next="tab-dashboard">Continue to Dashboard <span aria-hidden="true">&rarr;</span></button></p>
     </section>
 
     <!-- 4. DASHBOARD --------------------------------------------------- -->
@@ -225,6 +237,7 @@
           </table>
         </div>
       </div>
+      <p class="next-step no-print"><button type="button" class="btn primary" data-next="tab-report">Continue to Board report <span aria-hidden="true">&rarr;</span></button></p>
     </section>
 
     <!-- 5. REPORT ------------------------------------------------------ -->

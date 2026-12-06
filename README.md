@@ -34,7 +34,7 @@ This tool translates technical cybersecurity issues into **business impact langu
 
 - **Issue library** of 14 common nonprofit findings, each pre-translated into plain language with a board question, recommendation, cost/effort estimate, and mappings to **NIST CSF 2.0** and **CIS Controls v8.1**
 - **Custom issues** for anything not in the library
-- **Risk register** with editable likelihood, impact, owner, target date and status (Open / In progress / Accepted / Mitigated)
+- **Risk register** with editable likelihood, impact, owner, due date and status (Open / In progress / Accepted / Mitigated)
 - **Executive dashboard**: overall posture, counts by rating, 5×5 heat map
 - **Board Risk Report**: executive summary, top 5 risks, heat map, recommended board actions, questions directors should ask, accepted risks, and a framework-mapping appendix
 - **Print / Save as PDF** and **download as standalone HTML**

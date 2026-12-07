@@ -545,7 +545,7 @@
       (top ? '<p class="dash-why">The highest open risk is <strong>' + esc(top.title) + "</strong>.</p>" : "") +
       '<p class="dash-counts">' + summary.open + " open " + (summary.open === 1 ? "risk" : "risks") +
         (parts.length ? ": " + esc(parts.join(", ")) : "") + "." +
-        (mitigated ? " " + mitigated + " fixed (mitigated)." : "") + "</p>";
+        (mitigated ? " " + mitigated + " already fixed." : "") + "</p>";
   }
 
   // Every open risk (anything not Mitigated), highest first, with its status, owner and due date.
@@ -559,16 +559,15 @@
     $("open-head").textContent = "Open risks" + (state.risks.length ? " (" + open.length + ")" : "");
     if (!state.risks.length) { $("attention").innerHTML = '<p class="empty">No risks recorded yet.</p>'; return; }
 
-    const tally = { "past due": 0, "no owner": 0, "no due date": 0 };
+    const tally = { past: 0, owner: 0, date: 0 };
     const items = open.map(function (r) {
       const flags = [];
       if (r.status !== "Accepted") {
-        if (r.targetDate && r.targetDate < today) flags.push("Past due");
-        if (!String(r.owner || "").trim()) flags.push("No owner");
-        if (!r.targetDate) flags.push("No due date");
+        if (r.targetDate && r.targetDate < today) { flags.push("Past its due date"); tally.past++; }
+        if (!String(r.owner || "").trim()) { flags.push("No owner yet"); tally.owner++; }
+        if (!r.targetDate) { flags.push("No due date yet"); tally.date++; }
       }
-      flags.forEach(function (f) { tally[f.toLowerCase()]++; });
-      const facts = [r.status === "Accepted" ? "Accepted risk" : r.status];
+      const facts = [r.status === "Accepted" ? "Accepted: the organization has chosen to live with this risk" : r.status];
       if (String(r.owner || "").trim()) facts.push("Owner: " + r.owner);
       if (r.targetDate) facts.push("Due " + r.targetDate);
       return '<li><span class="open-title">' + esc(r.title) + "</span>" + badge(r.rating) +
@@ -577,13 +576,19 @@
         "</span></li>";
     }).join("");
 
-    const gaps = Object.keys(tally).filter(function (k) { return tally[k]; })
-      .map(function (k) { return tally[k] + " " + k; });
+    // Full sentences: "1 risk is past its due date, 1 has no owner and 2 have no due date."
+    const one = function (n, single, many) { return n + " " + (n === 1 ? single : many); };
+    const gaps = [];
+    if (tally.past) gaps.push(one(tally.past, "is past its due date", "are past their due dates"));
+    if (tally.owner) gaps.push(one(tally.owner, "has no owner", "have no owner"));
+    if (tally.date) gaps.push(one(tally.date, "has no due date", "have no due date"));
+    if (gaps.length) gaps[0] = gaps[0].replace(/^(\d+) /, function (m, n) { return n + (n === "1" ? " risk " : " risks "); });
+    const gapText = gaps.length > 1 ? gaps.slice(0, -1).join(", ") + " and " + gaps[gaps.length - 1] : gaps[0];
     $("attention").innerHTML =
-      '<p class="open-summary">' + (gaps.length ? "Needs attention: " + esc(gaps.join(", ")) + "."
+      '<p class="open-summary">' + (gaps.length ? "Needs attention: " + esc(gapText) + "."
         : "Every open risk has an owner and a due date, and none is past due.") + "</p>" +
       (open.length ? '<ul class="attention-list">' + items + "</ul>" : '<p class="empty">No open risks.</p>') +
-      (fixed.length ? '<p class="open-fixed"><strong>Fixed (mitigated):</strong> ' +
+      (fixed.length ? '<p class="open-fixed"><strong>Already fixed:</strong> ' +
         fixed.map(function (r) { return esc(r.title); }).join("; ") + ".</p>" : "");
   }
 

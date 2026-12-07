@@ -431,7 +431,6 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 /* A gap on a row: outlined word, so it never depends on color */
 .flag { display: inline-block; margin-left: .25rem; padding: 0 .375rem; font-size: .75rem; font-weight: 600; line-height: 1.5;
   color: var(--ink); border: 1px solid var(--ink-muted); border-radius: var(--r-sm); white-space: nowrap; }
-.open-fixed { margin: .75rem 0 0; font-size: .8125rem; color: var(--ink-muted); }
 .attention-go { margin: 1.25rem 0 0; }
 
 .dash-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; }

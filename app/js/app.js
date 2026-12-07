@@ -539,23 +539,20 @@
     const top = summary.top[0];
     const parts = ["critical", "high", "medium", "low"].filter(function (k) { return summary.counts[k]; })
       .map(function (k) { return summary.counts[k] + " " + k; });
-    const mitigated = summary.byStatus.Mitigated || 0;
     $("dash-summary").innerHTML =
       '<p class="dash-headline"><span>Overall cyber risk level</span>' + postureBadge(summary.overall) + "</p>" +
       (top ? '<p class="dash-why">The highest open risk is <strong>' + esc(top.title) + "</strong>.</p>" : "") +
       '<p class="dash-counts">' + summary.open + " open " + (summary.open === 1 ? "risk" : "risks") +
-        (parts.length ? ": " + esc(parts.join(", ")) : "") + "." +
-        (mitigated ? " " + mitigated + " already fixed." : "") + "</p>";
+        (parts.length ? ": " + esc(parts.join(", ")) : "") + ".</p>";
   }
 
   // Every open risk (anything not Mitigated), highest first, with its status, owner and due date.
   // Gaps are named in words on the row: past due, no owner, no due date. Accepted risks need
-  // no owner or date check. Fixed (Mitigated) risks get one line at the end, so every risk is accounted for.
+  // no owner or date check. Fixed (Mitigated) risks are left off the dashboard entirely.
   function renderOpenList() {
     const today = todayIso();
     const all = RE.prioritize(state.risks);
     const open = all.filter(RE.isOpen);
-    const fixed = all.filter(function (r) { return !RE.isOpen(r); });
     $("open-head").textContent = "Open risks" + (state.risks.length ? " (" + open.length + ")" : "");
     if (!state.risks.length) { $("attention").innerHTML = '<p class="empty">No risks recorded yet.</p>'; return; }
 
@@ -587,9 +584,7 @@
     $("attention").innerHTML =
       '<p class="open-summary">' + (gaps.length ? "Needs attention: " + esc(gapText) + "."
         : "Every open risk has an owner and a due date, and none is past due.") + "</p>" +
-      (open.length ? '<ul class="attention-list">' + items + "</ul>" : '<p class="empty">No open risks.</p>') +
-      (fixed.length ? '<p class="open-fixed"><strong>Already fixed:</strong> ' +
-        fixed.map(function (r) { return esc(r.title); }).join("; ") + ".</p>" : "");
+      (open.length ? '<ul class="attention-list">' + items + "</ul>" : '<p class="empty">No open risks.</p>');
   }
 
   function heatMapHtml(risks) {

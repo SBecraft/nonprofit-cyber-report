@@ -37,6 +37,10 @@
 
   function markUnsaved() { unsaved = true; }
 
+  // True from "Load sample nonprofit" until Clear, Import or "Start my own" replaces it,
+  // even if the sample has been edited: it is still the sample, not the user's own work.
+  let sampleLoaded = false;
+
   // Closing or reloading the tab with unsaved work asks first. Browsers show
   // their own "Leave site?" wording; pages cannot set the text.
   window.addEventListener("beforeunload", function (e) {
@@ -242,8 +246,27 @@
     state = buildSample();
     changed();
     unsaved = false; // the sample can be loaded again
+    sampleLoaded = true;
     setStatus("");
     $("sample-msg").textContent = "Sample nonprofit loaded."; // shown beside the button, and announced
+  });
+
+  // "Start my own" (Organization tab, beside Load sample): goes to the first field of the form.
+  // If the sample is loaded, it first offers to clear it, so no one types over the food bank's data;
+  // the user's own work is never cleared here. It also clears "Sample nonprofit loaded." beside Load sample.
+  $("btn-start").addEventListener("click", function () {
+    if (sampleLoaded) {
+      if (!window.confirm("Clear the sample and start a blank assessment? This removes the sample's details and issues from every tab, including any changes you made to them.")) return;
+      state = emptyState();
+      changed();
+      unsaved = false;
+      sampleLoaded = false;
+      setStatus("Sample cleared. Start with your organization's details.");
+    }
+    $("sample-msg").textContent = "";
+    const field = $("org-name");
+    field.scrollIntoView({ block: "center" });
+    field.focus({ preventScroll: true });
   });
 
   $("btn-clear").addEventListener("click", function () {
@@ -251,6 +274,7 @@
     state = emptyState();
     changed();
     unsaved = false;
+    sampleLoaded = false;
     setStatus(""); // no message here: the confirm dialog and the emptied fields say it; this also clears any earlier message
     $("sample-msg").textContent = "";
   });
@@ -288,6 +312,7 @@
       state = result.assessment;
       changed();
       unsaved = false; // the file still holds it
+      sampleLoaded = false;
       setStatus("Imported " + state.risks.length + " risks.");
       $("sample-msg").textContent = ""; // the sample is no longer what is loaded
       if (result.errors.length) window.alert("The file was imported, with these notes: " + result.errors.join(" "));
@@ -327,7 +352,7 @@
           '<span class="lib-cat">' + esc(item.category) + "</span>" +
           '<span class="lib-impact">' + esc(item.businessImpact) + "</span>" +
           '<span class="lib-refs">NIST CSF 2.0: ' + esc(item.nist.join(", ")) +
-            (item.cis.length ? " &middot; CIS v8.1: " + esc(item.cis.join(", ")) : "") + "</span>" +
+            (item.cis.length ? "; CIS v8.1: " + esc(item.cis.join(", ")) : "") + "</span>" +
         "</span></label>";
     }).join("");
     $("library-list").innerHTML = html;
@@ -508,7 +533,7 @@
     html += '<tr><td></td>' + [1, 2, 3, 4, 5].map(function (l) {
       return '<th scope="col" class="hm-axis hm-x">' + l + "<br>" + esc(RE.LIKELIHOOD[l].label) + "</th>";
     }).join("") + "</tr></tbody></table>" +
-      '<p class="hm-caption">Vertical: impact &middot; Horizontal: likelihood &middot; Numbers = open risks in that cell</p>';
+      '<p class="hm-caption">Rows show impact and columns show likelihood. Each number is how many open risks sit in that square.</p>';
     return html;
   }
 
@@ -524,6 +549,26 @@
   /* ------------------------------------------------------------------ */
   /* 5. Board Report                                                     */
   /* ------------------------------------------------------------------ */
+
+  // The library rates cost as $, $$ or $$$. On the report a treasurer needs money, so these
+  // become rough ranges for a small nonprofit. Anything else (a custom value) shows as typed.
+  const COST_TEXT = {
+    "$": "often free, or under $500 a year",
+    "$$": "about $500 to $5,000",
+    "$$$": "over $5,000; needs a budget line"
+  };
+  function costText(cost) {
+    return COST_TEXT[cost] || cost || "to be estimated";
+  }
+
+  // Free and low-cost help, printed with each link written out because the report is read on paper.
+  const RESOURCES = [
+    ["TechSoup", "https://www.techsoup.org", "Donated and discounted software, hardware and training for nonprofits."],
+    ["Microsoft for Nonprofits", "https://www.microsoft.com/nonprofits", "Donated and discounted Microsoft 365 plans, which include multi-factor sign-in and security tools."],
+    ["Google for Nonprofits", "https://www.google.com/nonprofits", "Google Workspace at no cost for eligible nonprofits, with security settings and 2-step verification."],
+    ["CISA Cyber Hygiene Services", "https://www.cisa.gov/cyber-hygiene-services", "Free vulnerability scanning from the U.S. Cybersecurity and Infrastructure Security Agency, for eligible organizations."],
+    ["Global Cyber Alliance Cybersecurity Toolkit", "https://gcatoolkit.org", "Free step-by-step guides and tools for small organizations."]
+  ];
 
   function reportHtml() {
     const org = state.organization;
@@ -544,16 +589,16 @@
         // Each meta item is kept on one line (a date like 2026-11-30 could otherwise break at a hyphen),
         // and the print CSS keeps each list item on one page.
         return "<li><strong>" + esc(r.title) + ".</strong> " + esc(r.recommendation || "Management to propose remediation.") +
-          ' <span class="rep-meta"><span class="nw">Est. cost ' + esc(r.cost || "TBD") + "</span> &middot; " +
-          '<span class="nw">Effort ' + esc(r.effort || "TBD") + "</span>" +
-          (r.targetDate ? ' &middot; <span class="nw">Due ' + esc(r.targetDate) + "</span>" : "") + "</span></li>";
+          ' <span class="rep-meta">Estimated cost: ' + esc(costText(r.cost)) + ". " +
+          "Time to put in place: " + esc((r.effort || "to be estimated").toLowerCase()) + "." +
+          (r.targetDate ? ' Due <span class="nw">' + esc(r.targetDate) + "</span>." : "") + "</span></li>";
       }).join("");
 
     const questions = open.filter(function (r) { return r.boardQuestion; }).slice(0, 6)
       .map(function (r) { return "<li>" + esc(r.boardQuestion) + "</li>"; }).join("");
 
     const accepted = summary.rated.filter(function (r) { return r.status === "Accepted"; })
-      .map(function (r) { return "<li>" + esc(r.title) + " (" + esc(r.rating.label) + ")" + (r.owner ? " — owner: " + esc(r.owner) : "") + "</li>"; }).join("");
+      .map(function (r) { return "<li>" + esc(r.title) + " (" + esc(r.rating.label) + ")" + (r.owner ? ", owner: " + esc(r.owner) : "") + "</li>"; }).join("");
 
     const appendix = summary.rated.map(function (r) {
       return "<tr><td>" + esc(r.title) + "</td><td>" + r.likelihood + " &times; " + r.impact + " = " + r.score +
@@ -562,9 +607,9 @@
     }).join("");
 
     return '<header class="rep-header">' +
-        '<p class="rep-kicker">Confidential &middot; For board use only</p>' +
+        '<p class="rep-kicker">Confidential. For board members only.</p>' +
         "<h1>Board Risk Report: Cybersecurity</h1>" +
-        '<p class="rep-org">' + esc(orgName) + (org.sector ? " &middot; " + esc(org.sector) : "") + "</p>" +
+        '<p class="rep-org">' + esc(orgName) + (org.sector ? '<span class="rep-sector">' + esc(org.sector) + "</span>" : "") + "</p>" +
         '<dl class="rep-meta-list">' +
           "<div><dt>Reporting period</dt><dd>" + esc(org.reportingPeriod || "—") + "</dd></div>" +
           "<div><dt>Prepared by</dt><dd>" + (preparedBy || "—") + "</dd></div>" +
@@ -572,46 +617,71 @@
         "</dl>" +
       "</header>" +
 
-      "<section>" + secHead("01", "Executive summary") +
+      "<section>" + secHead("1.", "Executive summary") +
         '<div class="rep-posture"><span>Overall cyber risk posture</span>' +
           postureBadge(summary.overall) + "</div>" +
         // Same rule as the dashboard note; no link, because the report is read on paper.
         '<p class="rep-posture-note">The overall posture is the rating of the single highest-scoring open risk (likelihood &times; impact), not an average. ' +
           "Mitigated risks don&rsquo;t count; open, in-progress and accepted risks do. For each risk&rsquo;s likelihood, impact and score, see the <strong>Appendix: full risk register &amp; framework mapping</strong> at the end of this report.</p>" +
         "<p>" + esc(RE.executiveSummary(summary, org.name)) + "</p>" +
-        '<div class="kpis kpis-report">' +
-          kpi("Critical", summary.counts.critical, "critical") + kpi("High", summary.counts.high, "high") +
-          kpi("Medium", summary.counts.medium, "medium") + kpi("Low", summary.counts.low, "low") +
-        "</div></section>" +
+        '<table class="rep-table rep-counts"><caption class="visually-hidden">Open risks by rating</caption><thead><tr>' +
+          ["critical", "high", "medium", "low"].map(function (k) {
+            return '<th scope="col">' + badge(RE.RATINGS.find(function (r) { return r.key === k; })) + "</th>";
+          }).join("") + '<th scope="col">Mitigated</th></tr></thead><tbody><tr>' +
+          '<td>' + summary.counts.critical + "</td><td>" + summary.counts.high + "</td><td>" + summary.counts.medium +
+          "</td><td>" + summary.counts.low + "</td><td>" + (summary.byStatus.Mitigated || 0) + "</td>" +
+        "</tr></tbody></table></section>" +
 
-      "<section>" + secHead("02", "Top risks") +
+      "<section>" + secHead("2.", "Top risks") +
         (topRows ? '<table class="rep-table"><thead><tr><th>#</th><th>Issue</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table>"
                  : "<p>No open risks.</p>") +
       "</section>" +
 
-      '<section class="rep-avoid-break">' + secHead("03", "Risk heat map") +
+      '<section class="rep-avoid-break">' + secHead("3.", "Risk heat map") +
         (open.length ? heatMapHtml(state.risks) : "<p>No open risks to plot.</p>") +
       "</section>" +
 
-      "<section>" + secHead("04", "Recommended board actions") +
+      "<section>" + secHead("4.", "Recommended board actions") +
         (actions ? "<p>The board is asked to endorse management&rsquo;s plan to address the following critical and high risks:</p><ol>" + actions + "</ol>"
                  : "<p>No critical or high risks are open. Management will continue routine monitoring.</p>") +
-        "<p><strong>Requested resolution:</strong> The board directs management to report progress on these items at the next meeting.</p>" +
+        '<div class="rep-motion rep-avoid-break"><p class="rep-motion-head">Proposed resolution</p>' +
+          "<p>The board directs management to " +
+          (actions ? 'complete the actions above by <span class="fill fill-md"></span> and to report progress'
+                   : "continue routine monitoring and to report") +
+          ' at the <span class="fill fill-md"></span> board meeting.</p>' +
+          '<p class="rep-motion-votes"><span>Moved by <span class="fill"></span></span><span>Seconded by <span class="fill"></span></span><span>Outcome <span class="fill fill-sm"></span></span></p>' +
+        "</div>" +
       "</section>" +
 
-      (questions ? "<section>" + secHead("05", "Questions directors should ask") + "<ul>" + questions + "</ul></section>" : "") +
+      (questions ? "<section>" + secHead("5.", "Questions directors should ask") + "<ul>" + questions + "</ul></section>" : "") +
 
       (accepted ? "<section><h2>Risks formally accepted</h2><p>The following risks have been accepted rather than remediated. Acceptance should be reviewed annually.</p><ul>" + accepted + "</ul></section>" : "") +
+
+      '<section class="rep-signoff rep-avoid-break"><h2>Board review</h2>' +
+        "<p>To be completed when the board discusses this report.</p>" +
+        '<dl class="rep-sign">' +
+          '<div><dt>Presented to the board on</dt><dd><span class="fill"></span></dd></div>' +
+          '<div><dt>Reviewed by (committee chair)</dt><dd><span class="fill"></span></dd></div>' +
+          '<div><dt>Next review date</dt><dd><span class="fill"></span></dd></div>' +
+        "</dl></section>" +
 
       '<section class="rep-appendix"><h2>Appendix: full risk register &amp; framework mapping</h2>' +
         '<table class="rep-table rep-small"><thead><tr><th>Issue</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8.1</th></tr></thead><tbody>' +
         (appendix || '<tr><td colspan="6">No risks recorded.</td></tr>') + "</tbody></table>" +
-        '<p class="rep-note">Scoring: Likelihood (1&ndash;5) &times; Impact (1&ndash;5). Critical 20&ndash;25 &middot; High 12&ndash;19 &middot; Medium 6&ndash;11 &middot; Low 1&ndash;5. ' +
+        '<p class="rep-note">Scoring: likelihood (1&ndash;5) &times; impact (1&ndash;5). Critical is 20&ndash;25, High 12&ndash;19, Medium 6&ndash;11 and Low 1&ndash;5. ' +
         "Ratings are indicative, based on management self-assessment, and are not an audit opinion.</p>" +
+      "</section>" +
+
+      '<section class="rep-resources"><h2>Appendix: free and low-cost help for nonprofits</h2>' +
+        "<p>Many of the actions in this report can be done free or at a discount through these programs. Programs and eligibility change, so check each site.</p><ul>" +
+        RESOURCES.map(function (r) {
+          return "<li><strong>" + esc(r[0]) + '.</strong> ' + esc(r[2]) + ' <a href="' + esc(r[1]) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(r[1].replace(/^https:\/\//, "")) + "</a></li>";
+        }).join("") + "</ul>" +
       "</section>";
   }
 
-  // Numbered like board minutes: the number is mono, the title stays serif.
+  // Numbered like a board paper: "1. Executive summary", all in the serif.
   function secHead(num, title) {
     return '<h2><span class="sec-num">' + num + "</span>" + esc(title) + "</h2>";
   }
@@ -624,27 +694,28 @@
 
   // Minimal standalone stylesheet for the downloaded report (no external links).
   const REPORT_CSS = [
-    "body{font-family:Georgia,'Times New Roman',serif;color:#1d2433;max-width:900px;margin:2rem auto;padding:0 1.5rem;line-height:1.5;font-variant-numeric:tabular-nums}",
-    "h1{font-size:2rem;font-weight:400;margin:.5rem 0 .25rem}",
-    "h2{font-size:1.25rem;font-weight:400;border-bottom:1px solid #1d2433;padding-bottom:.5rem;margin:2.5rem 0 1rem;display:flex;align-items:baseline;gap:.75rem}",
-    ".sec-num{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8125rem;color:#656d7d}",
-    "table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.8125rem}th,td{border-bottom:1px solid #e2ded5;padding:.5rem .75rem .5rem 0;text-align:left;vertical-align:top}",
+    "body{font-family:Charter,'Bitstream Charter','Sitka Text',Cambria,Georgia,serif;color:#1d2433;max-width:900px;margin:2rem auto;padding:0 1.5rem;line-height:1.6;font-size:16.5px;font-variant-numeric:tabular-nums}",
+    "h1{font-size:2.25rem;font-weight:400;line-height:1.15;margin:.5rem 0 .5rem}",
+    "h2{font-size:1.375rem;font-weight:400;border-bottom:1px solid #1d2433;padding-bottom:.375rem;margin:2.5rem 0 1rem;display:flex;align-items:baseline;gap:.5rem}",
+    ".sec-num{color:#656d7d}a{color:#1f3a5f}",
+    "table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.8125rem;line-height:1.5}th,td{border-bottom:1px solid #e2ded5;padding:.5rem .75rem .5rem 0;text-align:left;vertical-align:top}",
     "thead th{font-size:.75rem;font-weight:500;color:#656d7d;border-bottom-color:#1d2433}",
-    ".badge{display:inline-block;padding:.125rem .5rem;border-radius:4px;font-family:system-ui,sans-serif;font-size:.75rem;font-weight:600;color:#fff;white-space:nowrap}.badge-lg{font-size:1rem;padding:.25rem .75rem}",
+    ".badge{display:inline-block;padding:.125rem .5rem;border-radius:3px;font-family:system-ui,sans-serif;font-size:.75rem;font-weight:600;line-height:1.4;color:#fff;white-space:nowrap}.badge-lg{font-size:1rem;padding:.25rem .75rem}",
     ".badge-critical{background:#d32f2f}.badge-high{background:#f57c00;color:#000}.badge-medium{background:#fbc02d;color:#000}.badge-low{background:#4caf50;color:#000}.badge-none{background:#475569}",
-    ".dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%}.dot-critical{background:#d32f2f}.dot-high{background:#f57c00}.dot-medium{background:#fbc02d}.dot-low{background:#4caf50}",
-    ".kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;font-family:system-ui,sans-serif}.kpi{border:1px solid #e2ded5;border-radius:12px;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.5rem}",
-    ".kpi-label{display:flex;align-items:center;gap:.5rem;font-size:.8125rem;color:#4a5468}.kpi-value{font-size:1.75rem;font-weight:500;line-height:1}",
+    ".rep-counts{width:auto;margin:1rem 0 0}.rep-counts th,.rep-counts td{padding-right:2rem}.rep-counts td{font-size:1.25rem;font-weight:500}",
     ".heatmap{border-collapse:separate;border-spacing:4px;table-layout:fixed;width:100%}.heatmap td,.heatmap th{border:none;padding:0}.hm-col-axis{width:20%}.hm-col{width:16%}",
-    ".hm-cell{height:3rem;text-align:center;vertical-align:middle;border-radius:4px}.hm-critical{background:#d32f2f}.hm-high{background:#f57c00}.hm-medium{background:#fbc02d}.hm-low{background:#4caf50}",
+    ".hm-cell{height:3rem;text-align:center;vertical-align:middle;border-radius:3px}.hm-critical{background:#d32f2f}.hm-high{background:#f57c00}.hm-medium{background:#fbc02d}.hm-low{background:#4caf50}",
     ".hm-count{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#fff;color:#1d2433;box-shadow:0 0 0 1px rgba(29,36,51,.2);font-weight:600;font-size:.875rem}",
     ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.75rem;color:#656d7d}",
     ".visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
-    ".rep-kicker{font-family:system-ui,sans-serif;font-size:.8125rem;font-weight:500;color:#d32f2f;margin:0}.rep-org{font-size:1.125rem;margin:0 0 1.5rem;color:#4a5468}",
+    ".rep-kicker{font-family:system-ui,sans-serif;font-size:.8125rem;font-weight:600;color:#1d2433;margin:0;padding-bottom:.5rem;border-bottom:2px solid #1d2433;display:inline-block}.rep-org{font-size:1.125rem;margin:0 0 1.5rem;color:#4a5468}.rep-sector{display:block;font-size:1rem}",
     ".rep-meta-list{display:flex;flex-wrap:wrap;gap:2.5rem;font-family:system-ui,sans-serif;margin:0;padding-top:1rem;border-top:1px solid #e2ded5}.rep-meta-list dt{font-size:.75rem;color:#656d7d;margin-bottom:.25rem}.rep-meta-list dd{margin:0;font-weight:500}",
-    ".rep-posture{display:flex;gap:1rem;align-items:center;font-family:system-ui,sans-serif;font-weight:500;margin:1rem 0}.rep-posture-note{font-family:system-ui,sans-serif;font-size:.8125rem;color:#656d7d;margin:-.5rem 0 1rem}.rep-meta{color:#4a5468;font-size:.8125rem;font-family:system-ui,sans-serif}",
-    ".rep-small{font-size:.75rem}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.5rem}.nw{white-space:nowrap}",
-    "@media print{@page{margin:16mm}body{margin:0;max-width:none}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
+    ".rep-posture{display:flex;gap:1rem;align-items:center;font-family:system-ui,sans-serif;font-weight:500;margin:1rem 0}.rep-posture-note{font-family:system-ui,sans-serif;font-size:.8125rem;color:#656d7d;margin:-.5rem 0 1rem}.rep-meta{display:block;color:#4a5468;font-size:.8125rem;font-family:system-ui,sans-serif;margin-top:.125rem}",
+    ".rep-motion{border:1px solid #1d2433;padding:1rem 1.25rem;margin:1.5rem 0 0}.rep-motion p{margin:.5rem 0}.rep-motion-head{font-family:system-ui,sans-serif;font-weight:600;font-size:.875rem;margin-top:0}.rep-motion-votes{display:flex;flex-wrap:wrap;gap:.75rem 2rem;font-family:system-ui,sans-serif;font-size:.8125rem}",
+    ".fill{display:inline-block;min-width:9rem;border-bottom:1px solid #1d2433;height:1.1em;vertical-align:baseline}.fill-md{min-width:7rem}.fill-sm{min-width:5rem}",
+    ".rep-sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;font-family:system-ui,sans-serif;margin:1rem 0 0}.rep-sign dt{font-size:.75rem;color:#656d7d;margin-bottom:1.75rem}.rep-sign dd{margin:0}.rep-sign .fill{display:block;min-width:0;width:100%}",
+    ".rep-small{font-size:.75rem}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.625rem}.nw{white-space:nowrap}",
+    "@media print{@page{margin:16mm}body{margin:0;max-width:none}.badge,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
   ].join("");
 
   $("btn-download-report").addEventListener("click", function () {

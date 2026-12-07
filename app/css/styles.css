@@ -1,6 +1,7 @@
 /* Nonprofit Cyber Report — styles
    Direction: the board packet. Navy ink on cream stock, ruled minutes,
-   numbered resolutions. Rating color appears only in the posture figure,
+   numbered resolutions. The one bold element is the paper itself: the report
+   cover on the Organization tab and the report sheet, both with square corners. Rating color appears only in the posture figure,
    badges, dots and the heat map; everything else stays ink and paper.
    Spacing on a 4px grid (multiples of .25rem). No external fonts or assets. */
 
@@ -29,16 +30,21 @@
   --medium-bg: #fbc02d;
   --low-bg: #4caf50;
 
-  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  /* System fonts only. Charter (Mac) and Sitka (Windows) read like a printed
+     document; Georgia is the fallback everywhere. */
+  --serif: Charter, "Bitstream Charter", "Sitka Heading", "Sitka Text", Georgia, serif;
+  --serif-text: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; /* code on the help page only */
 
-  --r-sm: 4px;   /* tags, badges, heat map cells */
-  --r-ctl: 8px;  /* inputs, buttons */
-  --r-card: 12px;
+  /* Radius by role: paper is square, badges nearly so, controls and boxes softer */
+  --r-paper: 2px;
+  --r-sm: 3px;   /* badges, heat map cells */
+  --r-ctl: 6px;  /* inputs, buttons */
+  --r-card: 8px; /* boxes people act in */
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-sm: 0 1px 2px rgba(29, 36, 51, 0.05);
+  --shadow-sm: none;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -70,15 +76,15 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.55;
   font-variant-numeric: tabular-nums;
 }
 
-/* Georgia has only regular and bold, so headings sit at regular weight
-   and earn hierarchy from size. Small headings use the sans. */
+/* Headings sit at regular weight and earn hierarchy from size:
+   2.75 hero, 1.875 tab, 1.375 section; small headings use the sans. */
 h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.2; }
-h2 { font-size: 1.75rem; margin: 0 0 .5rem; }
+h2 { font-size: 1.875rem; margin: 0 0 .75rem; }
 h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; line-height: 1.4; margin: 0 0 .75rem; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
@@ -100,17 +106,13 @@ h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; line-height: 1
   display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
   min-height: 4.5rem; padding-top: .75rem; padding-bottom: .75rem;
 }
-.brand { display: flex; gap: .75rem; align-items: center; }
-.brand-mark { font-size: 2rem; line-height: 1; color: var(--accent); }
-/* Tagline above the title, as in the Nonprofit Policy Builder */
-.brand h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.05; margin: .25rem 0 0; }
-.tagline { margin: 0; color: var(--accent); font-size: .875rem; font-weight: 500; }
-.privacy-tag {
-  display: inline-flex; align-items: center; gap: .5rem;
-  font-size: .8125rem; color: var(--ink-soft); white-space: nowrap;
-  padding: .25rem .75rem; border: 1px solid var(--line); border-radius: var(--r-sm);
-}
-.privacy-tag svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--ink-muted); }
+.brand { display: flex; gap: .625rem; align-items: center; }
+.brand-mark { width: 1.75rem; height: 1.75rem; color: var(--accent); flex-shrink: 0; }
+.brand h1 { font-size: 1.5rem; line-height: 1.1; margin: 0; }
+/* The privacy promise, said once, linked to how the app proves it */
+.privacy-tag { font-size: .875rem; color: var(--ink-soft); text-decoration: none; }
+.privacy-how { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.privacy-tag:hover .privacy-how { color: var(--accent-hover); }
 
 /* Tabs ---------------------------------------------------------------- */
 /* The grey line is an inset shadow, not a border: shadows paint beneath the tab
@@ -126,7 +128,7 @@ h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; line-height: 1
   display: inline-flex; align-items: baseline; gap: .5rem;
   transition: color 150ms var(--ease), border-color 150ms var(--ease);
 }
-.tab-num { font-family: var(--mono); font-size: .75rem; color: var(--ink-muted); }
+.tab-num { color: var(--ink-muted); }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 500; }
 .tabs button[aria-selected="true"] .tab-num { color: var(--accent); }
 .tabs button:hover { color: var(--ink); }
@@ -138,8 +140,6 @@ main.shell { padding-top: 2.5rem; padding-bottom: 3rem; }
 .status-list { padding-left: 1.25rem; }
 .status-list li + li { margin-top: .25rem; }
 .section-head { margin-top: 2.5rem; }
-/* Organization tab: "Get started" sits below the sample and data cards, just above Organization details */
-.get-started { margin-top: 2.5rem; }
 .lede + .section-head { margin-top: 0; }
 .section-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; }
 .section-head h3 { font-family: var(--serif); font-weight: 400; font-size: 1.375rem; line-height: 1.25; }
@@ -184,33 +184,64 @@ input::placeholder, textarea::placeholder { color: var(--ink-muted); }
 textarea { resize: vertical; }
 
 
-/* Organization tab intro and disclaimer, above "Before you start" (as in the Nonprofit Policy Builder) */
-.intro { color: var(--ink-soft); max-width: 75ch; margin: 0; text-wrap: pretty; } /* no single word left on the last line */
-.disclaimer { max-width: 70ch; margin: .75rem 0 1.25rem; font-size: .875rem; border-left: 3px solid var(--medium); padding: .25rem .75rem; }
+/* Organization tab: what the app does on the left, the paper it produces on the right */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 2.5rem 5rem;
+  align-items: center; margin: .5rem 0 2.5rem;
+}
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .cover-preview { max-width: 22rem; } }
+.hero-title { font-size: clamp(2rem, 4.2vw, 2.75rem); line-height: 1.1; max-width: 17ch; margin: 0 0 1.25rem; text-wrap: balance; }
+.hero-lede { font-size: 1.0625rem; color: var(--ink-soft); max-width: 52ch; margin: 0 0 1.5rem; text-wrap: pretty; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.sample-msg { margin: 0; font-size: .875rem; font-weight: 500; color: var(--accent); }
+.sample-msg:empty { display: none; }
+.hero-note { font-size: .875rem; color: var(--ink-muted); max-width: 52ch; margin: .75rem 0 1.75rem; }
+.disclaimer { max-width: 60ch; margin: 0 0 .75rem; font-size: .875rem; color: var(--ink-soft); border-left: 3px solid var(--medium); padding: .125rem .875rem; }
 .disclaimer strong { color: var(--ink); }
+.terms-line { font-size: .875rem; color: var(--ink-muted); margin: 0; }
+.terms-line a { color: var(--accent); text-underline-offset: 3px; }
+
+/* The report cover: a sheet of white paper on the cream page, a second sheet showing
+   beneath it. Fixed colors, like the report itself, so it stays paper in dark mode. */
+.cover-preview { margin: 0; justify-self: center; width: 100%; }
+.cover-sheet {
+  position: relative; background: #fff; color: #1d2433; font-family: var(--serif-text);
+  padding: 1.75rem 1.75rem 2rem; border: 1px solid #e2ded5; border-radius: var(--r-paper);
+  box-shadow: 0 1px 1px rgba(29, 36, 51, .06), 0 14px 30px -12px rgba(29, 36, 51, .28);
+  transform: rotate(1.25deg);
+}
+.cover-stack { position: relative; }
+.cover-stack::before { /* the sheet underneath */
+  content: ""; position: absolute; inset: 0; background: #fbfaf7;
+  border: 1px solid #e2ded5; border-radius: var(--r-paper); transform: rotate(-3deg) translate(-.5rem, .375rem);
+}
+.cover-sheet p { margin: 0; }
+.cs-kicker { font-family: var(--sans); font-size: .6875rem; font-weight: 600; display: inline-block; padding-bottom: .25rem; border-bottom: 2px solid #1d2433; }
+.cs-title { font-size: 1.375rem; line-height: 1.15; margin: .75rem 0 .375rem !important; }
+.cs-org { font-size: .875rem; color: #4a5468; }
+.cs-posture { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-family: var(--sans); font-size: .75rem; font-weight: 500; margin: 1rem 0 !important; padding: .625rem 0; border-top: 1px solid #e2ded5; border-bottom: 1px solid #e2ded5; }
+.cs-head { font-size: .875rem; border-bottom: 1px solid #1d2433; padding-bottom: .25rem; margin: 1rem 0 .5rem !important; }
+.cs-list { list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: .75rem; }
+.cs-list li { display: flex; align-items: center; gap: .5rem; padding: .25rem 0; }
+.cs-list .badge { min-width: 3.5rem; text-align: center; font-size: .625rem; }
+.cs-line { display: block; height: .375rem; margin: .5rem 0 0; background: #e9e6df; border-radius: 1px; }
+.cs-short { width: 55%; }
+.cover-preview figcaption { font-size: .8125rem; color: var(--ink-muted); margin-top: 1.25rem; text-align: center; }
+
+/* "Save your work": a flat band between "Before you start" and the form */
+.save-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  padding: 1.25rem 0; margin: 0 0 2.5rem; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+}
+.save-strip h3 { margin: 0 0 .25rem; }
+.save-strip p { margin: 0; color: var(--ink-soft); font-size: .9375rem; max-width: 60ch; }
+.save-strip .button-row { margin: 0; }
+.label-hint { font-weight: 400; color: var(--ink-muted); font-size: .8125rem; margin-top: -.25rem; }
 
 /* "Continue to …" button at the bottom of each tab */
 .next-step { margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .75rem; }
 .next-step [data-next] { margin-left: auto; } /* Continue stays at the right; Export, where there is one, at the left */
-.next-step .btn { gap: .5rem; } /* .btn is a flex box, which drops the space before the arrow */
 
-/* Walkthrough video (as in the Nonprofit Policy Builder): below "Before you start" by default,
-   to the right of the intro, disclaimer and panel when there is room */
-.walk { width: 520px; max-width: 100%; margin: 0 0 1.5rem; }
-.walk figcaption { font-size: .875rem; font-weight: 500; color: var(--ink-soft); margin-bottom: .375rem; }
-.walk-soon { font-weight: 400; color: var(--ink-muted); }
-.walk img, .walk video {
-  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-sm);
-}
-@media (min-width: 1200px) { /* below this the panel's summary wraps to two lines and the bottoms no longer meet */
-  .org-top { display: grid; grid-template-columns: minmax(0, 1fr) 520px; column-gap: 5rem; align-items: start; }
-  .org-top > :not(.walk) { grid-column: 1; }
-  /* Beside the intro and disclaimer (kept together in .intro-block, so any extra height goes below them, not between);
-     its bottom reaches down to the bottom of the closed "Before you start" box
-     (3rem summary: 1.5rem line + 1.5rem padding, plus 2px border), so opening the panel doesn't move it */
-  .org-top > .walk { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 calc(-3rem - 2px); }
-}
 
 /* "Before you start" panel (same pattern as the Nonprofit Policy Builder) */
 details.before-start {
@@ -232,17 +263,6 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .before-body a:hover { color: var(--accent-hover); }
 .before-body a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .before-body .before-close { margin-top: 1rem; text-align: center; }
-
-/* "See a sample report first" and "Save your work": two equal boxes across the app width,
-   stacked on narrow screens */
-.sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
-.sample-msg { margin: 0; font-size: .875rem; font-weight: 500; color: var(--accent); }
-.sample-msg:empty { display: none; }
-.start-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
-.start-cards > .card { margin: 0; padding: 1.5rem; }
-.start-cards h3 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin-bottom: .5rem; }
-.start-cards .start-copy { color: var(--ink-soft); margin: 0 0 1.25rem; max-width: 60ch; }
-.save-card .button-row { margin-bottom: 0; }
 
 .button-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.5rem; }
 .btn {
@@ -317,7 +337,7 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .lib-head strong { font-weight: 600; }
 .lib-cat { font-size: .8125rem; color: var(--ink-muted); margin-top: -.25rem; }
 .lib-impact { font-size: .875rem; color: var(--ink-soft); }
-.lib-refs { font-size: .75rem; color: var(--ink-muted); font-family: var(--mono); }
+.lib-refs { font-size: .75rem; color: var(--ink-muted); }
 
 /* Register ------------------------------------------------------------ */
 /* position: relative keeps absolutely positioned children (like the screen-reader-only "Remove" header)
@@ -367,7 +387,7 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 }
 @media (max-width: 640px) { .register > * > tr > :first-child { position: static; } }
 .reg-title { display: block; margin-bottom: .5rem; }
-.reg-score { display: block; font-size: .75rem; color: var(--ink-muted); font-weight: 400; margin-top: .25rem; font-family: var(--mono); }
+.reg-score { display: block; font-size: .75rem; color: var(--ink-muted); font-weight: 400; margin-top: .25rem; }
 .reg-impact { min-width: 280px; max-width: 360px; color: var(--ink-soft); }
 .register select { min-width: 132px; }
 .register input[data-field="owner"] { min-width: 160px; }
@@ -396,7 +416,8 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 
 .dash-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; }
 @media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } }
-.dash-grid .card { margin: 0; }
+/* Information, not controls: ruled sections rather than boxes */
+.dash-grid .card { margin: 0; background: none; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; padding: 1rem 0 0; }
 
 .heatmap { border-collapse: separate; border-spacing: 4px; width: 100%; table-layout: fixed; }
 .hm-col-axis { width: 20%; }
@@ -428,16 +449,18 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .report-actions { max-width: 900px; margin: 0 auto 1.5rem; }
 .report {
   background: #fff; color: #1d2433;
-  border: 1px solid var(--line); border-radius: var(--r-card);
+  border: 1px solid var(--line); border-radius: var(--r-paper);
   padding: clamp(1.25rem, 5vw, 3.5rem); max-width: 900px; margin: 0 auto;
-  font-family: var(--serif); box-shadow: 0 8px 24px rgba(29, 36, 51, 0.06);
+  font-family: var(--serif-text); font-size: 1.03125rem; line-height: 1.6;
+  box-shadow: 0 1px 1px rgba(29, 36, 51, .05), 0 18px 40px -20px rgba(29, 36, 51, .25);
 }
-.report h1 { font-size: 2rem; margin: .5rem 0 .25rem; }
+.report h1 { font-family: var(--serif); font-size: 2.25rem; line-height: 1.15; margin: .5rem 0 .5rem; }
 .report h2 {
-  font-size: 1.25rem; border-bottom: 1px solid #1d2433; padding-bottom: .5rem; margin: 2.5rem 0 1rem;
-  display: flex; align-items: baseline; gap: .75rem;
+  font-family: var(--serif); font-size: 1.375rem; border-bottom: 1px solid #1d2433; padding-bottom: .375rem; margin: 2.5rem 0 1rem;
+  display: flex; align-items: baseline; gap: .5rem;
 }
-.sec-num { font-family: var(--mono); font-size: .8125rem; color: #656d7d; }
+.sec-num { color: #656d7d; }
+.report a { color: #1f3a5f; text-underline-offset: 3px; }
 .report .kpi { background: #fff; border-color: #e2ded5; }
 .report .kpi-label { color: #4a5468; }
 .report .hm-critical { background: #d32f2f; }
@@ -448,8 +471,9 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .report .hm-axis, .report .hm-caption { color: #656d7d; }
 .report .dot-critical { background: #d32f2f; } .report .dot-high { background: #f57c00; }
 .report .dot-medium { background: #fbc02d; } .report .dot-low { background: #4caf50; }
-.rep-kicker { font-size: .8125rem; font-weight: 500; color: #d32f2f; font-family: var(--sans); margin: 0; }
+.rep-kicker { font-size: .8125rem; font-weight: 600; color: #1d2433; font-family: var(--sans); margin: 0; padding-bottom: .5rem; border-bottom: 2px solid #1d2433; display: inline-block; }
 .rep-org { font-size: 1.125rem; margin: 0 0 1.5rem; color: #4a5468; }
+.rep-sector { display: block; font-size: 1rem; }
 .rep-meta-list {
   display: flex; flex-wrap: wrap; gap: 2.5rem; font-family: var(--sans); margin: 0;
   padding-top: 1rem; border-top: 1px solid #e2ded5;
@@ -458,15 +482,32 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .rep-meta-list dd { margin: 0; font-weight: 500; }
 .rep-posture { display: flex; align-items: center; gap: 1rem; font-family: var(--sans); font-weight: 500; margin: 1rem 0; }
 .rep-posture-note { font-family: var(--sans); font-size: .8125rem; color: #656d7d; margin: -.5rem 0 1rem; }
-.kpis-report { grid-template-columns: repeat(4, minmax(0, 1fr)); font-family: var(--sans); }
+/* Counts by rating: one row of a table, the way a board paper would show it */
+.rep-table.rep-counts { width: auto; margin: 1rem 0 0; }
+.rep-counts th, .rep-counts td { padding-right: 2rem; }
+.rep-counts td { font-size: 1.25rem; font-weight: 500; }
 .rep-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .8125rem; }
 .rep-table th, .rep-table td { border-bottom: 1px solid #e2ded5; padding: .5rem .75rem .5rem 0; text-align: left; vertical-align: top; }
 .rep-table thead th { font-size: .75rem; font-weight: 500; color: #656d7d; border-bottom-color: #1d2433; }
 .rep-small { font-size: .75rem; }
 .rep-table th.rep-lxi { line-height: 1.3; } /* "Likelihood / × / Impact" stacked on three lines */
-.rep-meta { color: #4a5468; font-size: .8125rem; font-family: var(--sans); }
+.rep-meta { display: block; color: #4a5468; font-size: .8125rem; font-family: var(--sans); margin-top: .125rem; }
+/* Proposed resolution: a boxed motion with blanks to fill in at the meeting */
+.rep-motion { border: 1px solid #1d2433; padding: 1rem 1.25rem; margin: 1.5rem 0 0; }
+.rep-motion p { margin: .5rem 0; }
+.rep-motion-head { font-family: var(--sans); font-weight: 600; font-size: .875rem; margin-top: 0 !important; }
+.rep-motion-votes { display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-family: var(--sans); font-size: .8125rem; }
+.fill { display: inline-block; min-width: 9rem; border-bottom: 1px solid #1d2433; height: 1.1em; vertical-align: baseline; }
+.fill-md { min-width: 7rem; }
+.fill-sm { min-width: 5rem; }
+/* Board review: sign-off lines */
+.rep-sign { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; font-family: var(--sans); margin: 1rem 0 0; }
+.rep-sign dt { font-size: .75rem; color: #656d7d; margin-bottom: 1.75rem; }
+.rep-sign dd { margin: 0; }
+.rep-sign .fill { display: block; min-width: 0; width: 100%; }
+@media (max-width: 640px) { .rep-sign { grid-template-columns: 1fr; } }
 .rep-note { font-size: .75rem; color: #656d7d; font-family: var(--sans); margin-top: 1rem; }
-.report li { margin-bottom: .5rem; }
+.report li { margin-bottom: .625rem; }
 .report .nw { white-space: nowrap; }
 
 /* Footer: full width under a hairline, centered column of short lines
@@ -478,16 +519,15 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 }
 .foot-inner p { margin: 0; max-width: 90ch; }
 .foot-inner strong { color: var(--ink-soft); font-weight: 600; }
-.foot-links { font-size: .875rem; }
+.foot-links { font-size: .875rem; list-style: none; margin: .25rem 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem; max-width: 60rem; }
 .foot-links a, .how a { color: var(--accent); text-underline-offset: 3px; }
 .foot-links a { white-space: nowrap; }
 .foot-links a:hover, .how a:hover { color: var(--accent-hover); }
 .foot-inner p.foot-legal { max-width: none; }
-.foot-legal span { white-space: nowrap; }
 
 /* Help page (how.html) ------------------------------------------------ */
 .how { max-width: 52rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 1.25rem) 3.5rem; }
-.how .eyebrow { font-family: var(--mono); font-size: .75rem; color: var(--accent); }
+.how .eyebrow { font-size: .875rem; color: var(--ink-muted); }
 .how h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.15; margin: .75rem 0 1rem; }
 .how h1:focus { outline: none; } /* "Back to top" moves focus here; it is not a control */
 .how h1#top { scroll-margin-top: 200px; }
@@ -496,10 +536,7 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .how .back + .back { margin-top: .375rem; }
 .how .toc-head { font-family: var(--sans); font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0; }
 .how nav.toc { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .5rem 0 .5rem; font-size: .875rem; }
-.how section {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
-  padding: clamp(1.25rem, 4vw, 2rem); margin-top: 1.25rem;
-}
+.how section { border-top: 1px solid var(--line-strong); padding: 2rem 0 0; margin-top: 2.5rem; }
 .how h2 { font-size: 1.5rem; margin: 0 0 .5rem; }
 .how h3 { margin: 1.25rem 0 .25rem; }
 .how p, .how li { max-width: 70ch; }

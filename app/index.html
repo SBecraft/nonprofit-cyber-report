@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Nonprofit Cyber Report · Cyber risk reporting for nonprofit boards</title>
+  <title>Nonprofit Cyber Report: cyber risk reporting for nonprofit boards</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,38 +20,61 @@
   <header class="app-header no-print">
     <div class="shell">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">&#9670;</span>
-        <div>
-          <p class="tagline">A plain-English cyber risk report for your board, no IT experience needed</p>
-          <h1>Nonprofit Cyber Report</h1>
-        </div>
-      </div>
-      <div class="privacy-tag" title="This page makes no network requests. Data stays in this browser.">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        <!-- Mark: a board paper with its corner folded -->
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M7 3h13l6 6v20H7z"/><path d="M20 3v6h6"/><path d="M11.5 15h10M11.5 19.5h10M11.5 24h6"/>
         </svg>
-        Runs locally &middot; no backend server
+        <h1>Nonprofit Cyber Report</h1>
       </div>
+      <a class="privacy-tag" href="how.html#privacy" target="_blank" rel="noopener">Nothing you type leaves this computer. <span class="privacy-how">How we know</span></a>
     </div>
   </header>
 
   <nav class="tabs no-print" aria-label="Workflow steps">
     <div class="shell tab-list" role="tablist">
-      <button role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true"><span class="tab-num">01</span>Organization</button>
-      <button role="tab" id="tab-assess" aria-controls="panel-assess" aria-selected="false" tabindex="-1"><span class="tab-num">02</span>Assess</button>
-      <button role="tab" id="tab-register" aria-controls="panel-register" aria-selected="false" tabindex="-1"><span class="tab-num">03</span>Risk register</button>
-      <button role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="false" tabindex="-1"><span class="tab-num">04</span>Dashboard</button>
-      <button role="tab" id="tab-report" aria-controls="panel-report" aria-selected="false" tabindex="-1"><span class="tab-num">05</span>Board report</button>
+      <button role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true"><span class="tab-num">1.</span>Organization</button>
+      <button role="tab" id="tab-assess" aria-controls="panel-assess" aria-selected="false" tabindex="-1"><span class="tab-num">2.</span>Assess</button>
+      <button role="tab" id="tab-register" aria-controls="panel-register" aria-selected="false" tabindex="-1"><span class="tab-num">3.</span>Risk register</button>
+      <button role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="false" tabindex="-1"><span class="tab-num">4.</span>Dashboard</button>
+      <button role="tab" id="tab-report" aria-controls="panel-report" aria-selected="false" tabindex="-1"><span class="tab-num">5.</span>Board report</button>
     </div>
   </nav>
 
   <main id="main" class="shell">
     <!-- 1. ORGANIZATION ------------------------------------------------ -->
     <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" class="panel">
-      <div class="org-top">
-      <div class="intro-block">
-      <p class="intro">Enter a few details about your organization and select its security issues. Nonprofit Cyber Report instantly creates a plain-English board report explaining impacts, priorities, and questions for management. The risk register, dashboard, and report update as soon as you change an answer. Built for small nonprofits, even those without IT staff. Your assessment stays in your browser and is never saved or sent online. Handle any printed, exported, or saved files as confidential board&nbsp;documents.</p>
-      <p class="disclaimer"><strong>Self-assessment, not an audit.</strong> The ratings are only as good as the answers behind them. Use them to start the board&rsquo;s conversation, and have a qualified security professional confirm them before you rely on them for insurance, funding or compliance decisions.</p>
+      <div class="hero">
+        <div class="hero-text">
+          <h2 class="hero-title">A cyber risk report your board can read before the meeting</h2>
+          <p class="hero-lede">Tick the security issues you know about. The app explains each one in plain English, ranks them, and writes a report for your next board meeting. It is free for nonprofits and needs no IT experience.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn primary btn-lg" id="btn-load-sample">Load sample nonprofit</button>
+            <button type="button" class="btn btn-lg" id="btn-start">Start my own</button>
+            <p id="sample-msg" class="sample-msg" role="status"></p>
+          </div>
+          <p class="hero-note">The sample is a fictional community food bank with eight issues already rated. Load it, then click through the tabs to see each step.</p>
+          <p class="disclaimer"><strong>Self-assessment, not an audit.</strong> The ratings are only as good as the answers behind them. Use them to start the board&rsquo;s conversation, and have a qualified security professional confirm them before you rely on them for insurance, funding or compliance decisions.</p>
+          <p class="terms-line">By using this app, you agree to the <a href="how.html#terms" target="_blank" rel="noopener">Terms&nbsp;of&nbsp;Use</a>.</p>
+        </div>
+
+        <!-- A paper copy of the sample's report cover: what the board receives. Static; it does not change with the form. -->
+        <figure class="cover-preview">
+          <div class="cover-stack" aria-hidden="true"><div class="cover-sheet">
+            <p class="cs-kicker">Confidential. For board members only.</p>
+            <p class="cs-title">Board Risk Report: Cybersecurity</p>
+            <p class="cs-org">Riverside Community Food Bank<br>Q4 2026</p>
+            <p class="cs-posture">Overall posture <span class="badge badge-critical">Critical Risk</span></p>
+            <p class="cs-head">Top risks</p>
+            <ol class="cs-list">
+              <li><span class="badge badge-critical">Critical</span> No tested, offline backups</li>
+              <li><span class="badge badge-high">High</span> No multi-factor authentication</li>
+              <li><span class="badge badge-high">High</span> No incident response plan</li>
+            </ol>
+            <p class="cs-head">Proposed resolution</p>
+            <span class="cs-line"></span><span class="cs-line"></span><span class="cs-line cs-short"></span>
+          </div></div>
+          <figcaption>The board report for the fictional sample food bank. Yours is built from your answers.</figcaption>
+        </figure>
       </div>
 
       <details class="before-start" id="before-start">
@@ -96,45 +119,30 @@
 
           <h3>More help</h3>
           <p><a href="how.html" target="_blank" rel="noopener">How this app works</a> (opens in a new tab). The app&rsquo;s help page explains how risks are scored, the framework labels, what happens to your data, printing, and how the app is protected.</p>
+          <!-- Walkthrough video line: when the video is made, replace this paragraph with the video (see the comment below "Before you start"). -->
+          <p><strong>Walkthrough video:</strong> coming soon. It will show the sample nonprofit from the first tab to the printed board report.</p>
           <p class="before-close"><button type="button" class="btn primary" id="before-close">Close this section</button></p>
         </div>
       </details>
 
-      <!-- Walkthrough video: placeholder until the video is made. To add it, replace the <img> with
-           <video src="walkthrough.mp4" poster="walkthrough-poster.png" controls preload="none" playsinline
-                  width="1920" height="1080" aria-labelledby="walk-label">Your browser can't play this video.</video>
-           remove the "coming soon" span, and add media-src 'self' to the policy in _headers. -->
-      <figure class="walk">
-        <figcaption id="walk-label">How to use Nonprofit Cyber Report <span class="walk-soon">(video coming soon)</span></figcaption>
-        <img src="walkthrough-poster.png" width="1920" height="1080" alt="The Nonprofit Cyber Report home page, showing the introduction, the Before you start section and the sample report box.">
-      </figure>
-      </div>
+      <!-- Walkthrough video: until it is made, "Before you start" has a one-line "coming soon" under More help.
+           To add it, replace that line with a <figure class="walk"> holding
+           <video src="walkthrough.mp4" poster="walkthrough-poster.png" controls preload="none" playsinline width="1920" height="1080">
+           and add media-src 'self' to the policy in _headers. The .walk styles left styles.css with the old placeholder;
+           copy them back from the main branch. -->
 
-      <div class="start-cards">
-        <div class="card start-card">
-          <h3>See a sample report first</h3>
-          <p class="start-copy">Load a fictional community food bank with eight findings already rated, to see what a finished board report looks like. Then just click through the tabs to see each step.</p>
-          <div class="sample-row">
-            <button type="button" class="btn primary btn-lg" id="btn-load-sample">Load sample nonprofit</button>
-            <p id="sample-msg" class="sample-msg" role="status"></p>
-          </div>
-        </div>
-
-        <div class="card save-card">
+      <div class="save-strip">
+        <div>
           <h3>Save your work</h3>
-          <p class="start-copy">This app does not save your answers. Closing or refreshing the tab will erase them (with a confirmation prompt first). To save your progress, export a file and import it later to continue where you left off.</p>
-          <div class="button-row">
-            <button type="button" class="btn btn-lg" id="btn-export">Export assessment (.json)</button>
-            <input type="file" id="file-import" accept="application/json,.json" class="visually-hidden">
-            <label class="btn btn-lg" for="file-import">Import assessment (.json)</label>
-          </div>
-          <p id="status-msg" class="visually-hidden" role="status" aria-live="polite"></p><!-- screen readers only: confirmations are announced, not shown -->
+          <p>This app keeps nothing after you close or refresh the tab. Export a file to keep your answers, and import it later to carry on.</p>
         </div>
+        <div class="button-row">
+          <button type="button" class="btn" id="btn-export">Export assessment (.json)</button>
+          <input type="file" id="file-import" accept="application/json,.json" class="visually-hidden">
+          <label class="btn" for="file-import">Import assessment (.json)</label>
+        </div>
+        <p id="status-msg" class="visually-hidden" role="status" aria-live="polite"></p><!-- screen readers only: confirmations are announced, not shown -->
       </div>
-
-      <h2 class="get-started">Get started</h2>
-      <p class="lede">Fill in your organization&rsquo;s details below, then work through the tabs in order: tick the issues that apply, adjust the ratings, and print the board report. Everything runs in this browser and nothing you enter is sent anywhere.</p>
-      <p class="lede terms-line"><strong>Know the terms.</strong> By using this app, you agree to the <a href="how.html#terms" target="_blank" rel="noopener">Terms&nbsp;of&nbsp;Use</a>.</p>
 
       <div class="section-head">
         <div class="section-head-row">
@@ -148,7 +156,21 @@
           <input type="text" id="org-name" maxlength="200" placeholder="e.g. Riverside Community Food Bank">
         </label>
         <label>Sector
-          <input type="text" id="org-sector" maxlength="200" placeholder="e.g. Human services nonprofit">
+          <input type="text" id="org-sector" maxlength="200" list="sector-options" placeholder="e.g. Food bank or food pantry">
+          <datalist id="sector-options">
+            <option value="Food bank or food pantry"></option>
+            <option value="Human services"></option>
+            <option value="Health clinic or health services"></option>
+            <option value="Housing and homelessness"></option>
+            <option value="Education and youth"></option>
+            <option value="Arts and culture"></option>
+            <option value="Faith-based organization"></option>
+            <option value="Environment and animal welfare"></option>
+            <option value="Advocacy and civil rights"></option>
+            <option value="Community foundation or grantmaker"></option>
+            <option value="Membership association"></option>
+          </datalist>
+          <span class="label-hint">Choose from the list or type your own</span>
         </label>
         <label>Reporting period
           <input type="text" id="org-period" maxlength="200" placeholder="e.g. Q4 2026">
@@ -161,7 +183,7 @@
           <button type="button" class="btn-link" id="btn-add-preparer">+ Add another person</button>
         </fieldset>
       </form>
-      <p class="next-step no-print"><button type="button" class="btn primary" data-next="tab-assess">Continue to Assess <span aria-hidden="true">&rarr;</span></button></p>
+      <p class="next-step no-print"><button type="button" class="btn primary" data-next="tab-assess">Next: Assess</button></p>
     </section>
 
     <!-- 2. ASSESS ------------------------------------------------------ -->
@@ -182,7 +204,7 @@
           <div class="span-2"><button type="submit" class="btn primary">Add to register</button></div>
         </form>
       </details>
-      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-register">Continue to Risk register <span aria-hidden="true">&rarr;</span></button></p>
+      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-register">Next: Risk register</button></p>
     </section>
 
     <!-- 3. REGISTER ---------------------------------------------------- -->
@@ -200,7 +222,7 @@
         <summary>How are risks scored?</summary>
         <div id="scale-help-body"></div>
       </details>
-      <p id="register-scroll-hint" class="scroll-hint" hidden>Scroll right to see the business impact <span aria-hidden="true">&rarr;</span></p>
+      <p id="register-scroll-hint" class="scroll-hint" hidden>Scroll sideways to see the business impact</p>
       <div class="table-wrap" id="register-wrap" tabindex="0" role="region" aria-label="Risk register (scrolls sideways)">
         <table class="register">
           <thead>
@@ -219,7 +241,7 @@
         </table>
       </div>
       <p id="register-empty" class="empty">No risks yet. Tick issues on the <strong>Assess</strong> tab or load the sample nonprofit.</p>
-      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-dashboard">Continue to Dashboard <span aria-hidden="true">&rarr;</span></button></p>
+      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-dashboard">Next: Dashboard</button></p>
     </section>
 
     <!-- 4. DASHBOARD --------------------------------------------------- -->
@@ -240,7 +262,7 @@
           </table>
         </div>
       </div>
-      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-report">Continue to Board report <span aria-hidden="true">&rarr;</span></button></p>
+      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-report">Next: Board report</button></p>
     </section>
 
     <!-- 5. REPORT ------------------------------------------------------ -->
@@ -258,11 +280,20 @@
        so the assessment in this tab (held only in memory) is not lost. -->
   <footer class="app-footer no-print">
     <div class="shell foot-inner">
-      <p><strong>Privacy:</strong> Your assessment stays in this browser tab. This page loads no outside fonts, trackers or scripts and sends nothing over the internet. Nothing is saved in your browser: export a file to keep your work.</p>
-      <p>Ratings are indicative and should be validated by qualified professionals.</p>
-      <p>Version 1.0.0 · Mapped to NIST CSF 2.0 and CIS Controls v8.1</p>
-      <p class="foot-links"><a href="how.html" target="_blank" rel="noopener">How this app works</a>&nbsp;· <a href="how.html#source" target="_blank" rel="noopener">Source code</a>&nbsp;· <a href="how.html#latest" target="_blank" rel="noopener">Latest version</a>&nbsp;· <a href="how.html#terms" target="_blank" rel="noopener">Terms of Use</a>&nbsp;· <a href="how.html#license" target="_blank" rel="noopener">License</a>&nbsp;· <a href="how.html#problem" target="_blank" rel="noopener">Report a problem</a>&nbsp;· <a href="how.html#report" target="_blank" rel="noopener">Report a security flaw in the app</a>&nbsp;· <a href="how.html#about" target="_blank" rel="noopener">Who maintains this</a></p>
-      <p class="foot-legal">Nonprofit Cyber Report © 2026 SBecraft · Free for nonprofits to use · <span>Not an audit opinion</span></p>
+      <p><strong>Privacy:</strong> Nothing you type is sent anywhere or saved in your browser. Export a file to keep your work.</p>
+      <p>Ratings are a self-assessment. Have a qualified professional confirm them before you rely on them.</p>
+      <ul class="foot-links">
+        <li><a href="how.html" target="_blank" rel="noopener">How this app works</a></li>
+        <li><a href="how.html#source" target="_blank" rel="noopener">Source code</a></li>
+        <li><a href="how.html#latest" target="_blank" rel="noopener">Latest version</a></li>
+        <li><a href="how.html#terms" target="_blank" rel="noopener">Terms of Use</a></li>
+        <li><a href="how.html#license" target="_blank" rel="noopener">License</a></li>
+        <li><a href="how.html#problem" target="_blank" rel="noopener">Report a problem</a></li>
+        <li><a href="how.html#report" target="_blank" rel="noopener">Report a security flaw in the app</a></li>
+        <li><a href="how.html#about" target="_blank" rel="noopener">Who maintains this</a></li>
+      </ul>
+      <p class="foot-legal">Maintained by SBecraft. Last reviewed December 2026. Version 1.0.0, mapped to NIST CSF 2.0 and CIS Controls v8.1.</p>
+      <p class="foot-legal">&copy; 2026 SBecraft. Free for nonprofits to use. Not an audit opinion.</p>
     </div>
   </footer>
 

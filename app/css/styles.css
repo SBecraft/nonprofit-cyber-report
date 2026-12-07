@@ -418,10 +418,10 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .dash-note a, .lede a { color: var(--accent); text-underline-offset: 3px; white-space: nowrap; }
 .dash-note a:hover, .lede a:hover { color: var(--accent-hover); }
 /* Dashboard: a sentence first, then the counts in one line */
-.dash-summary { margin: 0 0 .75rem; }
+.dash-summary { margin: 1.5rem 0 0; } /* room below the "Executive dashboard" heading */
 .dash-headline { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: 1.125rem; font-weight: 500; margin: 0 0 .5rem; }
-.dash-why { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 .25rem; }
-.dash-counts { color: var(--ink-soft); margin: 0; }
+.dash-why { font-family: var(--serif); font-size: 1.125rem; line-height: 1.5; max-width: 70ch; margin: 0 0 .375rem; }
+.dash-counts { color: var(--ink-soft); font-weight: 500; margin: 0 0 1.5rem; }
 /* Open risks: every open risk with status, owner and due date; gaps named in words */
 .open-summary { margin: 0 0 .5rem; font-size: .875rem; font-weight: 500; color: var(--ink-soft); }
 .attention-list { list-style: none; margin: 0; padding: 0; font-size: .875rem; }
@@ -491,10 +491,13 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .rep-meta-list dd { margin: 0; font-weight: 500; }
 .rep-posture { display: flex; align-items: center; gap: 1rem; font-family: var(--sans); font-weight: 500; margin: 1rem 0; }
 .rep-posture-note { font-family: var(--sans); font-size: .8125rem; color: #656d7d; margin: -.5rem 0 1rem; }
-/* Counts by rating: one row of a table, the way a board paper would show it */
-.rep-table.rep-counts { width: auto; margin: 1rem 0 0; }
-.rep-counts th, .rep-counts td { padding-right: 2rem; }
-.rep-counts td { font-size: 1.25rem; font-weight: 500; }
+/* Open risks by rating: four tiles across the report (the user's choice) */
+.rep-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0 0; font-family: var(--sans); }
+.rep-tile { background: #fff; border: 1px solid #e2ded5; border-radius: var(--r-card); padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: .625rem; break-inside: avoid; }
+.rep-tile-label { display: flex; align-items: center; gap: .5rem; font-size: .875rem; color: #4a5468; }
+.rep-tile-label .dot { width: .625rem; height: .625rem; }
+.rep-tile-value { font-size: 2rem; font-weight: 500; line-height: 1; color: #1d2433; }
+@media (max-width: 640px) { .rep-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .rep-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .8125rem; }
 .rep-table th, .rep-table td { border-bottom: 1px solid #e2ded5; padding: .5rem .75rem .5rem 0; text-align: left; vertical-align: top; }
 .rep-table thead th { font-size: .75rem; font-weight: 500; color: #656d7d; border-bottom-color: #1d2433; }

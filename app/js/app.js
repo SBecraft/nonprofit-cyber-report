@@ -541,7 +541,13 @@
       .map(function (k) { return summary.counts[k] + " " + k; });
     $("dash-summary").innerHTML =
       '<p class="dash-headline"><span>Overall cyber risk level</span>' + postureBadge(summary.overall) + "</p>" +
-      (top ? '<p class="dash-why">The highest open risk is <strong>' + esc(top.title) + "</strong>.</p>" : "") +
+      // The explanation sits right under the badge and names the risk that sets the level.
+      (top ? '<p class="dash-why">Your overall cyber risk level is the level of your most serious risk that isn&rsquo;t fixed yet: <strong>' +
+        esc(top.title) + "</strong>. It isn&rsquo;t an average, because one serious gap is enough for an attacker to get in.</p>" : "") +
+      // The rest of the explanation comes before the counts, so the counts follow the whole explanation.
+      '<p class="dash-note">Risks marked Mitigated (fixed) on the <strong>Risk register</strong> don&rsquo;t count toward the overall risk level and aren&rsquo;t shown on this dashboard. ' +
+        "All the other risks count, including Accepted ones. " +
+        '<a href="how.html#scoring" target="_blank" rel="noopener">How risks are scored</a></p>' +
       '<p class="dash-counts">' + summary.open + " open " + (summary.open === 1 ? "risk" : "risks") +
         (parts.length ? ": " + esc(parts.join(", ")) : "") + ".</p>";
   }
@@ -660,7 +666,7 @@
       .map(function (r) {
         // Each meta item is kept on one line (a date like 2026-11-30 could otherwise break at a hyphen),
         // and the print CSS keeps each list item on one page.
-        return "<li><strong>" + esc(r.title) + ".</strong> " + esc(r.recommendation || "Management to propose remediation.") +
+        return "<li><strong>" + esc(r.title) + ".</strong> " + esc(r.recommendation || "Management will propose how to fix this.") +
           ' <span class="rep-meta">Estimated cost: ' + esc(costText(r.cost)) + ". " +
           "Time to put in place: " + esc((r.effort || "to be estimated").toLowerCase()) + "." +
           (r.targetDate ? ' Due <span class="nw">' + esc(r.targetDate) + "</span>." : "") + "</span></li>";
@@ -671,6 +677,10 @@
 
     const accepted = summary.rated.filter(function (r) { return r.status === "Accepted"; })
       .map(function (r) { return "<li>" + esc(r.title) + " (" + esc(r.rating.label) + ")" + (r.owner ? ", owner: " + esc(r.owner) : "") + "</li>"; }).join("");
+
+    // Fixed risks are good news for the board: named in their own short section, in plain words.
+    const fixed = summary.rated.filter(function (r) { return r.status === "Mitigated"; })
+      .map(function (r) { return "<li>" + esc(r.title) + (r.owner ? ", fixed by: " + esc(r.owner) : "") + "</li>"; }).join("");
 
     const appendix = summary.rated.map(function (r) {
       return "<tr><td>" + esc(r.title) + "</td><td>" + r.likelihood + " &times; " + r.impact + " = " + r.score +
@@ -696,13 +706,15 @@
         '<p class="rep-posture-note">This is the level of the most serious risk that isn&rsquo;t fixed yet. It isn&rsquo;t an average, because one serious gap is enough for an attacker to get in. ' +
           "Risks marked Mitigated (fixed) don&rsquo;t count; all the others do, including Accepted ones. Each risk&rsquo;s score is in the <strong>Appendix: full risk register &amp; framework mapping</strong> at the end of this report.</p>" +
         "<p>" + esc(RE.executiveSummary(summary, org.name)) + "</p>" +
-        '<table class="rep-table rep-counts"><caption class="visually-hidden">Open risks by rating</caption><thead><tr>' +
+        // Open risks by rating: four tiles across the page (user's choice). The dot is decoration;
+        // the word names the rating.
+        '<div class="rep-tiles" role="list" aria-label="Open risks by rating">' +
           ["critical", "high", "medium", "low"].map(function (k) {
-            return '<th scope="col">' + badge(RE.RATINGS.find(function (r) { return r.key === k; })) + "</th>";
-          }).join("") + '<th scope="col">Mitigated</th></tr></thead><tbody><tr>' +
-          '<td>' + summary.counts.critical + "</td><td>" + summary.counts.high + "</td><td>" + summary.counts.medium +
-          "</td><td>" + summary.counts.low + "</td><td>" + (summary.byStatus.Mitigated || 0) + "</td>" +
-        "</tr></tbody></table></section>" +
+            const rating = RE.RATINGS.find(function (r) { return r.key === k; });
+            return '<div class="rep-tile" role="listitem"><span class="rep-tile-label"><span class="dot dot-' + k + '" aria-hidden="true"></span>' +
+              esc(rating.label) + '</span><span class="rep-tile-value">' + summary.counts[k] + "</span></div>";
+          }).join("") +
+        "</div></section>" +
 
       "<section>" + secHead("2.", "Top risks") +
         (topRows ? '<table class="rep-table"><thead><tr><th>#</th><th>Issue</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table>"
@@ -727,7 +739,10 @@
 
       (questions ? "<section>" + secHead("5.", "Questions directors should ask") + "<ul>" + questions + "</ul></section>" : "") +
 
-      (accepted ? "<section><h2>Risks formally accepted</h2><p>The following risks have been accepted rather than remediated. Acceptance should be reviewed annually.</p><ul>" + accepted + "</ul></section>" : "") +
+      (accepted ? "<section><h2>Risks formally accepted</h2><p>The organization has chosen to live with these risks for now instead of fixing them. The board should review each decision at least once a year.</p><ul>" + accepted + "</ul></section>" : "") +
+
+      (fixed ? "<section><h2>Risks already fixed</h2><p>These issues have been fixed, or improved enough that they are no longer a concern. " +
+        "They no longer count toward the overall cyber risk level.</p><ul>" + fixed + "</ul></section>" : "") +
 
       '<section class="rep-signoff rep-avoid-break"><h2>Board review</h2>' +
         "<p>To be completed when the board discusses this report.</p>" +
@@ -741,6 +756,7 @@
         '<table class="rep-table rep-small"><thead><tr><th>Issue</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8.1</th></tr></thead><tbody>' +
         (appendix || '<tr><td colspan="6">No risks recorded.</td></tr>') + "</tbody></table>" +
         '<p class="rep-note">Scoring: likelihood (1&ndash;5) &times; impact (1&ndash;5). Critical is 20&ndash;25, High 12&ndash;19, Medium 6&ndash;11 and Low 1&ndash;5. ' +
+        "In the Status column, <strong>Mitigated</strong> means fixed, and <strong>Accepted</strong> means the organization has chosen to live with the risk for now. " +
         "Ratings are indicative, based on management self-assessment, and are not an audit opinion.</p>" +
       "</section>" +
 
@@ -774,7 +790,8 @@
     "thead th{font-size:.75rem;font-weight:500;color:#656d7d;border-bottom-color:#1d2433}",
     ".badge{display:inline-block;padding:.125rem .5rem;border-radius:3px;font-family:system-ui,sans-serif;font-size:.75rem;font-weight:600;line-height:1.4;color:#fff;white-space:nowrap}.badge-lg{font-size:1rem;padding:.25rem .75rem}",
     ".badge-critical{background:#d32f2f}.badge-high{background:#f57c00;color:#000}.badge-medium{background:#fbc02d;color:#000}.badge-low{background:#4caf50;color:#000}.badge-none{background:#475569}",
-    ".rep-counts{width:auto;margin:1rem 0 0}.rep-counts th,.rep-counts td{padding-right:2rem}.rep-counts td{font-size:1.25rem;font-weight:500}",
+    ".rep-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.25rem 0 0;font-family:system-ui,sans-serif}.rep-tile{border:1px solid #e2ded5;border-radius:8px;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.625rem;break-inside:avoid}.rep-tile-label{display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:#4a5468}.rep-tile-value{font-size:2rem;font-weight:500;line-height:1}",
+    ".dot{display:inline-block;width:.625rem;height:.625rem;border-radius:50%}.dot-critical{background:#d32f2f}.dot-high{background:#f57c00}.dot-medium{background:#fbc02d}.dot-low{background:#4caf50}",
     ".heatmap{border-collapse:separate;border-spacing:4px;table-layout:fixed;width:100%}.heatmap td,.heatmap th{border:none;padding:0}.hm-col-axis{width:20%}.hm-col{width:16%}",
     ".hm-cell{height:3rem;text-align:center;vertical-align:middle;border-radius:3px}.hm-critical{background:#d32f2f}.hm-high{background:#f57c00}.hm-medium{background:#fbc02d}.hm-low{background:#4caf50}",
     ".hm-count{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#fff;color:#1d2433;box-shadow:0 0 0 1px rgba(29,36,51,.2);font-weight:600;font-size:.875rem}",
@@ -787,7 +804,7 @@
     ".fill{display:inline-block;min-width:9rem;border-bottom:1px solid #1d2433;height:1.1em;vertical-align:baseline}.fill-md{min-width:7rem}.fill-sm{min-width:5rem}",
     ".rep-sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;font-family:system-ui,sans-serif;margin:1rem 0 0}.rep-sign dt{font-size:.75rem;color:#656d7d;margin-bottom:1.75rem}.rep-sign dd{margin:0}.rep-sign .fill{display:block;min-width:0;width:100%}",
     ".rep-small{font-size:.75rem}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.625rem}.nw{white-space:nowrap}",
-    "@media print{@page{margin:16mm}body{margin:0;max-width:none}.badge,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
+    "@media print{@page{margin:16mm}body{margin:0;max-width:none}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
   ].join("");
 
   $("btn-download-report").addEventListener("click", function () {

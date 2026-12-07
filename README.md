@@ -36,7 +36,7 @@ This tool translates technical cybersecurity issues into **business impact langu
 - **Custom issues** for anything not in the library
 - **Risk register** with editable likelihood, impact, owner, due date and status (Open / In progress / Accepted / Mitigated)
 - **Executive dashboard**: overall cyber risk level, every open risk with its owner, due date and any gaps, 5×5 heat map
-- **Board Risk Report**: executive summary, top 5 risks, heat map, recommended board actions with estimated costs in dollars, a proposed resolution with blanks to fill in at the meeting, questions directors should ask, accepted risks, board review sign-off lines, a framework-mapping appendix, and a list of free and low-cost help for nonprofits
+- **Board Risk Report**: executive summary, top 5 risks, heat map, recommended board actions with estimated costs in dollars, a proposed resolution with blanks to fill in at the meeting, questions directors should ask, accepted risks, risks already fixed, board review sign-off lines, a framework-mapping appendix, and a list of free and low-cost help for nonprofits
 - **Print / Save as PDF** and **download as standalone HTML**
 - **Export / import** assessments as JSON
 

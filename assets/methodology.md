@@ -35,7 +35,7 @@ Impact considers: mission delivery, donor and client trust, financial loss, lega
 | 6–11 | Medium | Management handles; progress reported |
 | 1–5 | Low | Accept or monitor |
 
-**Overall posture** equals the rating of the highest-scoring open risk. One critical gap makes the organization's posture critical regardless of how many low risks are closed — this mirrors how attackers behave (they need one way in).
+**Overall cyber risk level** equals the rating of the highest-scoring open risk. One critical gap makes the organization's overall level critical regardless of how many low risks are closed — this mirrors how attackers behave (they need one way in).
 
 ## Default ratings for the brief's examples
 

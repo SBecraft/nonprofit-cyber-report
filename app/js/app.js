@@ -527,21 +527,21 @@
   /* 4. Dashboard                                                        */
   /* ------------------------------------------------------------------ */
 
-  // Overall posture badge: "Critical Risk", "High Risk"... The "none" state
+  // Overall cyber risk level badge: "Critical Risk", "High Risk"... The "none" state
   // already reads as a sentence ("No open risks recorded"), so it is left as is.
   function postureBadge(overall) {
     const text = overall.key === "none" ? overall.label : overall.label + " Risk";
     return '<span class="badge badge-' + esc(overall.key) + ' badge-lg">' + esc(text) + "</span>";
   }
 
-  // The dashboard opens with a sentence, not tiles: the posture, why, and the counts in one line.
+  // The dashboard opens with a sentence, not tiles: the overall level, why, and the counts in one line.
   function renderDashSummary(summary) {
     const top = summary.top[0];
     const parts = ["critical", "high", "medium", "low"].filter(function (k) { return summary.counts[k]; })
       .map(function (k) { return summary.counts[k] + " " + k; });
     const mitigated = summary.byStatus.Mitigated || 0;
     $("dash-summary").innerHTML =
-      '<p class="dash-headline"><span>Overall cyber risk posture</span>' + postureBadge(summary.overall) + "</p>" +
+      '<p class="dash-headline"><span>Overall cyber risk level</span>' + postureBadge(summary.overall) + "</p>" +
       (top ? '<p class="dash-why">The highest open risk is <strong>' + esc(top.title) + "</strong>.</p>" : "") +
       '<p class="dash-counts">' + summary.open + " open " + (summary.open === 1 ? "risk" : "risks") +
         (parts.length ? ": " + esc(parts.join(", ")) : "") + "." +
@@ -695,11 +695,11 @@
       "</header>" +
 
       "<section>" + secHead("1.", "Executive summary") +
-        '<div class="rep-posture"><span>Overall cyber risk posture</span>' +
+        '<div class="rep-posture"><span>Overall cyber risk level</span>' +
           postureBadge(summary.overall) + "</div>" +
         // Same rule as the dashboard note; no link, because the report is read on paper.
-        '<p class="rep-posture-note">The overall posture is the rating of the single highest-scoring open risk (likelihood &times; impact), not an average. ' +
-          "Mitigated risks don&rsquo;t count; open, in-progress and accepted risks do. For each risk&rsquo;s likelihood, impact and score, see the <strong>Appendix: full risk register &amp; framework mapping</strong> at the end of this report.</p>" +
+        '<p class="rep-posture-note">This is the level of the most serious risk that isn&rsquo;t fixed yet. It isn&rsquo;t an average, because one serious gap is enough for an attacker to get in. ' +
+          "Risks marked Mitigated (fixed) don&rsquo;t count; all the others do, including Accepted ones. Each risk&rsquo;s score is in the <strong>Appendix: full risk register &amp; framework mapping</strong> at the end of this report.</p>" +
         "<p>" + esc(RE.executiveSummary(summary, org.name)) + "</p>" +
         '<table class="rep-table rep-counts"><caption class="visually-hidden">Open risks by rating</caption><thead><tr>' +
           ["critical", "high", "medium", "low"].map(function (k) {

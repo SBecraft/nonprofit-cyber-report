@@ -15,7 +15,7 @@
 
 <table>
   <tr>
-    <td valign="middle"><a href="assets/board-report-full-page.png"><img src="assets/board-report.png" width="640" alt="The Nonprofit Cyber Report Board report for a fictional food bank: overall cyber risk posture Critical Risk, the executive summary, counts by rating and the top risks"></a></td>
+    <td valign="middle"><a href="assets/board-report-full-page.png"><img src="assets/board-report.png" width="640" alt="The Nonprofit Cyber Report Board report for a fictional food bank: overall cyber risk level Critical Risk, the executive summary, counts by rating and the top risks"></a></td>
     <td valign="middle" align="center"><em>The Board Report with its sample answers.</em><br><em>The sample organization is fictional.</em><br><br><strong>Click the picture to see the whole page.</strong></td>
   </tr>
 </table>
@@ -35,7 +35,7 @@ This tool translates technical cybersecurity issues into **business impact langu
 - **Issue library** of 14 common nonprofit findings, each pre-translated into plain language with a board question, recommendation, cost/effort estimate, and mappings to **NIST CSF 2.0** and **CIS Controls v8.1**
 - **Custom issues** for anything not in the library
 - **Risk register** with editable likelihood, impact, owner, due date and status (Open / In progress / Accepted / Mitigated)
-- **Executive dashboard**: overall posture, counts by rating, 5×5 heat map
+- **Executive dashboard**: overall cyber risk level, every open risk with its owner, due date and any gaps, 5×5 heat map
 - **Board Risk Report**: executive summary, top 5 risks, heat map, recommended board actions with estimated costs in dollars, a proposed resolution with blanks to fill in at the meeting, questions directors should ask, accepted risks, board review sign-off lines, a framework-mapping appendix, and a list of free and low-cost help for nonprofits
 - **Print / Save as PDF** and **download as standalone HTML**
 - **Export / import** assessments as JSON
@@ -101,7 +101,7 @@ The security headers in `app/_headers` are sent by Cloudflare, so they only appl
 1. **Organization** – name, sector (choose a type of nonprofit or type your own), the people preparing the report, reporting period
 2. **Assess** – tick the issues that apply (or add custom ones)
 3. **Risk Register** – tailor likelihood/impact, assign owners, due dates and statuses
-4. **Dashboard** – review posture and heat map
+4. **Dashboard** – review the overall cyber risk level, open risks and heat map
 5. **Board Report** – print to PDF or download for the board packet
 
 ## Scoring

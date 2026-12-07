@@ -263,7 +263,7 @@
 
     let overall;
     if (open.length === 0) overall = { key: "none", label: "No open risks recorded" };
-    else overall = open[0].rating; // highest open risk drives overall posture
+    else overall = open[0].rating; // highest open risk sets the overall cyber risk level
 
     const byStatus = {};
     STATUSES.forEach(function (s) { byStatus[s] = 0; });
@@ -292,7 +292,7 @@
     return grid;
   }
 
-  /** Plain-language one-paragraph posture statement for directors. */
+  /** Plain-language one-paragraph summary of the overall cyber risk level, for directors. */
   function executiveSummary(summary, orgName) {
     const org = orgName || "The organization";
     if (summary.open === 0) {
@@ -306,10 +306,10 @@
     const top = summary.top[0];
     let text = org + " currently has " + summary.open + " open cybersecurity " +
       (summary.open === 1 ? "risk" : "risks") + " (" + parts.join(", ") + "). " +
-      "Overall cyber risk posture is rated " + summary.overall.label.toUpperCase() + " RISK. " +
-      "The most significant exposure is “" + top.title + "”: " + top.businessImpact;
+      "The overall cyber risk level is rated " + summary.overall.label.toUpperCase() + " RISK. " +
+      "The most serious risk is “" + top.title + "”: " + top.businessImpact;
     if (summary.counts.critical > 0) {
-      text += " Critical items require a board-approved remediation plan and timeline.";
+      text += " Critical risks need a plan to fix them, with a timeline, approved by the board.";
     }
     return text;
   }

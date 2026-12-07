@@ -778,7 +778,34 @@
     $("report").innerHTML = reportHtml();
   }
 
-  $("btn-print").addEventListener("click", function () { window.print(); });
+  // Print / Save as PDF opens the report in a new tab and shows the print dialog there, so this
+  // tab (which holds the only copy of the assessment) is left alone. The new tab is a blank
+  // window this page writes into: it shares this page's origin and security policy, so it uses
+  // the app's own stylesheet (inline styles would be blocked) and needs no scripts of its own;
+  // its button is wired from here. If the browser blocks the new tab, print from this page.
+  $("btn-print").addEventListener("click", function () {
+    const win = window.open("", "_blank");
+    if (!win) { window.print(); return; }
+    const title = "Board Risk Report - " + (state.organization.name || "Organization");
+    const cssUrl = new URL("css/styles.css", window.location.href).href;
+    const doc = win.document;
+    doc.open();
+    doc.write("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+      "<title>" + esc(title) + "</title><link rel=\"stylesheet\" href=\"" + esc(cssUrl) + "\"></head>" +
+      "<body class=\"print-view\"><div class=\"print-bar no-print\">" +
+        "<button type=\"button\" class=\"btn primary\" id=\"print-again\">Print / Save as PDF</button>" +
+        "<p>Your assessment is still open in the other tab. Close this tab when you have finished printing.</p></div>" +
+      "<main><article id=\"report\" class=\"report\">" + reportHtml() + "</article></main></body></html>");
+    doc.close();
+    doc.getElementById("print-again").addEventListener("click", function () { win.print(); });
+    // Wait for the stylesheet, so the print dialog shows the finished layout.
+    const link = doc.querySelector("link[rel=stylesheet]");
+    let printed = false;
+    const printOnce = function () { if (!printed) { printed = true; win.focus(); win.print(); } };
+    link.addEventListener("load", printOnce);
+    setTimeout(printOnce, 1500); // in case the load event already fired or never comes
+  });
 
   // Minimal standalone stylesheet for the downloaded report (no external links).
   const REPORT_CSS = [

@@ -292,7 +292,7 @@
   });
 
   $("btn-clear").addEventListener("click", function () {
-    if (!window.confirm("Clear all data on every tab: organization details, every risk, the dashboard and the report? This cannot be undone.")) return;
+    if (!window.confirm("Clear all data on every tab: organization details, every risk, the dashboard and the report? This cannot be undone. To keep a copy, choose Cancel and use Export assessment under \"Save your work\" first.")) return;
     state = emptyState();
     changed();
     unsaved = false;

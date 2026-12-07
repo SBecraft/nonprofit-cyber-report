@@ -37,7 +37,7 @@
 
   function markUnsaved() { unsaved = true; }
 
-  // True from "Load sample nonprofit" until Clear, Import or "Start my own" replaces it,
+  // True from "Load sample nonprofit" until Clear, Import or "Enter my organization's details" replaces it,
   // even if the sample has been edited: it is still the sample, not the user's own work.
   let sampleLoaded = false;
 
@@ -273,7 +273,7 @@
     $("sample-msg").textContent = "Sample nonprofit loaded."; // shown beside the button, and announced
   });
 
-  // "Start my own" (Organization tab, beside Load sample): goes to the first field of the form.
+  // "Enter my organization's details" (Organization tab, "Start your own" box): goes to the first field of the form.
   // If the sample is loaded, it first offers to clear it, so no one types over the food bank's data;
   // the user's own work is never cleared here. It also clears "Sample nonprofit loaded." beside Load sample.
   $("btn-start").addEventListener("click", function () {

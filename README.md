@@ -1,6 +1,6 @@
 # Nonprofit Cyber Report
 
-**Board-level cyber risk reporting for nonprofits: a plain-English risk report for your board, no IT experience needed.**
+**Board-level cyber risk reporting for nonprofits: a free plain-English risk report for your board, no IT experience needed.**
 
 <table>
   <tr>

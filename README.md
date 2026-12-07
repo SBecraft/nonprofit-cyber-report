@@ -32,7 +32,7 @@ This tool translates technical cybersecurity issues into **business impact langu
 
 ## Features
 
-- **Issue library** of 14 common nonprofit findings, each pre-translated into plain language with a board question, recommendation, cost/effort estimate, and mappings to **NIST CSF 2.0** and **CIS Controls v8.1**
+- **Issue library** of 14 common nonprofit findings, shown as a checklist grouped under plain headings, each pre-translated into plain language with a board question, recommendation, cost/effort estimate, and mappings to **NIST CSF 2.0** and **CIS Controls v8.1**
 - **Custom issues** for anything not in the library
 - **Risk register** with editable likelihood, impact, owner, due date and status (Open / In progress / Accepted / Mitigated)
 - **Executive dashboard**: overall cyber risk level, every open risk with its owner, due date and any gaps, 5×5 heat map
@@ -100,9 +100,9 @@ The security headers in `app/_headers` are sent by Cloudflare, so they only appl
 
 1. **Organization** – name, sector (choose a type of nonprofit or type your own), the people preparing the report, reporting period
 2. **Assess** – tick the issues that apply (or add custom ones)
-3. **Risk Register** – tailor likelihood/impact, assign owners, due dates and statuses
+3. **Risk register** – tailor likelihood/impact, assign owners, due dates and statuses
 4. **Dashboard** – review the overall cyber risk level, open risks and heat map
-5. **Board Report** – print to PDF or download for the board packet
+5. **Board report** – print to PDF or download for the board packet
 
 ## Scoring
 

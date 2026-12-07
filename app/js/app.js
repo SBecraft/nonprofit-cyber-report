@@ -341,21 +341,44 @@
     return state.risks.some(function (r) { return r.libraryId === libId; });
   }
 
+  // The library shows as a checklist grouped under plain headings, in this order.
+  // Library categories map onto these; anything unmapped falls into "Other".
+  const LIB_GROUPS = [
+    ["Accounts and sign-in", ["Identity & Access"]],
+    ["Backups and recovery", ["Resilience"]],
+    ["Devices and software", ["Technology"]],
+    ["Data", ["Data Protection"]],
+    ["People", ["People"]],
+    ["Vendors", ["Third Parties"]],
+    ["Governance and planning", ["Governance"]]
+  ];
+
+  function libItemHtml(item) {
+    const rated = RE.rate(item);
+    const checked = inRegister(item.id);
+    return '<label class="lib-item' + (checked ? " is-checked" : "") + '">' +
+      '<input type="checkbox" data-lib="' + esc(item.id) + '"' + (checked ? " checked" : "") + ">" +
+      '<span class="lib-body">' +
+        '<span class="lib-head"><strong>' + esc(item.title) + "</strong>" + badge(rated.rating) + "</span>" +
+        '<span class="lib-impact">' + esc(item.businessImpact) + "</span>" +
+        '<span class="lib-refs">NIST CSF 2.0: ' + esc(item.nist.join(", ")) +
+          (item.cis.length ? "; CIS v8.1: " + esc(item.cis.join(", ")) : "") + "</span>" +
+      "</span></label>";
+  }
+
   function renderLibrary() {
-    const html = RE.ISSUE_LIBRARY.map(function (item) {
-      const rated = RE.rate(item);
-      const checked = inRegister(item.id);
-      return '<label class="lib-item' + (checked ? " is-checked" : "") + '">' +
-        '<input type="checkbox" data-lib="' + esc(item.id) + '"' + (checked ? " checked" : "") + ">" +
-        '<span class="lib-body">' +
-          '<span class="lib-head"><strong>' + esc(item.title) + "</strong>" + badge(rated.rating) + "</span>" +
-          '<span class="lib-cat">' + esc(item.category) + "</span>" +
-          '<span class="lib-impact">' + esc(item.businessImpact) + "</span>" +
-          '<span class="lib-refs">NIST CSF 2.0: ' + esc(item.nist.join(", ")) +
-            (item.cis.length ? "; CIS v8.1: " + esc(item.cis.join(", ")) : "") + "</span>" +
-        "</span></label>";
+    const known = [];
+    let html = LIB_GROUPS.map(function (g) {
+      const items = RE.ISSUE_LIBRARY.filter(function (i) { return g[1].indexOf(i.category) >= 0; });
+      items.forEach(function (i) { known.push(i.id); });
+      if (!items.length) return "";
+      return '<fieldset class="lib-group"><legend>' + esc(g[0]) + "</legend>" + items.map(libItemHtml).join("") + "</fieldset>";
     }).join("");
+    const other = RE.ISSUE_LIBRARY.filter(function (i) { return known.indexOf(i.id) < 0; });
+    if (other.length) html += '<fieldset class="lib-group"><legend>Other</legend>' + other.map(libItemHtml).join("") + "</fieldset>";
     $("library-list").innerHTML = html;
+    const ticked = RE.ISSUE_LIBRARY.filter(function (i) { return inRegister(i.id); }).length;
+    $("lib-count").textContent = ticked + " of " + RE.ISSUE_LIBRARY.length + " issues ticked";
   }
 
   $("library-list").addEventListener("change", function (e) {
@@ -397,13 +420,25 @@
   /* 3. Register                                                         */
   /* ------------------------------------------------------------------ */
 
+  // "Why it matters" boxes the user has opened, so a re-render (after changing a rating) keeps them open.
+  const openWhy = {};
+
+  // Words, not just shading, say how Mitigated and Accepted rows count.
+  const ROW_STATE = {
+    Mitigated: ["is-mitigated", "Fixed: no longer counts toward the rating"],
+    Accepted: ["is-accepted", "Accepted risk: still counts toward the rating"]
+  };
+
   function renderRegister() {
     const rows = RE.prioritize(state.risks).map(function (r) {
-      return '<tr data-uid="' + esc(r.uid) + '">' +
+      const rowState = ROW_STATE[r.status];
+      return '<tr data-uid="' + esc(r.uid) + '"' + (rowState ? ' class="' + rowState[0] + '"' : "") + ">" +
         '<th scope="row"><span class="reg-title">' + esc(r.title) + "</span>" + badge(r.rating) +
-          '<span class="reg-score">Score ' + r.score + "/25</span></th>" +
-        // Columns people edit come first, so they show without scrolling; the long read-only
-        // business impact text is last.
+          '<span class="reg-score">Score ' + r.score + "/25</span>" +
+          (rowState ? '<span class="reg-state">' + esc(rowState[1]) + "</span>" : "") +
+          (r.businessImpact ? '<details class="why" data-why="' + esc(r.uid) + '"' + (openWhy[r.uid] ? " open" : "") + ">" +
+            "<summary>Why it matters</summary><p>" + esc(r.businessImpact) + "</p></details>" : "") +
+        "</th>" +
         '<td><select data-field="status" aria-label="Status">' +
           RE.STATUSES.map(function (s) { return "<option" + (s === r.status ? " selected" : "") + ">" + esc(s) + "</option>"; }).join("") +
         "</select></td>" +
@@ -411,7 +446,6 @@
         '<td><input type="date" data-field="targetDate" value="' + esc(r.targetDate) + '" aria-label="Due date"></td>' +
         '<td><select data-field="likelihood" aria-label="Likelihood">' + levelOptions(RE.LIKELIHOOD, r.likelihood) + "</select></td>" +
         '<td><select data-field="impact" aria-label="Impact">' + levelOptions(RE.IMPACT, r.impact) + "</select></td>" +
-        '<td class="reg-impact">' + esc(r.businessImpact) + "</td>" +
         '<td><button type="button" class="icon-btn" data-remove aria-label="Remove ' + esc(r.title) + '">&times;</button></td>' +
         "</tr>";
     }).join("");
@@ -428,6 +462,11 @@
     wrap.classList.toggle("is-scrolled", wrap.scrollLeft > 0); // shadow beside the fixed Issue column
   }
   window.addEventListener("resize", updateScrollHint);
+  // "toggle" does not bubble, so listen in the capture phase.
+  $("register-body").addEventListener("toggle", function (e) {
+    const uid = e.target.getAttribute && e.target.getAttribute("data-why");
+    if (uid) openWhy[uid] = e.target.open;
+  }, true);
   $("register-wrap").addEventListener("scroll", updateScrollHint, { passive: true });
 
   function findRisk(uid) {
@@ -495,22 +534,39 @@
     return '<span class="badge badge-' + esc(overall.key) + ' badge-lg">' + esc(text) + "</span>";
   }
 
-  function renderKpis(summary) {
-    $("kpis").innerHTML =
-      '<div class="kpi kpi-posture"><span class="kpi-label">Overall cyber risk posture</span>' +
-        '<span class="kpi-value">' + postureBadge(summary.overall) + "</span></div>" +
-      kpi("Critical", summary.counts.critical, "critical") +
-      kpi("High", summary.counts.high, "high") +
-      kpi("Medium", summary.counts.medium, "medium") +
-      kpi("Low", summary.counts.low, "low") +
-      kpi("Mitigated", summary.byStatus.Mitigated || 0, "mitigated");
+  // The dashboard opens with a sentence, not tiles: the posture, why, and the counts in one line.
+  function renderDashSummary(summary) {
+    const top = summary.top[0];
+    const parts = ["critical", "high", "medium", "low"].filter(function (k) { return summary.counts[k]; })
+      .map(function (k) { return summary.counts[k] + " " + k; });
+    const mitigated = summary.byStatus.Mitigated || 0;
+    $("dash-summary").innerHTML =
+      '<p class="dash-headline"><span>Overall cyber risk posture</span>' + postureBadge(summary.overall) + "</p>" +
+      (top ? '<p class="dash-why">The highest open risk is <strong>' + esc(top.title) + "</strong>.</p>" : "") +
+      '<p class="dash-counts">' + summary.open + " open " + (summary.open === 1 ? "risk" : "risks") +
+        (parts.length ? ": " + esc(parts.join(", ")) : "") + "." +
+        (mitigated ? " " + mitigated + " fixed (mitigated)." : "") + "</p>";
   }
 
-  function kpi(label, value, key) {
-    // The dot is decoration only; the text label always names the rating.
-    return '<div class="kpi"><span class="kpi-label">' +
-      (key ? '<span class="dot dot-' + esc(key) + '" aria-hidden="true"></span>' : "") + esc(label) +
-      '</span><span class="kpi-value">' + esc(value) + "</span></div>";
+  // Risks that still count (not Mitigated or Accepted) but lack an owner or due date, or are past due.
+  function renderAttention() {
+    const today = todayIso();
+    const active = RE.prioritize(state.risks).filter(function (r) { return r.status === "Open" || r.status === "In progress"; });
+    const groups = [
+      ["Past due", active.filter(function (r) { return r.targetDate && r.targetDate < today; }),
+        function (r) { return "Was due " + r.targetDate; }],
+      ["No owner", active.filter(function (r) { return !String(r.owner || "").trim(); }), null],
+      ["No due date", active.filter(function (r) { return !r.targetDate; }), null]
+    ].filter(function (g) { return g[1].length; });
+    $("attention").innerHTML = !state.risks.length ? '<p class="empty">No risks recorded yet.</p>'
+      : !groups.length ? '<p class="attention-ok">Every open risk has an owner and a due date, and none is past due.</p>'
+      : groups.map(function (g) {
+          return '<h4 class="attention-head">' + esc(g[0]) + " (" + g[1].length + ')</h4><ul class="attention-list">' +
+            g[1].map(function (r) {
+              return "<li><span>" + esc(r.title) + "</span>" + badge(r.rating) +
+                (g[2] ? '<span class="attention-detail">' + esc(g[2](r)) + "</span>" : "") + "</li>";
+            }).join("") + "</ul>";
+        }).join("");
   }
 
   function heatMapHtml(risks) {
@@ -539,11 +595,9 @@
 
   function renderDashboard() {
     const summary = RE.summarize(state.risks);
-    renderKpis(summary);
+    renderDashSummary(summary);
     $("heatmap").innerHTML = state.risks.length ? heatMapHtml(state.risks) : '<p class="empty">No risks recorded.</p>';
-    $("summary-body").innerHTML = summary.rated.filter(RE.isOpen).map(function (r) {
-      return '<tr><th scope="row">' + esc(r.title) + "</th><td>" + badge(r.rating) + "</td></tr>";
-    }).join("") || '<tr><td colspan="2" class="empty">No open risks.</td></tr>';
+    renderAttention();
   }
 
   /* ------------------------------------------------------------------ */

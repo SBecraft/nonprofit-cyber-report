@@ -190,7 +190,8 @@
     <section role="tabpanel" id="panel-assess" aria-labelledby="tab-assess" class="panel" hidden>
       <h2>Which of these issues apply?</h2>
       <p class="lede">Tick each technical issue found. Each one is pre-translated into business language and mapped to NIST CSF 2.0 and CIS Controls v8.1 (<a href="how.html#frameworks" target="_blank" rel="noopener">what these frameworks are</a>).</p>
-      <p class="lede">To add an issue that isn&rsquo;t listed, open <strong>Add a custom issue</strong> below the list, describe it and its business impact, set its likelihood and impact, and select <strong>Add to register</strong>.</p>
+      <p class="lede"><strong>Not sure whether one applies?</strong> Leave it unticked for now and ask your IT provider or volunteer. To add an issue that isn&rsquo;t listed, open <strong>Add a custom issue</strong> below the list.</p>
+      <p id="lib-count" class="lib-count" role="status"></p>
       <div id="library-list" class="library-list"></div>
 
       <details class="card">
@@ -210,19 +211,20 @@
     <!-- 3. REGISTER ---------------------------------------------------- -->
     <section role="tabpanel" id="panel-register" aria-labelledby="tab-register" class="panel" hidden>
       <h2>Risk register</h2>
-      <p class="lede">A risk register is your organization&rsquo;s to-do list for security issues: each issue, how serious it is, who is fixing it, by when, and where things stand. Fill in those details for each issue, and adjust its two ratings to fit your organization. <strong>Likelihood</strong> is how likely the issue is to lead to a real problem, such as a break-in or data loss, this year: from 1 (rare) to 5 (almost certain). <strong>Impact</strong> is how much harm that problem would do to your mission, money, donors and reputation: from 1 (minimal) to 5 (severe). The two multiplied give each issue&rsquo;s score out of 25. For what each number means, open <strong>How are risks scored?</strong> below.</p>
-      <p class="lede">Choose a status:</p>
-      <ul class="lede status-list">
+      <p class="lede">This is your to-do list for security issues. For each one, choose who owns it, when it&rsquo;s due and where it stands, and adjust the two ratings if they don&rsquo;t fit your organization.</p>
+      <details class="card scale-help">
+        <summary>What the ratings and statuses mean</summary>
+        <p><strong>Likelihood</strong> is how likely the issue is to lead to a real problem, such as a break-in or data loss, this year: from 1 (rare) to 5 (almost certain). <strong>Impact</strong> is how much harm that problem would do to your mission, money, donors and reputation: from 1 (minimal) to 5 (severe).</p>
+        <p class="status-head"><strong>Status</strong></p>
+        <ul class="status-list">
         <li><strong>Open:</strong> not started.</li>
         <li><strong>In progress:</strong> being worked on.</li>
         <li><strong>Accepted:</strong> leadership has decided not to fix it for now and to live with the risk, usually because fixing it would cost more than the harm it could cause. It still counts toward the overall rating and is listed in the report under &ldquo;Risks formally accepted&rdquo; so the board can review the decision.</li>
         <li><strong>Mitigated:</strong> the issue has been fixed, or improved enough that it is no longer a concern. It no longer counts toward the overall rating or the report&rsquo;s top risks.</li>
-      </ul>
-      <details class="card scale-help">
-        <summary>How are risks scored?</summary>
+        </ul>
         <div id="scale-help-body"></div>
       </details>
-      <p id="register-scroll-hint" class="scroll-hint" hidden>Scroll sideways to see the business impact</p>
+      <p id="register-scroll-hint" class="scroll-hint" hidden>Scroll sideways to see all the columns</p>
       <div class="table-wrap" id="register-wrap" tabindex="0" role="region" aria-label="Risk register (scrolls sideways)">
         <table class="register">
           <thead>
@@ -233,7 +235,6 @@
               <th scope="col">Due date</th>
               <th scope="col">Likelihood <span class="th-sub">How likely to happen</span></th>
               <th scope="col">Impact <span class="th-sub">How much harm</span></th>
-              <th scope="col">Business impact</th>
               <th scope="col"><span class="visually-hidden">Remove</span></th>
             </tr>
           </thead>
@@ -247,7 +248,7 @@
     <!-- 4. DASHBOARD --------------------------------------------------- -->
     <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard" class="panel" hidden>
       <h2>Executive dashboard</h2>
-      <div id="kpis" class="kpis"></div>
+      <div id="dash-summary" class="dash-summary"></div>
       <p class="dash-note">Overall posture is the rating of the single highest-scoring open risk (likelihood × impact), not an average. Mitigated risks don&rsquo;t count; Open, In progress and Accepted risks do. <a href="how.html#scoring" target="_blank" rel="noopener">How risks are scored</a></p>
       <div class="dash-grid">
         <div class="card">
@@ -255,11 +256,9 @@
           <div id="heatmap"></div>
         </div>
         <div class="card">
-          <h3>Open risks by rating</h3>
-          <table class="summary-table">
-            <thead><tr><th scope="col">Issue</th><th scope="col">Rating</th></tr></thead>
-            <tbody id="summary-body"></tbody>
-          </table>
+          <h3>Needs attention</h3>
+          <div id="attention"></div>
+          <p class="attention-go"><button type="button" class="btn" data-next="tab-register">Open the risk register</button></p>
         </div>
       </div>
       <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-report">Next: Board report</button></p>

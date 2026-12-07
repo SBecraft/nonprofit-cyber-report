@@ -122,6 +122,16 @@
 
   // Today's date as YYYY-MM-DD in the user's own time zone. (toISOString() uses UTC,
   // which gave tomorrow's date in the evening in US time zones.)
+  // Dates people read are written "Dec 15, 2026": plain for non-IT readers, and the same on every tab
+  // and in the report. Stored dates and file names stay YYYY-MM-DD. Built by hand, not with
+  // toLocaleDateString, so the text is the same on every computer.
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function plainDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m || Number(m[2]) < 1 || Number(m[2]) > 12) return String(iso || "");
+    return MONTHS[Number(m[2]) - 1] + " " + Number(m[3]) + ", " + m[1];
+  }
+
   function todayIso() {
     const d = new Date();
     const pad = function (n) { return String(n).padStart(2, "0"); };
@@ -356,15 +366,22 @@
   function libItemHtml(item) {
     const rated = RE.rate(item);
     const checked = inRegister(item.id);
-    return '<label class="lib-item' + (checked ? " is-checked" : "") + '">' +
-      '<input type="checkbox" data-lib="' + esc(item.id) + '"' + (checked ? " checked" : "") + ">" +
-      '<span class="lib-body">' +
-        '<span class="lib-head"><strong>' + esc(item.title) + "</strong>" + badge(rated.rating) + "</span>" +
-        '<span class="lib-impact">' + esc(item.businessImpact) + "</span>" +
-        '<span class="lib-refs">NIST CSF 2.0: ' + esc(item.nist.join(", ")) +
-          (item.cis.length ? "; CIS v8.1: " + esc(item.cis.join(", ")) : "") + "</span>" +
-      "</span></label>";
+    // The label holds only the tick, title and explanation; the standards fold out below it,
+    // outside the label, so opening them doesn't tick the box. Open state survives re-renders.
+    return '<div class="lib-item' + (checked ? " is-checked" : "") + '">' +
+      '<label class="lib-main">' +
+        '<input type="checkbox" data-lib="' + esc(item.id) + '"' + (checked ? " checked" : "") + ">" +
+        '<span class="lib-body">' +
+          '<span class="lib-head"><strong>' + esc(item.title) + "</strong>" + badge(rated.rating) + "</span>" +
+          '<span class="lib-impact">' + esc(item.businessImpact) + "</span>" +
+        "</span></label>" +
+      '<details class="lib-std" data-std="' + esc(item.id) + '"' + (openStd[item.id] ? " open" : "") + ">" +
+        "<summary>Security standards</summary>" +
+        "<p>NIST CSF 2.0: " + esc(item.nist.join(", ")) +
+          (item.cis.length ? "<br>CIS Controls v8.1: " + esc(item.cis.join(", ")) : "") + "</p>" +
+      "</details></div>";
   }
+  const openStd = {};
 
   function renderLibrary() {
     const known = [];
@@ -378,8 +395,14 @@
     if (other.length) html += '<fieldset class="lib-group"><legend>Other</legend>' + other.map(libItemHtml).join("") + "</fieldset>";
     $("library-list").innerHTML = html;
     const ticked = RE.ISSUE_LIBRARY.filter(function (i) { return inRegister(i.id); }).length;
-    $("lib-count").textContent = ticked + " of " + RE.ISSUE_LIBRARY.length + " issues ticked";
+    $("lib-count").textContent = ticked + " of " + RE.ISSUE_LIBRARY.length + " problems ticked";
   }
+
+  // "toggle" doesn't bubble, so listen in the capture phase (as the register does for "Why it matters").
+  $("library-list").addEventListener("toggle", function (e) {
+    const id = e.target.getAttribute && e.target.getAttribute("data-std");
+    if (id) openStd[id] = e.target.open;
+  }, true);
 
   $("library-list").addEventListener("change", function (e) {
     const id = e.target.getAttribute("data-lib");
@@ -434,7 +457,7 @@
       const rowState = ROW_STATE[r.status];
       return '<tr data-uid="' + esc(r.uid) + '"' + (rowState ? ' class="' + rowState[0] + '"' : "") + ">" +
         '<th scope="row"><span class="reg-title">' + esc(r.title) + "</span>" + badge(r.rating) +
-          '<span class="reg-score">Score ' + r.score + "/25</span>" +
+          '<span class="reg-score">Score ' + r.score + " of 25</span>" +
           (rowState ? '<span class="reg-state">' + esc(rowState[1]) + "</span>" : "") +
           (r.businessImpact ? '<details class="why" data-why="' + esc(r.uid) + '"' + (openWhy[r.uid] ? " open" : "") + ">" +
             "<summary>Why it matters</summary><p>" + esc(r.businessImpact) + "</p></details>" : "") +
@@ -572,7 +595,7 @@
       }
       const facts = [r.status === "Accepted" ? "Accepted: the organization has chosen to live with this risk" : r.status];
       if (String(r.owner || "").trim()) facts.push("Owner: " + r.owner);
-      if (r.targetDate) facts.push("Due " + r.targetDate);
+      if (r.targetDate) facts.push("Due " + plainDate(r.targetDate));
       return '<li><span class="open-title">' + esc(r.title) + "</span>" + badge(r.rating) +
         '<span class="open-facts">' + esc(facts.join(". ")) + "." +
           flags.map(function (f) { return ' <span class="flag">' + esc(f) + "</span>"; }).join("") +
@@ -669,7 +692,7 @@
         return "<li><strong>" + esc(r.title) + ".</strong> " + esc(r.recommendation || "Management will propose how to fix this.") +
           ' <span class="rep-meta">Estimated cost: ' + esc(costText(r.cost)) + ". " +
           "Time to put in place: " + esc((r.effort || "to be estimated").toLowerCase()) + "." +
-          (r.targetDate ? ' Due <span class="nw">' + esc(r.targetDate) + "</span>." : "") + "</span></li>";
+          (r.targetDate ? ' Due <span class="nw">' + esc(plainDate(r.targetDate)) + "</span>." : "") + "</span></li>";
       }).join("");
 
     const questions = open.filter(function (r) { return r.boardQuestion; }).slice(0, 6)
@@ -689,13 +712,13 @@
     }).join("");
 
     return '<header class="rep-header">' +
-        '<p class="rep-kicker">Confidential. For board members only.</p>' +
+        '<p class="rep-kicker">Confidential &middot; For board use only</p>' +
         "<h1>Board Risk Report: Cybersecurity</h1>" +
         '<p class="rep-org">' + esc(orgName) + (org.sector ? '<span class="rep-sector">' + esc(org.sector) + "</span>" : "") + "</p>" +
         '<dl class="rep-meta-list">' +
           "<div><dt>Reporting period</dt><dd>" + esc(org.reportingPeriod || "—") + "</dd></div>" +
           "<div><dt>Prepared by</dt><dd>" + (preparedBy || "—") + "</dd></div>" +
-          "<div><dt>Date generated</dt><dd>" + esc(todayIso()) + "</dd></div>" +
+          "<div><dt>Date generated</dt><dd>" + esc(plainDate(todayIso())) + "</dd></div>" +
         "</dl>" +
       "</header>" +
 
@@ -809,25 +832,25 @@
 
   // Minimal standalone stylesheet for the downloaded report (no external links).
   const REPORT_CSS = [
-    "body{font-family:Charter,'Bitstream Charter','Sitka Text',Cambria,Georgia,serif;color:#1d2433;max-width:900px;margin:2rem auto;padding:0 1.5rem;line-height:1.6;font-size:16.5px;font-variant-numeric:tabular-nums}",
-    "h1{font-size:2.25rem;font-weight:400;line-height:1.15;margin:.5rem 0 .5rem}",
+    "body{font-family:Charter,'Bitstream Charter','Sitka Text',Cambria,Georgia,serif;color:#1d2433;max-width:900px;margin:2rem auto;padding:0 1.5rem;line-height:1.6;font-size:16px;font-variant-numeric:tabular-nums}",
+    "h1{font-size:1.875rem;font-weight:400;line-height:1.15;margin:.5rem 0 .5rem}",
     "h2{font-size:1.375rem;font-weight:400;border-bottom:1px solid #1d2433;padding-bottom:.375rem;margin:2.5rem 0 1rem;display:flex;align-items:baseline;gap:.5rem}",
     ".sec-num{color:#656d7d}a{color:#1f3a5f}",
-    "table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.8125rem;line-height:1.5}th,td{border-bottom:1px solid #e2ded5;padding:.5rem .75rem .5rem 0;text-align:left;vertical-align:top}",
+    "table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.875rem;line-height:1.5}th,td{border-bottom:1px solid #e2ded5;padding:.5rem .75rem .5rem 0;text-align:left;vertical-align:top}",
     "thead th{font-size:.75rem;font-weight:500;color:#656d7d;border-bottom-color:#1d2433}",
     ".badge{display:inline-block;padding:.125rem .5rem;border-radius:3px;font-family:system-ui,sans-serif;font-size:.75rem;font-weight:600;line-height:1.4;color:#fff;white-space:nowrap}.badge-lg{font-size:1rem;padding:.25rem .75rem}",
     ".badge-critical{background:#d32f2f}.badge-high{background:#f57c00;color:#000}.badge-medium{background:#fbc02d;color:#000}.badge-low{background:#4caf50;color:#000}.badge-none{background:#475569}",
-    ".rep-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.25rem 0 0;font-family:system-ui,sans-serif}.rep-tile{border:1px solid #e2ded5;border-radius:8px;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.625rem;break-inside:avoid}.rep-tile-label{display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:#4a5468}.rep-tile-value{font-size:2rem;font-weight:500;line-height:1}",
+    ".rep-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.25rem 0 0;font-family:system-ui,sans-serif}.rep-tile{border:1px solid #e2ded5;border-radius:8px;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.625rem;break-inside:avoid}.rep-tile-label{display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:#4a5468}.rep-tile-value{font-size:1.875rem;font-weight:500;line-height:1}",
     ".dot{display:inline-block;width:.625rem;height:.625rem;border-radius:50%}.dot-critical{background:#d32f2f}.dot-high{background:#f57c00}.dot-medium{background:#fbc02d}.dot-low{background:#4caf50}",
     ".heatmap{border-collapse:separate;border-spacing:4px;table-layout:fixed;width:100%}.heatmap td,.heatmap th{border:none;padding:0}.hm-col-axis{width:20%}.hm-col{width:16%}",
     ".hm-cell{height:3rem;text-align:center;vertical-align:middle;border-radius:3px}.hm-critical{background:#d32f2f}.hm-high{background:#f57c00}.hm-medium{background:#fbc02d}.hm-low{background:#4caf50}",
     ".hm-count{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#fff;color:#1d2433;box-shadow:0 0 0 1px rgba(29,36,51,.2);font-weight:600;font-size:.875rem}",
-    ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.75rem;color:#656d7d}",
+    ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.875rem;color:#4a5468}",
     ".visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
-    ".rep-kicker{font-family:system-ui,sans-serif;font-size:.8125rem;font-weight:600;color:#1d2433;margin:0;padding-bottom:.5rem;border-bottom:2px solid #1d2433;display:inline-block}.rep-org{font-size:1.125rem;margin:0 0 1.5rem;color:#4a5468}.rep-sector{display:block;font-size:1rem}",
+    ".rep-kicker{font-family:system-ui,sans-serif;font-size:.875rem;font-weight:500;color:#c62828;margin:0 0 .5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-org{font-size:1.125rem;margin:0 0 1.5rem;color:#4a5468}.rep-sector{display:block;font-size:1rem}",
     ".rep-meta-list{display:flex;flex-wrap:wrap;gap:2.5rem;font-family:system-ui,sans-serif;margin:0;padding-top:1rem;border-top:1px solid #e2ded5}.rep-meta-list dt{font-size:.75rem;color:#656d7d;margin-bottom:.25rem}.rep-meta-list dd{margin:0;font-weight:500}",
-    ".rep-posture{display:flex;gap:1rem;align-items:center;font-family:system-ui,sans-serif;font-weight:500;margin:1rem 0}.rep-posture-note{font-family:system-ui,sans-serif;font-size:.8125rem;color:#656d7d;margin:-.5rem 0 1rem}.rep-meta{display:block;color:#4a5468;font-size:.8125rem;font-family:system-ui,sans-serif;margin-top:.125rem}",
-    ".rep-motion{border:1px solid #1d2433;padding:1rem 1.25rem;margin:1.5rem 0 0}.rep-motion p{margin:.5rem 0}.rep-motion-head{font-family:system-ui,sans-serif;font-weight:600;font-size:.875rem;margin-top:0}.rep-motion-votes{display:flex;flex-wrap:wrap;gap:.75rem 2rem;font-family:system-ui,sans-serif;font-size:.8125rem}",
+    ".rep-posture{display:flex;gap:1rem;align-items:center;font-family:system-ui,sans-serif;font-weight:500;margin:1rem 0}.rep-posture-note{font-family:system-ui,sans-serif;font-size:.875rem;color:#4a5468;margin:-.5rem 0 1rem}.rep-meta{display:block;color:#4a5468;font-size:.875rem;font-family:system-ui,sans-serif;margin-top:.125rem}",
+    ".rep-motion{border:1px solid #1d2433;padding:1rem 1.25rem;margin:1.5rem 0 0}.rep-motion p{margin:.5rem 0}.rep-motion-head{font-family:system-ui,sans-serif;font-weight:600;font-size:.875rem;margin-top:0}.rep-motion-votes{display:flex;flex-wrap:wrap;gap:.75rem 2rem;font-family:system-ui,sans-serif;font-size:.875rem}",
     ".fill{display:inline-block;min-width:9rem;border-bottom:1px solid #1d2433;height:1.1em;vertical-align:baseline}.fill-md{min-width:7rem}.fill-sm{min-width:5rem}",
     ".rep-sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;font-family:system-ui,sans-serif;margin:1rem 0 0}.rep-sign dt{font-size:.75rem;color:#656d7d;margin-bottom:1.75rem}.rep-sign dd{margin:0}.rep-sign .fill{display:block;min-width:0;width:100%}",
     ".rep-small{font-size:.75rem}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.625rem}.nw{white-space:nowrap}",

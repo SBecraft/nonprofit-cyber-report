@@ -60,7 +60,7 @@
         <!-- A paper copy of the sample's report cover: what the board receives. Static; it does not change with the form. -->
         <figure class="cover-preview">
           <div class="cover-stack" aria-hidden="true"><div class="cover-sheet">
-            <p class="cs-kicker">Confidential. For board members only.</p>
+            <p class="cs-kicker">Confidential &middot; For board use only</p>
             <p class="cs-title">Board Risk Report: Cybersecurity</p>
             <p class="cs-org">Riverside Community Food Bank<br>Q4 2026</p>
             <p class="cs-posture">Overall risk level <span class="badge badge-critical">Critical Risk</span></p>
@@ -188,14 +188,14 @@
 
     <!-- 2. ASSESS ------------------------------------------------------ -->
     <section role="tabpanel" id="panel-assess" aria-labelledby="tab-assess" class="panel" hidden>
-      <h2>Which of these issues apply?</h2>
-      <p class="lede">Tick each technical issue found. Each one is pre-translated into business language and mapped to NIST CSF 2.0 and CIS Controls v8.1 (<a href="how.html#frameworks" target="_blank" rel="noopener">what these frameworks are</a>).</p>
-      <p class="lede"><strong>Not sure whether one applies?</strong> Leave it unticked for now and ask your IT provider or volunteer. To add an issue that isn&rsquo;t listed, open <strong>Add a custom issue</strong> below the list.</p>
+      <h2>Which of these problems does your organization have?</h2>
       <p id="lib-count" class="lib-count" role="status"></p>
+      <p class="lede">Tick each one that applies. Each problem is explained in plain English and linked to two recognized security standards (<a href="how.html#frameworks" target="_blank" rel="noopener">what these standards are</a>).</p>
+      <p class="lede"><strong>Not sure?</strong> Leave it unticked and ask your IT provider or volunteer. To add a problem that isn&rsquo;t listed, use <strong>Add a problem that isn&rsquo;t listed</strong> below the list.</p>
       <div id="library-list" class="library-list"></div>
 
       <details class="card">
-        <summary>Add a custom issue</summary>
+        <summary>Add a problem that isn&rsquo;t listed</summary>
         <form id="custom-form" class="grid-form" autocomplete="off">
           <label class="span-2">Technical issue <input type="text" id="c-title" maxlength="200" required></label>
           <label class="span-2">Business impact (plain language) <textarea id="c-impact" maxlength="1000" rows="2" required></textarea></label>
@@ -278,8 +278,9 @@
        so the assessment in this tab (held only in memory) is not lost. -->
   <footer class="app-footer no-print">
     <div class="shell foot-inner">
-      <p><strong>Privacy:</strong> Nothing you type is sent anywhere or saved in your browser. Export a file to keep your work.</p>
-      <p>Ratings are a self-assessment. Have a qualified professional confirm them before you rely on them.</p>
+      <p><strong>Privacy:</strong> Your assessment stays in this browser tab. This page loads no outside fonts, trackers or scripts and sends nothing over the internet. Nothing is saved in your browser: export a file to keep your work.</p>
+      <p>Ratings are indicative and should be validated by qualified professionals.</p>
+      <p>Version 1.0.0 &middot; Mapped to NIST CSF 2.0 and CIS Controls v8.1</p>
       <ul class="foot-links">
         <li><a href="how.html" target="_blank" rel="noopener">How this app works</a></li>
         <li><a href="how.html#source" target="_blank" rel="noopener">Source code</a></li>
@@ -290,8 +291,7 @@
         <li><a href="how.html#report" target="_blank" rel="noopener">Report a security flaw in the app</a></li>
         <li><a href="how.html#about" target="_blank" rel="noopener">Who maintains this</a></li>
       </ul>
-      <p class="foot-legal">Maintained by SBecraft. Last reviewed December 2026. Version 1.0.0, mapped to NIST CSF 2.0 and CIS Controls v8.1.</p>
-      <p class="foot-legal">&copy; 2026 SBecraft. Free for nonprofits to use. Not an audit opinion.</p>
+      <p class="foot-legal">Nonprofit Cyber Report &copy; 2026 SBecraft &middot; Free for nonprofits to use &middot; Not an audit opinion</p>
     </div>
   </footer>
 

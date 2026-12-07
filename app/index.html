@@ -189,7 +189,6 @@
     <!-- 2. ASSESS ------------------------------------------------------ -->
     <section role="tabpanel" id="panel-assess" aria-labelledby="tab-assess" class="panel" hidden>
       <h2>Which of these problems does your organization have?</h2>
-      <p id="lib-count" class="lib-count" role="status"></p>
       <p class="lede">Tick each one that applies. Each problem is explained in plain English and linked to two recognized security standards (<a href="how.html#frameworks" target="_blank" rel="noopener">what these standards are</a>).</p>
       <p class="lede"><strong>Not sure?</strong> Leave it unticked and ask your IT provider or volunteer. To add a problem that isn&rsquo;t listed, use <strong>Add a problem that isn&rsquo;t listed</strong> below the list.</p>
       <div id="library-list" class="library-list"></div>
@@ -205,13 +204,13 @@
           <div class="span-2"><button type="submit" class="btn primary">Add to register</button></div>
         </form>
       </details>
-      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-register">Next: Risk register</button></p>
+      <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><span id="lib-count" class="lib-count" role="status"></span><button type="button" class="btn primary" data-next="tab-register">Next: Risk register</button></p>
     </section>
 
     <!-- 3. REGISTER ---------------------------------------------------- -->
     <section role="tabpanel" id="panel-register" aria-labelledby="tab-register" class="panel" hidden>
       <h2>Risk register</h2>
-      <p class="lede">This is your to-do list for security issues. For each one, choose who owns it, when it&rsquo;s due and where it stands, and adjust the two ratings if they don&rsquo;t fit your organization.</p>
+      <p class="lede"><span id="reg-count"></span>This is your to-do list: for each one, choose who owns it, when it&rsquo;s due and where it stands, and adjust the two ratings if they don&rsquo;t fit your organization.</p>
       <details class="card scale-help">
         <summary>What the ratings and statuses mean</summary>
         <p><strong>Likelihood</strong> is how likely the issue is to lead to a real problem, such as a break-in or data loss, this year: from 1 (rare) to 5 (almost certain). <strong>Impact</strong> is how much harm that problem would do to your mission, money, donors and reputation: from 1 (minimal) to 5 (severe).</p>
@@ -241,7 +240,7 @@
           <tbody id="register-body"></tbody>
         </table>
       </div>
-      <p id="register-empty" class="empty">No risks yet. Tick issues on the <strong>Assess</strong> tab or load the sample nonprofit.</p>
+      <p id="register-empty" class="empty">No problems on the list yet. Tick the ones your organization has on the <strong>Assess</strong> tab, or load the sample nonprofit.</p>
       <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-dashboard">Next: Dashboard</button></p>
     </section>
 
@@ -249,15 +248,16 @@
     <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard" class="panel" hidden>
       <h2>Executive dashboard</h2>
       <div id="dash-summary" class="dash-summary"></div>
+      <!-- The to-do list comes first and gets the wider column; the heat map sits beside it -->
       <div class="dash-grid">
-        <div class="card">
-          <h3>Risk heat map</h3>
-          <div id="heatmap"></div>
-        </div>
         <div class="card">
           <h3 id="open-head">Open risks</h3>
           <div id="attention"></div>
           <p class="attention-go"><button type="button" class="btn" data-next="tab-register">Open the risk register</button></p>
+        </div>
+        <div class="card hm-frame">
+          <h3 class="hm-title">Risk heat map</h3>
+          <div id="heatmap"></div>
         </div>
       </div>
       <p class="next-step no-print"><button type="button" class="btn" data-export>Export assessment (.json)</button><button type="button" class="btn primary" data-next="tab-report">Next: Board report</button></p>

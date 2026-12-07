@@ -395,7 +395,13 @@
     if (other.length) html += '<fieldset class="lib-group"><legend>Other</legend>' + other.map(libItemHtml).join("") + "</fieldset>";
     $("library-list").innerHTML = html;
     const ticked = RE.ISSUE_LIBRARY.filter(function (i) { return inRegister(i.id); }).length;
-    $("lib-count").textContent = ticked + " of " + RE.ISSUE_LIBRARY.length + " problems ticked";
+    // Summed up beside "Next: Risk register", where people decide to move on; the register intro
+    // repeats the count for those who switch tabs instead.
+    const own = state.risks.filter(function (r) { return !r.libraryId; }).length;
+    $("lib-count").textContent = (ticked || own)
+      ? "You ticked " + ticked + " of " + RE.ISSUE_LIBRARY.length + " problems" +
+        (own ? " and added " + own + " of your own" : "") + ". They will appear on the risk register."
+      : "You haven’t ticked any problems yet.";
   }
 
   // "toggle" doesn't bubble, so listen in the capture phase (as the register does for "Why it matters").
@@ -453,6 +459,10 @@
   };
 
   function renderRegister() {
+    const n = state.risks.length;
+    $("reg-count").textContent = n
+      ? (n === 1 ? "This is the 1 problem" : "These are the " + n + " problems") + " you ticked or added on the Assess tab. "
+      : "";
     const rows = RE.prioritize(state.risks).map(function (r) {
       const rowState = ROW_STATE[r.status];
       return '<tr data-uid="' + esc(r.uid) + '"' + (rowState ? ' class="' + rowState[0] + '"' : "") + ">" +
@@ -618,15 +628,18 @@
 
   function heatMapHtml(risks) {
     const grid = RE.heatMap(risks);
+    // Squares holding risks keep the full rating colour; empty squares are a pale tint of it, so the
+    // squares that matter stand out. The numbers carry the meaning, so it also reads in black and white.
     let html = '<table class="heatmap" aria-label="Risk heat map: impact by likelihood">' +
-      '<colgroup><col class="hm-col-axis"><col class="hm-col"><col class="hm-col"><col class="hm-col"><col class="hm-col"><col class="hm-col"></colgroup><tbody>';
+      '<colgroup><col class="hm-col-axis"><col class="hm-col"><col class="hm-col"><col class="hm-col"><col class="hm-col"><col class="hm-col"></colgroup><tbody>' +
+      '<tr><th scope="col" class="hm-axis-title hm-axis-y">Impact<span>How much harm</span></th><td colspan="5"></td></tr>';
     for (let imp = 5; imp >= 1; imp--) {
       html += '<tr><th scope="row" class="hm-axis">' + imp + " " + esc(RE.IMPACT[imp].label) + "</th>";
       for (let lik = 1; lik <= 5; lik++) {
         const cell = grid[imp - 1][lik - 1];
         const rating = RE.ratingForScore(imp * lik);
         const titles = cell.map(function (r) { return r.title; }).join("; ");
-        html += '<td class="hm-cell hm-' + rating.key + '"' +
+        html += '<td class="hm-cell hm-' + rating.key + (cell.length ? "" : " hm-empty") + '"' +
           (cell.length ? ' title="' + esc(titles) + '"' : "") + ">" +
           (cell.length ? '<span class="hm-count">' + cell.length + '</span><span class="visually-hidden"> risks: ' + esc(titles) + "</span>" : "") +
           "</td>";
@@ -635,8 +648,11 @@
     }
     html += '<tr><td></td>' + [1, 2, 3, 4, 5].map(function (l) {
       return '<th scope="col" class="hm-axis hm-x">' + l + "<br>" + esc(RE.LIKELIHOOD[l].label) + "</th>";
-    }).join("") + "</tr></tbody></table>" +
-      '<p class="hm-caption">Rows show impact and columns show likelihood. Each number is how many open risks sit in that square.</p>';
+    }).join("") + "</tr>" +
+      '<tr><td></td><th scope="col" colspan="5" class="hm-axis-title hm-axis-x">Likelihood<span>How likely to happen</span></th></tr>' +
+      // The caption sits under the squares (not the row labels), so it centers on the map itself
+      '<tr><td></td><td colspan="5" class="hm-caption"><span>Numbers count the open risks in each square.</span> <span>Pale squares have none.</span></td></tr>' +
+      "</tbody></table>";
     return html;
   }
 
@@ -844,8 +860,10 @@
     ".dot{display:inline-block;width:.625rem;height:.625rem;border-radius:50%}.dot-critical{background:#d32f2f}.dot-high{background:#f57c00}.dot-medium{background:#fbc02d}.dot-low{background:#4caf50}",
     ".heatmap{border-collapse:separate;border-spacing:4px;table-layout:fixed;width:100%}.heatmap td,.heatmap th{border:none;padding:0}.hm-col-axis{width:20%}.hm-col{width:16%}",
     ".hm-cell{height:3rem;text-align:center;vertical-align:middle;border-radius:3px}.hm-critical{background:#d32f2f}.hm-high{background:#f57c00}.hm-medium{background:#fbc02d}.hm-low{background:#4caf50}",
+    ".hm-empty.hm-critical{background:#f6d6d6}.hm-empty.hm-high{background:#fde4cc}.hm-empty.hm-medium{background:#fef2c7}.hm-empty.hm-low{background:#dbefdc}",
+    ".hm-axis-title{font-family:system-ui,sans-serif;font-size:.75rem;font-weight:600;color:#1d2433;text-align:left;padding:0 0 .25rem}.hm-axis-title span{display:block;font-weight:400;color:#656d7d}.hm-axis-x{text-align:center;padding:.5rem 0 0}.hm-axis-y{white-space:nowrap}",
     ".hm-count{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#fff;color:#1d2433;box-shadow:0 0 0 1px rgba(29,36,51,.2);font-weight:600;font-size:.875rem}",
-    ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.875rem;color:#4a5468}",
+    ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.875rem;color:#4a5468;text-align:center}.heatmap td.hm-caption{padding-top:.75rem}.hm-caption span{display:block}",
     ".visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
     ".rep-kicker{font-family:system-ui,sans-serif;font-size:.875rem;font-weight:500;color:#c62828;margin:0 0 .5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-org{font-size:1.125rem;margin:0 0 1.5rem;color:#4a5468}.rep-sector{display:block;font-size:1rem}",
     ".rep-meta-list{display:flex;flex-wrap:wrap;gap:2.5rem;font-family:system-ui,sans-serif;margin:0;padding-top:1rem;border-top:1px solid #e2ded5}.rep-meta-list dt{font-size:.75rem;color:#656d7d;margin-bottom:.25rem}.rep-meta-list dd{margin:0;font-weight:500}",

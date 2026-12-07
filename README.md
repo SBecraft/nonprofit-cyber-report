@@ -36,7 +36,7 @@ This tool translates technical cybersecurity issues into **business impact langu
 - **Custom issues** for anything not in the library
 - **Risk register** with editable likelihood, impact, owner, due date and status (Open / In progress / Accepted / Mitigated)
 - **Executive dashboard**: overall posture, counts by rating, 5×5 heat map
-- **Board Risk Report**: executive summary, top 5 risks, heat map, recommended board actions, questions directors should ask, accepted risks, and a framework-mapping appendix
+- **Board Risk Report**: executive summary, top 5 risks, heat map, recommended board actions with estimated costs in dollars, a proposed resolution with blanks to fill in at the meeting, questions directors should ask, accepted risks, board review sign-off lines, a framework-mapping appendix, and a list of free and low-cost help for nonprofits
 - **Print / Save as PDF** and **download as standalone HTML**
 - **Export / import** assessments as JSON
 
@@ -57,7 +57,7 @@ There is **no backend server**. Everything runs in the browser.
 
 The app saves nothing. An assessment exists only in the open browser tab: **closing or refreshing the tab erases it.** If you try to close or refresh after typing, the browser asks you to confirm first.
 
-- **Export assessment (.json)**, in the "Save your work" box on the Organization tab (and at the bottom of the Assess, Risk register and Dashboard tabs, and beside the Board report's print button), downloads a file with everything you entered. **Import assessment (.json)** opens it again later, so you can pick up where you left off.
+- **Export assessment (.json)**, in the "Save your work" section on the Organization tab (and at the bottom of the Assess, Risk register and Dashboard tabs, and beside the Board report's print button), downloads a file with everything you entered. **Import assessment (.json)** opens it again later, so you can pick up where you left off.
 - The file works anywhere: in another browser, on another computer, for a colleague, or next year, when you can import this year's file and update it instead of starting over.
 - Export whenever you stop, and again after big changes.
 - The file lists your organization's security weaknesses. Store it in your organization's account, not a personal one, and share it only with people who need it.
@@ -98,7 +98,7 @@ The security headers in `app/_headers` are sent by Cloudflare, so they only appl
 
 ## Workflow
 
-1. **Organization** – name, sector, preparer, reporting period
+1. **Organization** – name, sector (choose a type of nonprofit or type your own), the people preparing the report, reporting period
 2. **Assess** – tick the issues that apply (or add custom ones)
 3. **Risk Register** – tailor likelihood/impact, assign owners, due dates and statuses
 4. **Dashboard** – review posture and heat map
@@ -128,7 +128,7 @@ nonprofit-cyber-report/
 │   ├── how.html                # Help page: scoring, privacy, security, terms, license
 │   ├── css/styles.css          # Styles, incl. print stylesheet for the report
 │   ├── favicon.ico, favicon.svg, apple-touch-icon.png  # Browser tab and home-screen icons
-│   ├── walkthrough-poster.png  # First frame of the how-to video (a picture of the home page)
+│   ├── walkthrough-poster.png  # For the how-to video when it is made (not shown yet; "Before you start" says the video is coming)
 │   ├── _headers                # Security headers for the website host (Cloudflare Pages)
 │   ├── robots.txt              # Lets search engines list the site; asks AI training crawlers to stay out
 │   ├── sitemap.xml             # Lists the site's two pages for search engines

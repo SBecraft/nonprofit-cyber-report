@@ -548,25 +548,43 @@
         (mitigated ? " " + mitigated + " fixed (mitigated)." : "") + "</p>";
   }
 
-  // Risks that still count (not Mitigated or Accepted) but lack an owner or due date, or are past due.
-  function renderAttention() {
+  // Every open risk (anything not Mitigated), highest first, with its status, owner and due date.
+  // Gaps are named in words on the row: past due, no owner, no due date. Accepted risks need
+  // no owner or date check. Fixed (Mitigated) risks get one line at the end, so every risk is accounted for.
+  function renderOpenList() {
     const today = todayIso();
-    const active = RE.prioritize(state.risks).filter(function (r) { return r.status === "Open" || r.status === "In progress"; });
-    const groups = [
-      ["Past due", active.filter(function (r) { return r.targetDate && r.targetDate < today; }),
-        function (r) { return "Was due " + r.targetDate; }],
-      ["No owner", active.filter(function (r) { return !String(r.owner || "").trim(); }), null],
-      ["No due date", active.filter(function (r) { return !r.targetDate; }), null]
-    ].filter(function (g) { return g[1].length; });
-    $("attention").innerHTML = !state.risks.length ? '<p class="empty">No risks recorded yet.</p>'
-      : !groups.length ? '<p class="attention-ok">Every open risk has an owner and a due date, and none is past due.</p>'
-      : groups.map(function (g) {
-          return '<h4 class="attention-head">' + esc(g[0]) + " (" + g[1].length + ')</h4><ul class="attention-list">' +
-            g[1].map(function (r) {
-              return "<li><span>" + esc(r.title) + "</span>" + badge(r.rating) +
-                (g[2] ? '<span class="attention-detail">' + esc(g[2](r)) + "</span>" : "") + "</li>";
-            }).join("") + "</ul>";
-        }).join("");
+    const all = RE.prioritize(state.risks);
+    const open = all.filter(RE.isOpen);
+    const fixed = all.filter(function (r) { return !RE.isOpen(r); });
+    $("open-head").textContent = "Open risks" + (state.risks.length ? " (" + open.length + ")" : "");
+    if (!state.risks.length) { $("attention").innerHTML = '<p class="empty">No risks recorded yet.</p>'; return; }
+
+    const tally = { "past due": 0, "no owner": 0, "no due date": 0 };
+    const items = open.map(function (r) {
+      const flags = [];
+      if (r.status !== "Accepted") {
+        if (r.targetDate && r.targetDate < today) flags.push("Past due");
+        if (!String(r.owner || "").trim()) flags.push("No owner");
+        if (!r.targetDate) flags.push("No due date");
+      }
+      flags.forEach(function (f) { tally[f.toLowerCase()]++; });
+      const facts = [r.status === "Accepted" ? "Accepted risk" : r.status];
+      if (String(r.owner || "").trim()) facts.push("Owner: " + r.owner);
+      if (r.targetDate) facts.push("Due " + r.targetDate);
+      return '<li><span class="open-title">' + esc(r.title) + "</span>" + badge(r.rating) +
+        '<span class="open-facts">' + esc(facts.join(". ")) + "." +
+          flags.map(function (f) { return ' <span class="flag">' + esc(f) + "</span>"; }).join("") +
+        "</span></li>";
+    }).join("");
+
+    const gaps = Object.keys(tally).filter(function (k) { return tally[k]; })
+      .map(function (k) { return tally[k] + " " + k; });
+    $("attention").innerHTML =
+      '<p class="open-summary">' + (gaps.length ? "Needs attention: " + esc(gaps.join(", ")) + "."
+        : "Every open risk has an owner and a due date, and none is past due.") + "</p>" +
+      (open.length ? '<ul class="attention-list">' + items + "</ul>" : '<p class="empty">No open risks.</p>') +
+      (fixed.length ? '<p class="open-fixed"><strong>Fixed (mitigated):</strong> ' +
+        fixed.map(function (r) { return esc(r.title); }).join("; ") + ".</p>" : "");
   }
 
   function heatMapHtml(risks) {
@@ -597,7 +615,7 @@
     const summary = RE.summarize(state.risks);
     renderDashSummary(summary);
     $("heatmap").innerHTML = state.risks.length ? heatMapHtml(state.risks) : '<p class="empty">No risks recorded.</p>';
-    renderAttention();
+    renderOpenList();
   }
 
   /* ------------------------------------------------------------------ */

@@ -90,6 +90,18 @@
     });
   });
 
+  // Links inside re-rendered dashboard text ("Risk register" at the end of Still to do) that
+  // open a tab. Listened for on the panel, because the links are redrawn on every change.
+  $("panel-dashboard").addEventListener("click", function (e) {
+    const link = e.target.closest && e.target.closest("[data-goto]");
+    if (!link) return;
+    e.preventDefault();
+    const tab = $(link.getAttribute("data-goto"));
+    selectTab(tab);
+    tab.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  });
+
   /* ------------------------------------------------------------------ */
   /* Helpers                                                             */
   /* ------------------------------------------------------------------ */
@@ -567,22 +579,20 @@
     return '<span class="badge badge-' + esc(overall.key) + ' badge-lg">' + esc(text) + "</span>";
   }
 
-  // The dashboard opens with a sentence, not tiles: the overall level, why, and the counts in one line.
+  // The dashboard opens with the overall level and why. The counts by rating sit under the
+  // Open risks heading (renderOpenList), so the number of open risks is said once.
   function renderDashSummary(summary) {
     const top = summary.top[0];
-    const parts = ["critical", "high", "medium", "low"].filter(function (k) { return summary.counts[k]; })
-      .map(function (k) { return summary.counts[k] + " " + k; });
     $("dash-summary").innerHTML =
       '<p class="dash-headline"><span>Overall cyber risk level</span>' + postureBadge(summary.overall) + "</p>" +
       // The explanation sits right under the badge and names the risk that sets the level.
-      (top ? '<p class="dash-why">Your overall cyber risk level is the level of your most serious risk that isn&rsquo;t fixed yet: <strong>' +
-        esc(top.title) + "</strong>. It isn&rsquo;t an average, because one serious gap is enough for an attacker to get in.</p>" : "") +
-      // The rest of the explanation comes before the counts, so the counts follow the whole explanation.
-      '<p class="dash-note">Risks marked Mitigated (fixed) on the <strong>Risk register</strong> don&rsquo;t count toward the overall risk level and aren&rsquo;t shown on this dashboard. ' +
+      (top ? '<p class="dash-why">Your overall cyber risk level is the level of your most serious risk that isn&rsquo;t fixed yet: <strong' +
+        // A short name stays on one line; a long custom one may wrap.
+        (top.title.length <= 40 ? ' class="nw"' : "") + ">" + esc(top.title) + "</strong>.</p>" +
+        '<p class="dash-why dash-why-next">The risk level isn&rsquo;t an average of all your risks. One serious gap is enough for an attacker to get in, so fixing smaller risks won&rsquo;t lower the level until this one is fixed.</p>' : "") +
+      '<p class="dash-note">Risks marked Mitigated (fixed) on the Risk register don&rsquo;t count toward the overall risk level and aren&rsquo;t shown on this dashboard. ' +
         "All the other risks count, including Accepted ones. " +
-        '<a href="how.html#scoring" target="_blank" rel="noopener">How risks are scored</a></p>' +
-      '<p class="dash-counts">' + summary.open + " open " + (summary.open === 1 ? "risk" : "risks") +
-        (parts.length ? ": " + esc(parts.join(", ")) : "") + ".</p>";
+        '<a href="how.html#scoring" target="_blank" rel="noopener">How risks are scored</a></p>';
   }
 
   // Every open risk (anything not Mitigated), highest first, with its status, owner and due date.
@@ -592,11 +602,19 @@
     const today = todayIso();
     const all = RE.prioritize(state.risks);
     const open = all.filter(RE.isOpen);
-    $("open-head").textContent = "Open risks" + (state.risks.length ? " (" + open.length + ")" : "");
+    // The heading says how many, then the counts by rating after a colon: "7 open risks: 1 critical,
+    // 4 high, 2 medium". The list below is in that order, most serious first.
+    const byRating = ["critical", "high", "medium", "low"].map(function (k) {
+      const n = open.filter(function (r) { return r.rating.key === k; }).length;
+      return n ? n + " " + k : "";
+    }).filter(Boolean);
+    $("open-head").textContent = !state.risks.length ? "Open risks"
+      : !open.length ? "No open risks"
+      : (open.length === 1 ? "1 open risk" : open.length + " open risks") + ": " + byRating.join(", ");
     if (!state.risks.length) { $("attention").innerHTML = '<p class="empty">No risks recorded yet.</p>'; return; }
 
     const tally = { past: 0, owner: 0, date: 0 };
-    const items = open.map(function (r) {
+    const items = open.map(function (r, i) {
       const flags = [];
       if (r.status !== "Accepted") {
         if (r.targetDate && r.targetDate < today) { flags.push("Past its due date"); tally.past++; }
@@ -606,24 +624,30 @@
       const facts = [r.status === "Accepted" ? "Accepted: the organization has chosen to live with this risk" : r.status];
       if (String(r.owner || "").trim()) facts.push("Owner: " + r.owner);
       if (r.targetDate) facts.push("Due " + plainDate(r.targetDate));
-      return '<li><span class="open-title">' + esc(r.title) + "</span>" + badge(r.rating) +
+      // Numbered, most serious first (the order the report's Top risks use too)
+      return '<li><span class="open-num">' + (i + 1) + '.</span><span class="open-title">' + esc(r.title) + "</span>" + badge(r.rating) +
         '<span class="open-facts">' + esc(facts.join(". ")) + "." +
           flags.map(function (f) { return ' <span class="flag">' + esc(f) + "</span>"; }).join("") +
         "</span></li>";
     }).join("");
 
-    // Full sentences: "1 risk is past its due date, 1 has no owner and 2 have no due date."
-    const one = function (n, single, many) { return n + " " + (n === 1 ? single : many); };
-    const gaps = [];
-    if (tally.past) gaps.push(one(tally.past, "is past its due date", "are past their due dates"));
-    if (tally.owner) gaps.push(one(tally.owner, "has no owner", "have no owner"));
-    if (tally.date) gaps.push(one(tally.date, "has no due date", "have no due date"));
-    if (gaps.length) gaps[0] = gaps[0].replace(/^(\d+) /, function (m, n) { return n + (n === "1" ? " risk " : " risks "); });
-    const gapText = gaps.length > 1 ? gaps.slice(0, -1).join(", ") + " and " + gaps[gaps.length - 1] : gaps[0];
+    // A to-do in full sentences that points at the marks on the rows: "Still to do: follow up on
+    // 1 risk that is past its due date, name an owner for 1, and set a due date for 2."
+    // The first item names "risk(s)"; the rest just give the number.
+    const todo = [];
+    const risks = function (n, first) { return first ? n + (n === 1 ? " risk" : " risks") : String(n); };
+    if (tally.past) todo.push("follow up on " + risks(tally.past, !todo.length) + (tally.past === 1 ? " that is past its due date" : " that are past their due dates"));
+    if (tally.owner) todo.push("name an owner for " + risks(tally.owner, !todo.length));
+    if (tally.date) todo.push("set a due date for " + risks(tally.date, !todo.length));
+    const todoText = todo.length > 2 ? todo.slice(0, -1).join(", ") + ", and " + todo[todo.length - 1]
+      : todo.join(" and ");
+    const marks = tally.past + tally.owner + tally.date;
     $("attention").innerHTML =
-      '<p class="open-summary">' + (gaps.length ? "Needs attention: " + esc(gapText) + "."
-        : "Every open risk has an owner and a due date, and none is past due.") + "</p>" +
-      (open.length ? '<ul class="attention-list">' + items + "</ul>" : '<p class="empty">No open risks.</p>');
+      '<p class="open-summary">' + (todo.length
+        ? "<strong>Still to do:</strong> " + esc(todoText) + ". " + (marks === 1 ? "It is" : "Each one is") + " marked in the list below. " +
+          'You can add owners and due dates on the <a href="#panel-register" data-goto="tab-register">Risk register</a>.'
+        : "Every open risk has an owner and a due date, and none is past its due date.") + "</p>" +
+      (open.length ? '<ol class="attention-list">' + items + "</ol>" : '<p class="empty">No open risks.</p>');
   }
 
   function heatMapHtml(risks) {
@@ -742,7 +766,7 @@
         '<div class="rep-posture"><span>Overall cyber risk level</span>' +
           postureBadge(summary.overall) + "</div>" +
         // Same rule as the dashboard note; no link, because the report is read on paper.
-        '<p class="rep-posture-note">This is the level of the most serious risk that isn&rsquo;t fixed yet. It isn&rsquo;t an average, because one serious gap is enough for an attacker to get in. ' +
+        '<p class="rep-posture-note">This is the level of the most serious risk that isn&rsquo;t fixed yet. The risk level isn&rsquo;t an average of all the risks. One serious gap is enough for an attacker to get in, so fixing smaller risks won&rsquo;t lower the level until that one is fixed. ' +
           "Risks marked Mitigated (fixed) don&rsquo;t count; all the others do, including Accepted ones. Each risk&rsquo;s score is in the <strong>Appendix: full risk register &amp; framework mapping</strong> at the end of this report.</p>" +
         "<p>" + esc(RE.executiveSummary(summary, org.name)) + "</p>" +
         // Open risks by rating: four tiles across the page (user's choice). The dot is decoration;

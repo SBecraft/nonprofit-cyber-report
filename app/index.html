@@ -46,7 +46,7 @@
       <div class="hero">
         <div class="hero-text">
           <h2 class="hero-title">A cyber risk report your board can read before the meeting</h2>
-          <p class="hero-lede">Tick the security issues you know about. The app explains each one in plain English, ranks them, and writes a report for your next board meeting. It is free for nonprofits and needs no IT experience. Nothing you enter is saved or sent online.</p>
+          <p class="hero-lede">Tick the security problems you know about. The app explains each one in plain English, ranks them, and writes a report for your next board meeting. It is free for nonprofits and needs no IT experience. Nothing you enter is saved or sent online.</p>
           <div class="hero-actions">
             <button type="button" class="btn primary btn-lg" id="btn-load-sample">Load sample nonprofit</button>
             <button type="button" class="btn btn-lg" id="btn-start">Start my own</button>
@@ -114,7 +114,7 @@
             <li>Organization name, sector and the reporting period (for example, Q4 2026)</li>
             <li>Names and titles of the people preparing the report</li>
             <li>What you know about your security today: for example, whether staff use multi-factor sign-in, how files are backed up, and whether staff have had security training. Your IT provider can help.</li>
-            <li>Who will own fixing each issue, and realistic due dates (they go in the Owner and Due date columns on the Risk register tab)</li>
+            <li>Who will own fixing each problem, and realistic due dates (they go in the Owner and Due date columns on the Risk register tab)</li>
           </ul>
 
           <h3>More help</h3>
@@ -196,7 +196,7 @@
       <details class="card">
         <summary>Add a problem that isn&rsquo;t listed</summary>
         <form id="custom-form" class="grid-form" autocomplete="off">
-          <label class="span-2">Technical issue <input type="text" id="c-title" maxlength="200" required></label>
+          <label class="span-2">Problem <input type="text" id="c-title" maxlength="200" required></label>
           <label class="span-2">Business impact (plain language) <textarea id="c-impact" maxlength="1000" rows="2" required></textarea></label>
           <label>Likelihood <select id="c-likelihood"></select></label>
           <label>Impact <select id="c-impactlvl"></select></label>
@@ -213,13 +213,13 @@
       <p class="lede"><span id="reg-count"></span>This is your to-do list: for each one, choose who owns it, when it&rsquo;s due and where it stands, and adjust the two ratings if they don&rsquo;t fit your organization.</p>
       <details class="card scale-help">
         <summary>What the ratings and statuses mean</summary>
-        <p><strong>Likelihood</strong> is how likely the issue is to lead to a real problem, such as a break-in or data loss, this year: from 1 (rare) to 5 (almost certain). <strong>Impact</strong> is how much harm that problem would do to your mission, money, donors and reputation: from 1 (minimal) to 5 (severe).</p>
+        <p><strong>Likelihood</strong> is how likely the problem is to lead to real harm, such as a break-in or data loss, this year: from 1 (rare) to 5 (almost certain). <strong>Impact</strong> is how much harm that would do to your mission, money, donors and reputation: from 1 (minimal) to 5 (severe).</p>
         <p class="status-head"><strong>Status</strong></p>
         <ul class="status-list">
         <li><strong>Open:</strong> not started.</li>
         <li><strong>In progress:</strong> being worked on.</li>
         <li><strong>Accepted:</strong> leadership has decided not to fix it for now and to live with the risk, usually because fixing it would cost more than the harm it could cause. It still counts toward the overall rating and is listed in the report under &ldquo;Risks formally accepted&rdquo; so the board can review the decision.</li>
-        <li><strong>Mitigated:</strong> the issue has been fixed, or improved enough that it is no longer a concern. It no longer counts toward the overall rating or the report&rsquo;s top risks.</li>
+        <li><strong>Mitigated:</strong> the problem has been fixed, or improved enough that it is no longer a concern. It no longer counts toward the overall cyber risk level or the report&rsquo;s top risks.</li>
         </ul>
         <div id="scale-help-body"></div>
       </details>

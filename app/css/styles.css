@@ -388,7 +388,7 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .th-sub { display: block; font-size: .75rem; font-weight: 400; margin-top: .125rem; } /* plain-English line under a column name */
 .register tbody th { font-weight: 600; min-width: 200px; }
 .register tbody tr:hover { background: color-mix(in srgb, var(--raised) 50%, transparent); }
-/* The Issue column stays in view while the rest of the table scrolls sideways,
+/* The Problem column stays in view while the rest of the table scrolls sideways,
    so the owner, date and status can be matched to their issue. Sticky cells
    need a solid background, and a shadow marks their edge once scrolled. */
 .register > * > tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }

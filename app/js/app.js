@@ -44,7 +44,7 @@
   // Closing or reloading the tab with unsaved work asks first. Browsers show
   // their own "Leave site?" wording; pages cannot set the text.
   window.addEventListener("beforeunload", function (e) {
-    // A half-filled "Add a custom issue" form counts too: it is not saved anywhere.
+    // A half-filled "Add a problem that isn't listed" form counts too: it is not saved anywhere.
     const draft = ["c-title", "c-impact", "c-rec"].some(function (id) { return $(id).value.trim(); });
     if (!draft && (!unsaved || !hasWork())) return;
     e.preventDefault();
@@ -278,7 +278,7 @@
   // the user's own work is never cleared here. It also clears "Sample nonprofit loaded." beside Load sample.
   $("btn-start").addEventListener("click", function () {
     if (sampleLoaded) {
-      if (!window.confirm("Clear the sample and start a blank assessment? This removes the sample's details and issues from every tab, including any changes you made to them.")) return;
+      if (!window.confirm("Clear the sample and start a blank assessment? This removes the sample's details and problems from every tab, including any changes you made to them.")) return;
       state = emptyState();
       changed();
       unsaved = false;
@@ -454,7 +454,7 @@
     state.risks.push(risk);
     e.target.reset();
     changed();
-    setStatus("Custom issue added.");
+    setStatus("Problem added.");
   });
 
   /* ------------------------------------------------------------------ */
@@ -504,7 +504,7 @@
     const wrap = $("register-wrap");
     const hiddenRight = wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft > 1;
     $("register-scroll-hint").hidden = !(state.risks.length && hiddenRight);
-    wrap.classList.toggle("is-scrolled", wrap.scrollLeft > 0); // shadow beside the fixed Issue column
+    wrap.classList.toggle("is-scrolled", wrap.scrollLeft > 0); // shadow beside the fixed Problem column
   }
   window.addEventListener("resize", updateScrollHint);
   // "toggle" does not bubble, so listen in the capture phase.
@@ -780,7 +780,7 @@
         "</div></section>" +
 
       "<section>" + secHead("2.", "Top risks") +
-        (topRows ? '<table class="rep-table"><thead><tr><th>#</th><th>Issue</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table>"
+        (topRows ? '<table class="rep-table"><thead><tr><th>#</th><th>Problem</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table>"
                  : "<p>No open risks.</p>") +
       "</section>" +
 
@@ -804,7 +804,7 @@
 
       (accepted ? "<section><h2>Risks formally accepted</h2><p>The organization has chosen to live with these risks for now instead of fixing them. The board should review each decision at least once a year.</p><ul>" + accepted + "</ul></section>" : "") +
 
-      (fixed ? "<section><h2>Risks already fixed</h2><p>These issues have been fixed, or improved enough that they are no longer a concern. " +
+      (fixed ? "<section><h2>Risks already fixed</h2><p>These problems have been fixed, or improved enough that they are no longer a concern. " +
         "They no longer count toward the overall cyber risk level.</p><ul>" + fixed + "</ul></section>" : "") +
 
       '<section class="rep-signoff rep-avoid-break"><h2>Board review</h2>' +
@@ -816,7 +816,7 @@
         "</dl></section>" +
 
       '<section class="rep-appendix"><h2>Appendix: full risk register &amp; framework mapping</h2>' +
-        '<table class="rep-table rep-small"><thead><tr><th>Issue</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8.1</th></tr></thead><tbody>' +
+        '<table class="rep-table rep-small"><thead><tr><th>Problem</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8.1</th></tr></thead><tbody>' +
         (appendix || '<tr><td colspan="6">No risks recorded.</td></tr>') + "</tbody></table>" +
         '<p class="rep-note">Scoring: likelihood (1&ndash;5) &times; impact (1&ndash;5). Critical is 20&ndash;25, High 12&ndash;19, Medium 6&ndash;11 and Low 1&ndash;5. ' +
         "In the Status column, <strong>Mitigated</strong> means fixed, and <strong>Accepted</strong> means the organization has chosen to live with the risk for now. " +

@@ -196,7 +196,6 @@ nonprofit-cyber-report/
 │   ├── _headers                                # Security headers for the website host (Cloudflare Pages)
 │   ├── robots.txt                              # Lets search engines list the site; asks AI training crawlers to stay out
 │   └── sitemap.xml                             # Lists the site's two pages for search engines
-├── coming-soon/                                # Placeholder page for the website until the app is published
 ├── .github/
 │   ├── ISSUE_TEMPLATE/                         # Forms for reporting a problem or suggesting an improvement
 │   └── workflows/semgrep.yml                   # Semgrep code scan on every push

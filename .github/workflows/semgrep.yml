@@ -1,0 +1,63 @@
+# Semgrep code scan of the app folder, run on GitHub's computers.
+# Same rule sets as the Nonprofit Policy Builder's local scan. --metrics=off and named rule
+# sets (not --config auto) so no project details are sent to Semgrep.
+# Results appear under Security > Code scanning (tool "Semgrep OSS"), and the JSON
+# output is kept for 90 days as a run artifact.
+name: Semgrep
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install Semgrep
+        run: python -m pip install --disable-pip-version-check semgrep==1.188.0
+
+      - name: Scan the app folder
+        env:
+          SEMGREP_SEND_METRICS: "off"
+        run: |
+          semgrep scan --metrics=off \
+            --config p/javascript --config p/xss --config p/security-audit \
+            --config p/secrets --config p/owasp-top-ten \
+            --exclude "*.mp4" --exclude "*.png" --exclude "*.ico" \
+            --sarif-output=semgrep.sarif \
+            --json-output=semgrep.json \
+            app
+
+      - name: Upload results to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+
+      - name: Keep the raw output
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: semgrep-results
+          path: |
+            semgrep.sarif
+            semgrep.json
+          retention-days: 90

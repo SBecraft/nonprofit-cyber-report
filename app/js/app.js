@@ -733,18 +733,18 @@
         return "<li><strong>" + esc(r.title) + ".</strong> " + esc(r.recommendation || "Management will propose how to fix this.") +
           ' <span class="rep-meta">Estimated cost: ' + esc(costText(r.cost)) + ". " +
           "Time to put in place: " + esc((r.effort || "to be estimated").toLowerCase()) + "." +
-          (r.targetDate ? ' Due <span class="nw">' + esc(plainDate(r.targetDate)) + "</span>." : "") + "</span></li>";
+          (r.targetDate ? ' Due <span class="nw">' + esc(plainDate(r.targetDate)) + "</span>." : " <strong>No due date set.</strong>") + "</span></li>";
       }).join("");
 
     const questions = open.filter(function (r) { return r.boardQuestion; }).slice(0, 6)
       .map(function (r) { return "<li>" + esc(r.boardQuestion) + "</li>"; }).join("");
 
     const accepted = summary.rated.filter(function (r) { return r.status === "Accepted"; })
-      .map(function (r) { return "<li>" + esc(r.title) + " (" + esc(r.rating.label) + ")" + (r.owner ? ", owner: " + esc(r.owner) : "") + "</li>"; }).join("");
+      .map(function (r) { return "<li>" + esc(r.title) + " (" + esc(r.rating.label) + ")" + (r.owner ? ". Owner: " + esc(r.owner) : "") + "</li>"; }).join("");
 
     // Fixed risks are good news for the board: named in their own short section, in plain words.
     const fixed = summary.rated.filter(function (r) { return r.status === "Mitigated"; })
-      .map(function (r) { return "<li>" + esc(r.title) + (r.owner ? ", fixed by: " + esc(r.owner) : "") + "</li>"; }).join("");
+      .map(function (r) { return "<li>" + esc(r.title) + (r.owner ? ". Owner: " + esc(r.owner) : "") + "</li>"; }).join("");
 
     const appendix = summary.rated.map(function (r) {
       return "<tr><td>" + esc(r.title) + "</td><td>" + r.likelihood + " &times; " + r.impact + " = " + r.score +
@@ -781,7 +781,10 @@
         "</div></section>" +
 
       "<section>" + secHead("Top risks") +
-        (topRows ? '<table class="rep-table"><thead><tr><th>#</th><th>Problem</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table>"
+        (topRows ? "<p>" + (open.length > summary.top.length
+            ? "The " + summary.top.length + " most serious of the " + open.length + " open risks. Every risk is listed in the appendix."
+            : "Every open risk, most serious first. The appendix also lists any that are fixed.") + "</p>" : "") +
+        (topRows ? '<table class="rep-table rep-top"><thead><tr><th>#</th><th>Problem</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table>"
                  : "<p>No open risks.</p>") +
       "</section>" +
 
@@ -877,7 +880,7 @@
 
   // Minimal standalone stylesheet for the downloaded report (no external links).
   const REPORT_CSS = [
-    "body{font-family:Charter,'Bitstream Charter','Sitka Text',Cambria,Georgia,serif;color:#1d2433;max-width:900px;margin:2rem auto;padding:0 1.5rem;line-height:1.6;font-size:16px;font-variant-numeric:tabular-nums}",
+    "body{font-family:Charter,'Bitstream Charter',Cambria,Georgia,'Times New Roman',serif;color:#1d2433;max-width:900px;margin:2rem auto;padding:0 1.5rem;line-height:1.6;font-size:16px;font-variant-numeric:tabular-nums}",
     "h1{font-size:1.875rem;font-weight:400;line-height:1.15;margin:.5rem 0 .5rem}",
     "h2{font-size:1.375rem;font-weight:400;border-bottom:1px solid #1d2433;padding-bottom:.375rem;margin:2.5rem 0 1rem;display:flex;align-items:baseline;gap:.5rem}",
     ".sec-num{color:#656d7d}a{color:#1f3a5f}",
@@ -900,7 +903,7 @@
     ".rep-motion{border:1px solid #1d2433;padding:1rem 1.25rem;margin:1.5rem 0 0}.rep-motion p{margin:.5rem 0}.rep-motion-head{font-family:system-ui,sans-serif;font-weight:600;font-size:.875rem;margin-top:0}.rep-motion-votes{display:flex;flex-wrap:wrap;gap:.75rem 2rem;font-family:system-ui,sans-serif;font-size:.875rem}",
     ".fill{display:inline-block;min-width:9rem;border-bottom:1px solid #1d2433;height:1.1em;vertical-align:baseline}.fill-md{min-width:7rem}.fill-sm{min-width:5rem}",
     ".rep-sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;font-family:system-ui,sans-serif;margin:1rem 0 0}.rep-sign dt{font-size:.75rem;color:#656d7d;margin-bottom:1.75rem}.rep-sign dd{margin:0}.rep-sign .fill{display:block;min-width:0;width:100%}",
-    ".rep-small{font-size:.75rem}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.625rem}.nw{white-space:nowrap}",
+    ".rep-small{font-size:.75rem}.rep-top th:nth-child(1){width:4%}.rep-top th:nth-child(2){width:25%}.rep-top th:nth-child(3){width:10%}.rep-top th:nth-child(5){width:15%}.rep-top td:nth-child(6){white-space:nowrap}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.625rem}.nw{white-space:nowrap}",
     "@media print{@page{margin:16mm}body{margin:0;max-width:none}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
   ].join("");
 

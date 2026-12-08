@@ -55,8 +55,8 @@
       category: "Identity & Access",
       technical: "Email, cloud and remote-access accounts are protected by password only.",
       businessImpact: "One stolen or guessed password lets a criminal read email, redirect donations, or impersonate leadership to staff and donors.",
-      boardQuestion: "Is MFA turned on for every staff email and finance account, and how do we know?",
-      recommendation: "Enable MFA on email, finance, donor database and remote access. Most nonprofit plans include it at no extra cost.",
+      boardQuestion: "Is multi-factor sign-in turned on for every staff email and finance account, and how do we know?",
+      recommendation: "Turn on multi-factor sign-in (a code from a phone as well as a password) for email, finance, the donor database and remote access. Most nonprofit plans include it at no extra cost.",
       cost: "$", effort: "Days",
       likelihood: 4, impact: 4,
       nist: ["PR.AA-03"], cis: ["6.3", "6.5"]
@@ -68,7 +68,7 @@
       technical: "Critical data is not backed up, or backups are untested and reachable from the main network.",
       businessImpact: "A ransomware attack, flood or failed laptop could permanently erase donor records, case files and financials. Recovery may be impossible at any price.",
       boardQuestion: "When did we last restore our critical data from backup, and how long did it take?",
-      recommendation: "Automate backups of critical systems, keep one copy offline or immutable, and test a restore every quarter.",
+      recommendation: "Set backups of important files and systems to run automatically, keep one copy offline or in a form that can't be changed or deleted, and test restoring from it every three months.",
       cost: "$$", effort: "Weeks",
       likelihood: 4, impact: 5,
       nist: ["PR.DS-11", "RC.RP-03"], cis: ["11.2", "11.4", "11.5"]
@@ -78,9 +78,9 @@
       title: "No security awareness training",
       category: "People",
       technical: "Staff and volunteers receive no phishing or security awareness training.",
-      businessImpact: "Staff are the most common entry point. Untrained people are more likely to click a phishing link or approve a fake payment request.",
+      businessImpact: "Staff are the most common entry point. Untrained people are more likely to click a link in a scam email or approve a fake payment request.",
       boardQuestion: "What share of staff and volunteers completed security training this year?",
-      recommendation: "Run short annual training plus periodic phishing simulations. Free and low-cost nonprofit programs exist.",
+      recommendation: "Run short yearly training, plus practice scam emails every few months so staff learn to spot them. Free and low-cost nonprofit programs exist.",
       cost: "$", effort: "Weeks",
       likelihood: 3, impact: 3,
       nist: ["PR.AT-01"], cis: ["14.1", "14.2"]
@@ -90,9 +90,9 @@
       title: "Systems not kept up to date",
       category: "Technology",
       technical: "Operating systems and applications are patched irregularly or not at all.",
-      businessImpact: "Attackers use known, published weaknesses. Unpatched systems are an open door that requires no skill to walk through.",
+      businessImpact: "Attackers use known, published weaknesses. Out-of-date systems are an open door that requires no skill to walk through.",
       boardQuestion: "How quickly are critical security updates applied after release?",
-      recommendation: "Turn on automatic updates and set a target: critical patches within 14 days.",
+      recommendation: "Turn on automatic updates and aim to install the most important security updates within 14 days.",
       cost: "$", effort: "Days",
       likelihood: 4, impact: 3,
       nist: ["ID.RA-01", "PR.PS-02"], cis: ["7.3", "7.4"]
@@ -104,7 +104,7 @@
       technical: "Some computers run operating systems or software the vendor no longer supports.",
       businessImpact: "These systems will never be fixed. Some funders, insurers and payment processors may refuse coverage or contracts.",
       boardQuestion: "Do we have a budget line to replace equipment before it goes out of support?",
-      recommendation: "Inventory devices, replace or isolate end-of-life systems, and add a hardware refresh line to the budget.",
+      recommendation: "List your computers and devices, replace or disconnect any that no longer get security updates, and add a line to the budget for replacing equipment.",
       cost: "$$$", effort: "Months",
       likelihood: 3, impact: 4,
       nist: ["ID.AM-02", "PR.PS-02"], cis: ["2.2"]
@@ -116,7 +116,7 @@
       technical: "There is no documented, tested plan for what to do during a cyber incident.",
       businessImpact: "During a breach, the first hours are lost to confusion: who to call, whether to pay, what to tell donors and regulators. Delays increase cost and legal exposure.",
       boardQuestion: "If we were hit by ransomware tomorrow, who decides what, and when is the board told?",
-      recommendation: "Write a short incident response plan with contacts (IT, legal, insurer) and run a one-hour tabletop exercise with leadership.",
+      recommendation: "Write a short plan for what to do if you are hacked, with who to call (IT, legal, insurer), and spend an hour with leadership talking through a practice scenario.",
       cost: "$", effort: "Weeks",
       likelihood: 3, impact: 4,
       nist: ["ID.IM-04", "RS.MA-01"], cis: ["17.1", "17.4"]
@@ -128,7 +128,7 @@
       technical: "Staff share logins or use administrator accounts for everyday work.",
       businessImpact: "One compromised account can take over everything, and there is no way to tell who did what during an investigation.",
       boardQuestion: "How many people can change any system, and is each one individually named?",
-      recommendation: "Give everyone their own login, limit admin rights to a few named people, and use separate admin accounts.",
+      recommendation: "Give everyone their own login, limit who can change settings for everyone (admin rights) to a few named people, and give them a separate login for that work.",
       cost: "$", effort: "Days",
       likelihood: 3, impact: 4,
       nist: ["PR.AA-05"], cis: ["5.1", "5.4"]
@@ -139,8 +139,8 @@
       category: "Identity & Access",
       technical: "Accounts are not disabled promptly when people leave.",
       businessImpact: "Former staff, or anyone who obtains their password, can still access donor data and email.",
-      boardQuestion: "Is account removal part of the offboarding checklist, and is it checked?",
-      recommendation: "Add account removal to offboarding and review all accounts quarterly.",
+      boardQuestion: "Is closing accounts part of our checklist when someone leaves, and does someone check it?",
+      recommendation: "Make closing accounts part of the steps when someone leaves, and review all accounts every three months.",
       cost: "$", effort: "Days",
       likelihood: 3, impact: 3,
       nist: ["PR.AA-01"], cis: ["5.3", "6.2"]
@@ -152,7 +152,7 @@
       technical: "Laptops and desktops lack managed anti-malware / endpoint detection.",
       businessImpact: "Malware can run unnoticed for weeks, stealing data or spreading ransomware.",
       boardQuestion: "Are all organization devices, including volunteers' laptops, protected and monitored?",
-      recommendation: "Deploy managed endpoint protection on all organization devices; many vendors offer nonprofit pricing.",
+      recommendation: "Install security software that a provider manages and monitors on every organization computer and phone; many vendors offer nonprofit pricing.",
       cost: "$$", effort: "Weeks",
       likelihood: 3, impact: 4,
       nist: ["DE.CM-09"], cis: ["10.1"]
@@ -164,7 +164,7 @@
       technical: "No record of where donor, client or payment data lives; laptops and file shares are unencrypted.",
       businessImpact: "A single lost laptop could trigger breach notification laws, donor loss and regulatory scrutiny. We cannot protect what we cannot find.",
       boardQuestion: "Where is our most sensitive donor and client data, and who can access it?",
-      recommendation: "Create a simple data inventory and turn on full-disk encryption for all laptops.",
+      recommendation: "Make a simple list of where sensitive data is kept, and turn on the built-in encryption on every laptop (BitLocker on Windows, FileVault on Mac) so a lost laptop can't be read.",
       cost: "$", effort: "Weeks",
       likelihood: 3, impact: 4,
       nist: ["ID.AM-07", "PR.DS-01"], cis: ["3.2", "3.6"]
@@ -176,7 +176,7 @@
       technical: "Software and service vendors (donor CRM, payroll, IT provider) are not assessed for security.",
       businessImpact: "A vendor breach becomes our breach. Donors hold us responsible regardless of whose system failed.",
       boardQuestion: "Which vendors hold our donor and client data, and what do our contracts require of them?",
-      recommendation: "List vendors holding sensitive data and add basic security and breach-notice terms to contracts.",
+      recommendation: "List the outside companies that hold sensitive data, and add basic security terms to their contracts, including telling you promptly about a breach.",
       cost: "$", effort: "Weeks",
       likelihood: 3, impact: 3,
       nist: ["GV.SC-07"], cis: ["15.1", "15.4"]
@@ -187,8 +187,8 @@
       category: "Technology",
       technical: "SPF, DKIM and DMARC are missing or not enforced on the organization's email domain.",
       businessImpact: "Criminals can send email that appears to come from our executive director, asking donors or staff to send money.",
-      boardQuestion: "Can someone send email that looks like it came from our domain?",
-      recommendation: "Configure SPF, DKIM and an enforced DMARC policy. Usually a few hours of IT work.",
+      boardQuestion: "Can someone send email that looks like it came from our organization's address?",
+      recommendation: "Ask your IT provider or email company to turn on three standard email settings (called SPF, DKIM and DMARC) that stop criminals sending email in your name. Usually a few hours of work.",
       cost: "$", effort: "Days",
       likelihood: 4, impact: 3,
       nist: ["PR.PS-01"], cis: ["9.5"]
@@ -212,7 +212,7 @@
       technical: "The organization lacks cyber liability insurance or has not reviewed its coverage.",
       businessImpact: "The full cost of investigation, notification, legal fees and recovery would come from operating reserves.",
       boardQuestion: "What would a breach cost us, and how much of that is insured?",
-      recommendation: "Review coverage with the broker. Note that insurers increasingly require MFA, backups and training.",
+      recommendation: "Review coverage with your insurance broker. Insurers increasingly require multi-factor sign-in, backups and training.",
       cost: "$$", effort: "Weeks",
       likelihood: 2, impact: 4,
       nist: ["GV.RM-04"], cis: []

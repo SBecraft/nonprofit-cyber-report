@@ -234,17 +234,16 @@
     <!-- 3. REGISTER ---------------------------------------------------- -->
     <section role="tabpanel" id="panel-register" aria-labelledby="tab-register" class="panel" hidden>
       <h2>Risk register</h2>
-      <p class="lede"><span id="reg-count"></span>This is your to-do list: for each one, choose who owns it, when it&rsquo;s due and where it stands, and adjust the two ratings if they don&rsquo;t fit your organization.</p>
-      <details class="card scale-help">
-        <summary>What the ratings and statuses mean</summary>
-        <p><strong>Likelihood</strong> is how likely the problem is to lead to real harm, such as a break-in or data loss, this year: from 1 (rare) to 5 (almost certain). <strong>Impact</strong> is how much harm that would do to your mission, money, donors and reputation: from 1 (minimal) to 5 (severe).</p>
-        <p class="status-head"><strong>Status</strong></p>
-        <ul class="status-list">
+      <p class="lede"><span id="reg-count"></span>A risk register is your organization&rsquo;s to-do list for security problems: each problem, how serious it is, who is fixing it, by when, and where things stand. Fill in those details for each problem, and adjust its two ratings to fit your organization. <strong>Likelihood</strong> is how likely the problem is to lead to real harm, such as a break-in or data loss, this year: from 1 (rare) to 5 (almost certain). <strong>Impact</strong> is how much harm that would do to your mission, money, donors and reputation: from 1 (minimal) to 5 (severe). The two multiplied give each problem&rsquo;s score out of 25. For what each number means, open <strong>How are risks scored?</strong> below.</p>
+      <p class="status-head">Choose a status:</p>
+      <ul class="status-list">
         <li><strong>Open:</strong> not started.</li>
         <li><strong>In progress:</strong> being worked on.</li>
-        <li><strong>Accepted:</strong> leadership has decided not to fix it for now and to live with the risk, usually because fixing it would cost more than the harm it could cause. It still counts toward the overall rating and is listed in the report under &ldquo;Risks formally accepted&rdquo; so the board can review the decision.</li>
+        <li><strong>Accepted:</strong> leadership has decided not to fix it for now and to live with the risk, usually because fixing it would cost more than the harm it could cause. It still counts toward the overall cyber risk level and is listed in the report under &ldquo;Risks formally accepted&rdquo; so the board can review the decision.</li>
         <li><strong>Mitigated:</strong> the problem has been fixed, or improved enough that it is no longer a concern. It no longer counts toward the overall cyber risk level or the report&rsquo;s top risks.</li>
-        </ul>
+      </ul>
+      <details class="card scale-help">
+        <summary>How are risks scored?</summary>
         <div id="scale-help-body"></div>
       </details>
       <p id="register-scroll-hint" class="scroll-hint" hidden>Scroll sideways to see all the columns</p>
@@ -270,7 +269,7 @@
 
     <!-- 4. DASHBOARD --------------------------------------------------- -->
     <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard" class="panel" hidden>
-      <h2>Executive dashboard</h2>
+      <h2>Risk dashboard</h2>
       <div id="dash-summary" class="dash-summary"></div>
       <!-- The to-do list comes first and gets the wider column; the heat map sits beside it -->
       <div class="dash-grid">

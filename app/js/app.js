@@ -590,8 +590,7 @@
         // A short name stays on one line; a long custom one may wrap.
         (top.title.length <= 40 ? ' class="nw"' : "") + ">" + esc(top.title) + "</strong>.</p>" +
         '<p class="dash-why dash-why-next">The risk level isn&rsquo;t an average of all your risks. One serious gap is enough for an attacker to get in, so fixing smaller risks won&rsquo;t lower the level until this one is fixed.</p>' : "") +
-      '<p class="dash-note">Risks marked Mitigated (fixed) on the Risk register don&rsquo;t count toward the overall risk level and aren&rsquo;t shown on this dashboard. ' +
-        "All the other risks count, including Accepted ones. " +
+      '<p class="dash-note">Fixed (Mitigated) risks don&rsquo;t count and aren&rsquo;t shown here. ' +
         '<a href="how.html#scoring" target="_blank" rel="noopener">How risks are scored</a></p>';
   }
 
@@ -627,7 +626,7 @@
       // Numbered, most serious first (the order the report's Top risks use too)
       return '<li><span class="open-num">' + (i + 1) + '.</span><span class="open-title">' + esc(r.title) + "</span>" + badge(r.rating) +
         '<span class="open-facts">' + esc(facts.join(". ")) + "." +
-          flags.map(function (f) { return ' <span class="flag">' + esc(f) + "</span>"; }).join("") +
+          flags.map(function (f) { return ' <span class="flag">' + esc(f) + ".</span>"; }).join("") +
         "</span></li>";
     }).join("");
 
@@ -888,7 +887,7 @@
     ".hm-empty.hm-critical{background:#f6d6d6}.hm-empty.hm-high{background:#fde4cc}.hm-empty.hm-medium{background:#fef2c7}.hm-empty.hm-low{background:#dbefdc}",
     ".hm-axis-title{font-family:system-ui,sans-serif;font-size:.75rem;font-weight:600;color:#1d2433;text-align:left;padding:0 0 .25rem}.hm-axis-title span{display:block;font-weight:400;color:#656d7d}.hm-axis-x{text-align:center;padding:.5rem 0 0}.hm-axis-y{white-space:nowrap}",
     ".hm-count{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#fff;color:#1d2433;box-shadow:0 0 0 1px rgba(29,36,51,.2);font-weight:600;font-size:.875rem}",
-    ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.875rem;color:#4a5468;text-align:center}.heatmap td.hm-caption{padding-top:.75rem}.hm-caption span{display:block}",
+    ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;vertical-align:top;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.875rem;color:#4a5468;text-align:center}.heatmap td.hm-caption{padding-top:.75rem}.hm-caption span{display:block}",
     ".visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
     ".rep-kicker{font-family:system-ui,sans-serif;font-size:.875rem;font-weight:500;color:#c62828;margin:0 0 .5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-org{font-size:1.125rem;margin:0 0 1.5rem;color:#4a5468}.rep-sector{display:block;font-size:1rem}",
     ".rep-meta-list{display:flex;flex-wrap:wrap;gap:2.5rem;font-family:system-ui,sans-serif;margin:0;padding-top:1rem;border-top:1px solid #e2ded5}.rep-meta-list dt{font-size:.75rem;color:#656d7d;margin-bottom:.25rem}.rep-meta-list dd{margin:0;font-weight:500}",

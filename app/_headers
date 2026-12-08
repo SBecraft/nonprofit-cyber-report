@@ -6,6 +6,13 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000
   Cross-Origin-Opener-Policy: same-origin
+  ! Access-Control-Allow-Origin
+
+# The "!" line removes "Access-Control-Allow-Origin: *", which Cloudflare Pages adds by default and
+# which lets other websites read these files (security tests, December 7, 2026). Cloudflare also adds
+# Report-To and NEL (browser error reports to Cloudflare when a page fails to load). They are added
+# after this file is read, so "! Report-To" and "! NEL" had no effect on a pages.dev address; they
+# can only be turned off on a custom domain, in Cloudflare's settings. how.html#security says so.
 
 # The icon switches color in dark mode with one <style> rule inside the SVG.
 # Replace the page policy for this file only: inline style allowed, nothing else.

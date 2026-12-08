@@ -51,7 +51,9 @@ There is **no backend server**. Everything runs in the browser.
 | Nothing stored | The app uses **no browser storage** (no cookies, localStorage or IndexedDB); work is kept only in a file the user exports |
 | Untrusted input handled safely | Imported JSON is validated, size-limited and sanitized; all user text is HTML-escaped before rendering |
 | Exports flagged as sensitive | The UI reminds users that exported assessments describe weaknesses and should be stored securely |
-| Code checked automatically | GitHub CodeQL code scanning on every change, secret scanning with push protection, Dependabot alerts (including malware alerts), and private vulnerability reporting (see [`SECURITY.md`](SECURITY.md)) |
+| Code checked automatically | GitHub CodeQL and Semgrep code scanning on every change, secret scanning with push protection, Dependabot alerts (including malware alerts), and private vulnerability reporting (see [`SECURITY.md`](SECURITY.md)) |
+| Hosting headers | On Cloudflare, `app/_headers` adds a strict CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: no-referrer`, a restrictive `Permissions-Policy` and `Cross-Origin-Opener-Policy: same-origin`, and removes Cloudflare's default `Access-Control-Allow-Origin: *`. Cloudflare's own `Report-To`/`NEL` error reporting can't be removed on a `pages.dev` address |
+| Tested (December 7, 2026) | Script injection into every text box and every imported field (63 of 63 and 7 of 7, checked on every tab, the print tab and the downloaded report); OWASP ZAP active scan (local) and baseline scan (live): no weaknesses in the app; live site A+ on SecurityHeaders.com, Mozilla HTTP Observatory (135) and Qualys SSL Labs, Lighthouse Best Practices 100; Semgrep (130 rules) and CodeQL: only false alarms, closed with reasons. Details: help page, [Security](app/how.html#security) |
 
 ## Saving your work
 
@@ -139,6 +141,7 @@ nonprofit-cyber-report/
 │       └── app.js              # UI: tabs, forms, register, dashboard, report
 ├── coming-soon/                # Placeholder page for the website until the app is published
 ├── .github/ISSUE_TEMPLATE/     # Forms for reporting a problem or suggesting an improvement
+├── .github/workflows/semgrep.yml  # Semgrep code scan on every push
 ├── assets/
 │   ├── methodology.md          # Risk scales, mappings, limitations
 │   ├── board-report.png        # README picture: top of the sample Board report

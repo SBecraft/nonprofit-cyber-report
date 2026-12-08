@@ -214,19 +214,39 @@
       <li><strong>Encrypted connection.</strong> The website is served only over HTTPS, and your browser is told to keep using HTTPS for it.</li>
       <li><strong>No access to your devices.</strong> Your browser is told the site never uses your camera, microphone, location, payment details or USB devices.</li>
       <li><strong>Kept apart from other sites.</strong> Other websites' windows can't reach into the Nonprofit Cyber Report tab, and no site you go to from Nonprofit Cyber Report is told where you came from.</li>
+      <li><strong>Other websites can&rsquo;t read the site&rsquo;s files.</strong> The web host normally lets any website read them; that permission is turned off.</li>
     </ul>
+    <p><strong>One thing the host adds that can&rsquo;t be turned off.</strong> If a page of the website fails to load, your browser may send Cloudflare, the web host, a short error report: the page&rsquo;s address, the kind of error and your internet connection&rsquo;s details. It never includes anything you typed into the app. When the website loads normally, no report is sent.</p>
     <h3>How the code is checked</h3>
     <p>The source code is kept on GitHub, which checks it automatically:</p>
     <ul>
-      <li><strong>Code scanning.</strong> Every change is scanned by GitHub's CodeQL for common security mistakes, such as text that could run as a script.</li>
+      <li><strong>Code scanning.</strong> Every change is scanned by two tools, GitHub&rsquo;s CodeQL and Semgrep, for common security mistakes, such as text that could run as a script.</li>
       <li><strong>Secret scanning.</strong> GitHub looks for passwords and access keys in the code and blocks any change that contains one.</li>
       <li><strong>Outside packages.</strong> The app uses none. Dependabot is turned on, so if one were ever added, GitHub would warn if it had known security problems or had been reported as malicious (deliberately harmful).</li>
       <li><strong>Private reporting.</strong> Security problems can be reported privately through GitHub (see <a href="#report">Report a security flaw in the app</a>).</li>
     </ul>
     <h3>Testing</h3>
     <p>Automated tests check the scoring rules, the rating bands, the import checks and the protection against scripts in typed text. They run with <code>npm test</code> and need no extra software beyond Node.js.</p>
-    <p><strong>Code scan (November 30, 2026).</strong> CodeQL checked the app's code against 87 security rules. It raised two alerts, both about how the app makes the internal ID that tells risk-register rows apart. That ID is never used to protect anything, so both were reviewed and closed as false alarms. No other problems were found.</p>
-    <p><strong>Website security settings (November 30, 2026).</strong> On a test computer, the app was served with the website's security settings and every tab was used with the sample assessment loaded. The browser blocked nothing the app needs and reported no security-policy problems.</p>
+    <p>The app is also tested with:</p>
+    <ul>
+      <li>security setting and encrypted connection scans of the website</li>
+      <li>automated attack scans</li>
+      <li>a review of the code</li>
+      <li>attempts to put scripts into every text box and imported file</li>
+      <li>a check for third-party code</li>
+      <li>automatic code scanning each time the code changes</li>
+    </ul>
+    <p><strong>Done (November 30 to December 7, 2026):</strong></p>
+    <ul>
+      <li><strong>Automatic code scanning (since November 30, 2026).</strong> GitHub&rsquo;s CodeQL checks the app&rsquo;s code each time it changes. Its first scan raised two alerts, both about how the app makes the internal ID that tells risk-register rows apart. That ID is never used to protect anything, so both were reviewed and closed as false alarms. Semgrep, a second code scanner, was added on December 7, 2026. Its first scan ran 130 security rules and raised one alert, about how the print page is put together. Everything on that page is already made safe, so it was reviewed and closed as a false alarm.</li>
+      <li><strong>Dependency check (December 7, 2026).</strong> The app uses no third-party code, libraries, fonts or packages, so there are no outside parts to scan for weaknesses or keep up to date.</li>
+      <li><strong>Script injection (December 7, 2026).</strong> Seven well-known attack strings were typed into each of the 9 text boxes and put into every field of an imported file, then checked on every tab, in the print tab and in the downloaded report. None ran; each one showed up as plain text.</li>
+      <li><strong>Automated attack scan (December 7, 2026).</strong> OWASP ZAP, a free security scanner, attacked a copy of the app on a test computer, served with the website&rsquo;s security settings, and found no weaknesses in the app.</li>
+      <li><strong>AI-assisted code review (December 7, 2026).</strong> A review of every place the code adds text to the page found no problems: everything you type or import is made safe first.</li>
+      <li><strong>Security settings on the live site (December 7, 2026).</strong> Free scanners checked the website&rsquo;s security settings and its encrypted connection on Cloudflare. It scored A+ on SecurityHeaders.com, Mozilla HTTP Observatory and Qualys SSL Labs, and 100 on Google Lighthouse&rsquo;s Best Practices. Google&rsquo;s CSP Evaluator found no serious problems.</li>
+      <li><strong>Live site scan (December 7, 2026).</strong> OWASP ZAP looked over the live site without attacking it. It found one setting the web host adds by default, which let other websites read the site&rsquo;s files. That setting was turned off the same day.</li>
+      <li><strong>Browser checks on the live site (December 7, 2026).</strong> The page loads only its own files, sends nothing while you use it, stores nothing (no cookies or saved data) and forgets your answers when the tab closes. It refuses scripts it doesn&rsquo;t know, and it can&rsquo;t be shown inside another website.</li>
+    </ul>
     <p class="note"><b>Using a downloaded copy?</b> If you open Nonprofit Cyber Report from your own computer instead of the website, the host's settings don't apply, because the web host sends them. The page's own security policy still applies, so the app still never sends anything over the internet and runs only its own scripts, but it could be shown inside another page.</p>
   </section>
 

@@ -277,14 +277,16 @@ details.before-start summary {
   padding: .75rem 1rem; line-height: 1.5rem; cursor: pointer; font-family: var(--display); font-size: .9375rem; font-weight: 600; color: var(--accent); /* height is fixed for the video's alignment */
 }
 details.before-start summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* Sizes match the Policy Builder's "Before you start": 15px text, 14px headings */
-.before-body { padding: 0 1.25rem 1rem; font-size: .9375rem; max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
-.before-body h3 { font-family: var(--display); font-size: .875rem; margin: 1rem 0 .25rem; }
+/* Matches the Policy Builder's "Before you start": 15px text in its serif list (so bold items read as text, not headings),
+   section headings 16px bold in the display font, the help link 18px */
+.before-body { padding: 0 1.25rem 1rem; font-family: var(--serif-text); font-size: .9375rem; max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
+.before-body h3 { font-family: var(--display); font-size: 1rem; font-weight: 700; line-height: 1.55; margin: .875rem 0 .25rem; }
+.before-body p.before-help { font-size: 1.125rem; margin-top: .25rem; }
 .before-body ol, .before-body ul { padding-left: 1.25em; margin: .25rem 0; }
 .before-body li { margin: .25rem 0; }
 .before-body p { margin: .4rem 0; }
-/* Links in the panel: navy text like every other link, with the medium rating's yellow as the underline */
-.before-body a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--medium); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* Links in the panel: navy text like every other link, underlined in the disclaimer's brown (--warn) */
+.before-body a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--warn); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .before-body a:hover { color: var(--accent-hover); }
 .before-body a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .before-body .before-close { margin-top: 1rem; text-align: center; }

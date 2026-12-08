@@ -520,6 +520,7 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .hm-caption span { display: block; } /* each sentence on its own line, centered under the map (user's choice) */
 
 /* Report -------------------------------------------------------------- */
+.rep-screen-only { display: none; } /* the screen wording of the resolution is only for the downloaded web page; here the report is shown as it will print */
 .report-intro { max-width: 900px; margin: 0 auto; } /* the headline and instructions line up with the buttons and the report below */
 .report-actions { max-width: 900px; margin: 0 auto 1.5rem; }
 .report {
@@ -671,6 +672,16 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 /* Print: only the report --------------------------------------------- */
 @media print {
   @page { margin: 16mm; }
+  /* Report pages get their own footer. Filling a header slot (even with nothing) and a footer slot makes
+     Chrome and Edge leave out their own header and footer (date, page title, web address). The print
+     tab replaces the footer text with one that names the organization (setPrintFooter in app.js). */
+  @page report {
+    margin: 16mm 16mm 20mm;
+    @top-left { content: ""; }
+    @bottom-left { content: "Board Risk Report \00B7  Confidential"; font: 8pt system-ui, "Segoe UI", sans-serif; color: #656d7d; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt system-ui, "Segoe UI", sans-serif; color: #656d7d; }
+  }
+  body:has(.report) { page: report; } /* the whole page, not just the report, or Chrome adds a blank page before and after it; the help page has no report, so it keeps the browser's own header and footer */
   body { background: #fff; }
   .no-print, .app-header, .tabs, .app-footer { display: none !important; }
   main, .shell { padding: 0; max-width: none; }
@@ -678,10 +689,18 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
   #panel-report { display: block !important; }
   .print-view main { padding: 0; max-width: none; }
   .report { border: none; padding: 0; max-width: none; box-shadow: none; }
+  main, .shell, #panel-report, .report { margin: 0 !important; padding: 0 !important; } /* outer spacing would spill onto an empty extra page */
+  .report > :last-child, .report > :last-child > :last-child { margin-bottom: 0; padding-bottom: 0; }
   .badge, .dot, .hm-cell, .hm-count { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .rep-avoid-break, .rep-table tr, .report li { break-inside: avoid; } /* each action or question stays on one page */
   .report h2, .report h2 + p { break-after: avoid; } /* a heading and its intro stay with what follows */
+  .report p { orphans: 3; widows: 3; }
   .rep-appendix { break-before: page; }
+  .rep-newpage { break-before: page; } /* page 1 is the summary a director can read on its own; Top risks starts page 2 */
+  .report h2 { margin: 1.75rem 0 .75rem; } /* a little tighter on paper */
+  .rep-table th, .rep-table td { padding-top: .375rem; padding-bottom: .375rem; }
+  .rep-heat .heatmap { width: 72%; margin: 0 auto; } /* smaller on paper, so it shares a page with the actions */
+  .rep-heat .hm-cell { height: 2.25rem; }
   /* Help page: dark text on white, no page navigation */
   .how { padding: 0; max-width: none; color: #1d2433; }
   .how .toc-head, .how nav.toc, .how .back, .how .totop { display: none; }

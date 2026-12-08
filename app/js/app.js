@@ -780,7 +780,7 @@
           }).join("") +
         "</div></section>" +
 
-      "<section>" + secHead("Top risks") +
+      '<section class="rep-newpage">' + secHead("Top risks") +
         (topRows ? "<p>" + (open.length > summary.top.length
             ? "The " + summary.top.length + " most serious of the " + open.length + " open risks. Every risk is listed in the appendix."
             : "Every open risk, most serious first. The appendix also lists any that are fixed.") + "</p>" : "") +
@@ -788,7 +788,7 @@
                  : "<p>No open risks.</p>") +
       "</section>" +
 
-      '<section class="rep-avoid-break">' + secHead("Risk heat map") +
+      '<section class="rep-heat rep-avoid-break">' + secHead("Risk heat map") +
         (open.length ? heatMapHtml(state.risks) : "<p>No open risks to plot.</p>") +
       "</section>" +
 
@@ -796,22 +796,27 @@
         (actions ? "<p>The board is asked to endorse management&rsquo;s plan to address the following critical and high risks:</p><ol>" + actions + "</ol>"
                  : "<p>No critical or high risks are open. Management will continue routine monitoring.</p>") +
         '<div class="rep-motion rep-avoid-break"><p class="rep-motion-head">Proposed resolution</p>' +
-          "<p>The board directs management to " +
+          // Blank lines to fill in are for paper. The downloaded web page shows them only when printed
+          // (rep-print-only); on screen it shows the same motion as a sentence the chair can read out.
+          '<p class="rep-print-only">The board directs management to ' +
           (actions ? 'complete the actions above by <span class="fill fill-md"></span> and to report progress'
                    : "continue routine monitoring and to report") +
           ' at the <span class="fill fill-md"></span> board meeting.</p>' +
-          '<p class="rep-motion-votes"><span>Moved by <span class="fill"></span></span><span>Seconded by <span class="fill"></span></span><span>Outcome <span class="fill fill-sm"></span></span></p>' +
+          '<p class="rep-screen-only">The board directs management to ' +
+          (actions ? "complete the actions above and to report progress" : "continue routine monitoring and to report") +
+          " at a future board meeting.</p>" +
+          '<p class="rep-motion-votes rep-print-only"><span>Moved by <span class="fill"></span></span><span>Seconded by <span class="fill"></span></span><span>Outcome <span class="fill fill-sm"></span></span></p>' +
         "</div>" +
       "</section>" +
 
       (questions ? "<section>" + secHead("Questions directors should ask") + "<ul>" + questions + "</ul></section>" : "") +
 
-      (accepted ? "<section>" + secHead("Risks formally accepted") + "<p>The organization has chosen to live with these risks for now instead of fixing them. The board should review each decision at least once a year.</p><ul>" + accepted + "</ul></section>" : "") +
+      (accepted ? '<section class="rep-avoid-break">' + secHead("Risks formally accepted") + "<p>The organization has chosen to live with these risks for now instead of fixing them. The board should review each decision at least once a year.</p><ul>" + accepted + "</ul></section>" : "") +
 
-      (fixed ? "<section>" + secHead("Risks already fixed") + "<p>These problems have been fixed, or improved enough that they are no longer a concern. " +
+      (fixed ? '<section class="rep-avoid-break">' + secHead("Risks already fixed") + "<p>These problems have been fixed, or improved enough that they are no longer a concern. " +
         "They no longer count toward the overall cyber risk level.</p><ul>" + fixed + "</ul></section>" : "") +
 
-      '<section class="rep-signoff rep-avoid-break">' + secHead("Board review") +
+      '<section class="rep-signoff rep-avoid-break rep-print-only">' + secHead("Board review") +
         "<p>To be completed when the board discusses this report.</p>" +
         '<dl class="rep-sign">' +
           '<div><dt>Presented to the board on</dt><dd><span class="fill"></span></dd></div>' +
@@ -827,7 +832,7 @@
         "Ratings are indicative, based on management self-assessment, and are not an audit opinion.</p>" +
       "</section>" +
 
-      '<section class="rep-resources"><h2>Appendix: free and low-cost help for nonprofits</h2>' +
+      '<section class="rep-resources rep-avoid-break"><h2>Appendix: free and low-cost help for nonprofits</h2>' +
         "<p>Many of the actions in this report can be done free or at a discount through these programs. Programs and eligibility change, so check each site.</p><ul>" +
         RESOURCES.map(function (r) {
           return "<li><strong>" + esc(r[0]) + '.</strong> ' + esc(r[2]) + ' <a href="' + esc(r[1]) + '" target="_blank" rel="noopener noreferrer">' +
@@ -854,9 +859,32 @@
   // window this page writes into: it shares this page's origin and security policy, so it uses
   // the app's own stylesheet (inline styles would be blocked) and needs no scripts of its own;
   // its button is wired from here. If the browser blocks the new tab, print from this page.
+  // The printed footer names the organization. The text is a CSS string, so backslashes, quotes and
+  // line breaks are escaped; "<" is escaped too, because the downloaded report puts this in a <style>.
+  function footerText() {
+    const name = String(state.organization.name || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+    return (name ? name + " \u00b7 " : "") + "Board Risk Report \u00b7 Confidential";
+  }
+  function cssString(text) {
+    return '"' + text.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/</g, "\\3C ") + '"';
+  }
+  function footerRule() {
+    return "@page report{@bottom-left{content:" + cssString(footerText()) + "}}";
+  }
+  // Adds the footer rule to a page that uses the app's stylesheet. A constructed stylesheet is used
+  // because inline <style> is blocked by the security policy; if the browser can't do this, the
+  // footer keeps its general wording.
+  function setPrintFooter(win) {
+    try {
+      const sheet = new win.CSSStyleSheet();
+      sheet.replaceSync(footerRule());
+      win.document.adoptedStyleSheets = Array.from(win.document.adoptedStyleSheets).concat(sheet);
+    } catch (e) { /* the general footer still prints */ }
+  }
+
   $("btn-print").addEventListener("click", function () {
     const win = window.open("", "_blank");
-    if (!win) { window.print(); return; }
+    if (!win) { setPrintFooter(window); window.print(); return; }
     const title = "Board Risk Report - " + (state.organization.name || "Organization");
     const cssUrl = new URL("css/styles.css", window.location.href).href;
     const doc = win.document;
@@ -869,6 +897,7 @@
         "<p>Your assessment is still open in the other tab. Close this tab when you have finished printing.</p></div>" +
       "<main><article id=\"report\" class=\"report\">" + reportHtml() + "</article></main></body></html>");
     doc.close();
+    setPrintFooter(win);
     doc.getElementById("print-again").addEventListener("click", function () { win.print(); });
     // Wait for the stylesheet, so the print dialog shows the finished layout.
     const link = doc.querySelector("link[rel=stylesheet]");
@@ -904,14 +933,19 @@
     ".fill{display:inline-block;min-width:9rem;border-bottom:1px solid #1d2433;height:1.1em;vertical-align:baseline}.fill-md{min-width:7rem}.fill-sm{min-width:5rem}",
     ".rep-sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;font-family:system-ui,sans-serif;margin:1rem 0 0}.rep-sign dt{font-size:.75rem;color:#656d7d;margin-bottom:1.75rem}.rep-sign dd{margin:0}.rep-sign .fill{display:block;min-width:0;width:100%}",
     ".rep-small{font-size:.75rem}.rep-top th:nth-child(1){width:4%}.rep-top th:nth-child(2){width:25%}.rep-top th:nth-child(3){width:10%}.rep-top th:nth-child(5){width:15%}.rep-top td:nth-child(6){white-space:nowrap}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.625rem}.nw{white-space:nowrap}",
-    "@media print{@page{margin:16mm}body{margin:0;max-width:none}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
+    ".rep-screen-only{display:none}@media screen{.rep-print-only{display:none!important}.rep-screen-only{display:block}}" +
+    "@media print{@page{margin:16mm 16mm 20mm}body{margin:0;padding:0;max-width:none}p{orphans:3;widows:3}.rep-newpage{break-before:page}h2{margin:1.75rem 0 .75rem}th,td{padding-top:.375rem;padding-bottom:.375rem}.rep-heat .heatmap{width:72%;margin:0 auto}.rep-heat .hm-cell{height:2.25rem}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
   ].join("");
 
   $("btn-download-report").addEventListener("click", function () {
     const title = "Board Risk Report - " + (state.organization.name || "Organization");
     const doc = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
       "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">" +
-      "<title>" + esc(title) + "</title><style>" + REPORT_CSS + "</style></head><body>" +
+      "<title>" + esc(title) + "</title><style>" + REPORT_CSS +
+      // The printed footer (see footerText); filling a header slot too makes Chrome and Edge leave out their own.
+      '@page{@top-left{content:""}@bottom-left{content:' + cssString(footerText()) + ';font:8pt system-ui,sans-serif;color:#656d7d}' +
+      '@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt system-ui,sans-serif;color:#656d7d}}' +
+      "</style></head><body>" +
       reportHtml() + "</body></html>";
     const name = (state.organization.name || "board").replace(/[^a-z0-9]+/gi, "-").toLowerCase();
     downloadFile(name + "-board-risk-report-" + todayIso() + ".html", doc, "text/html");

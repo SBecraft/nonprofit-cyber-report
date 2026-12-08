@@ -128,7 +128,9 @@ nonprofit-cyber-report/
 │   ├── how.html                # Help page: scoring, privacy, security, terms, license
 │   ├── css/styles.css          # Styles, incl. print stylesheet for the report
 │   ├── favicon.ico, favicon.svg, apple-touch-icon.png  # Browser tab and home-screen icons
-│   ├── walkthrough-poster.png  # For the how-to video when it is made (not shown yet; "Before you start" says the video is coming)
+│   ├── Nonprofit_Cyber_Report_Walkthrough.mp4  # 2-minute how-to video on the Organization tab
+│   ├── Nonprofit_Cyber_Report_Walkthrough.vtt  # Its captions
+│   ├── walkthrough-poster.png  # The video's first picture before it plays
 │   ├── _headers                # Security headers for the website host (Cloudflare Pages)
 │   ├── robots.txt              # Lets search engines list the site; asks AI training crawlers to stay out
 │   ├── sitemap.xml             # Lists the site's two pages for search engines
@@ -170,6 +172,8 @@ AI-generated code and content were treated as drafts. The creator reviewed, edit
 - **Claude Code:** AI coding assistant used in the terminal to help write and review the code and draft content.
 - **Git:** version control for every change.
 - **GitHub CLI (`gh`):** command-line tool for working with the GitHub repository, releases and settings.
+- **Piper TTS** (en_US-lessac-medium voice): the walkthrough video narration (non-commercial use only; see NOTICE).
+- **FFmpeg:** put the walkthrough video together from the app's screenshots and the narration.
 
 ## Limitations
 

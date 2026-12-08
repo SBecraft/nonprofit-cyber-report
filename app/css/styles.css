@@ -88,7 +88,6 @@ body {
 
 /* Type scale (px): 12, 14, 16, 18, 22, 30, 44. Headings sit at regular weight and earn
    hierarchy from size: 44 hero, 30 tab, 22 section; small headings use the sans.
-   Only the report cover picture (.cs-*) uses smaller sizes, as a scaled-down illustration.
    One exception the user chose: the Assess category headings are 26px. */
 h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.2; }
 h2 { font-size: 1.875rem; margin: 0 0 .75rem; }
@@ -205,14 +204,13 @@ input::placeholder, textarea::placeholder { color: var(--ink-muted); }
 textarea { resize: vertical; }
 
 
-/* Organization tab: what the app does on the left, the paper it produces on the right */
+/* Organization tab: what the app does on the left, the walkthrough video on the right */
 .hero {
-  /* The right column is wide enough for the walkthrough video when it comes; the cover sits centered in it.
-     Text starts at the top, close under the tabs (main's 2.5rem less 1rem). */
+  /* The right column holds the walkthrough video. Text starts at the top, close under the tabs (main's 2.5rem less 1rem). */
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 2.5rem 4rem;
   align-items: start; margin: -1rem 0 2.5rem;
 }
-@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .cover-preview { max-width: 22rem; } }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
 /* Same font list as the Policy Builder's paragraph, so Windows (no Charter) shows Cambria in both */
 .hero-lede { font-family: var(--serif-text); font-size: 1rem; line-height: 1.55; color: var(--ink-soft); max-width: 54ch; margin: 0; text-wrap: pretty; }
 .sample-msg { margin: 0; font-size: .875rem; font-weight: 500; color: var(--accent); }
@@ -221,30 +219,27 @@ textarea { resize: vertical; }
 .disclaimer { max-width: 54ch; margin: .75rem 0; font-family: var(--serif-text); font-size: .875rem; line-height: 1.55; color: var(--ink); border-left: 3px solid var(--warn); padding: .25rem .75rem; }
 .disclaimer strong { color: var(--warn); }
 
-/* The report cover: a sheet of white paper on the cream page, a second sheet showing
-   beneath it. Fixed colors, like the report itself, so it stays paper in dark mode. */
-.cover-preview { margin: 0; justify-self: center; width: 100%; max-width: 21rem; }
-.cover-sheet {
-  position: relative; background: #fff; color: #1d2433; font-family: var(--serif-text);
-  padding: 1.5rem 1.75rem; border: 1px solid #e2ded5; border-radius: var(--r-paper);
-  box-shadow: 0 1px 1px rgba(29, 36, 51, .06), 0 14px 30px -12px rgba(29, 36, 51, .28);
-  transform: rotate(1.25deg);
+/* Walkthrough video, the same size and caption as the Policy Builder's */
+.walk { margin: 0; width: 100%; max-width: 30rem; }
+.walk figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; font-size: .875rem; font-weight: 500; color: var(--ink-soft); margin-bottom: .375rem; }
+.walk-big { flex: none; font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.walk-big:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* "Watch larger", as in the Policy Builder: the video floats over a dimmed page; the figure keeps its height
+   (set in app.js) so the page doesn't shift. The dimmed backdrop is the same in both themes. */
+.walk.big .walk-box { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(0, 0, 0, .8); }
+.walk.big figcaption, .walk.big video { width: min(100%, calc((100vh - 110px) * 16 / 9)); }
+.walk.big figcaption { margin: 0; padding: .625rem .875rem; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-card) var(--r-card) 0 0; flex-wrap: wrap; column-gap: 1rem; row-gap: 2px; }
+.walk.big video { border-radius: 0 0 var(--r-card) var(--r-card); }
+/* How to close the larger view: shown only while enlarged; "Esc" wording for keyboard and mouse, "Tap" for touch screens */
+.walk-hint { display: none; margin-left: auto; font-size: .75rem; font-weight: 400; color: var(--ink-muted); }
+.walk.big .walk-hint { display: inline; }
+.walk-hint .touch { display: none; }
+@media (hover: none), (pointer: coarse) { .walk-hint .key { display: none; } .walk-hint .touch { display: inline; } }
+@media (max-width: 600px) { .walk.big figcaption { flex-direction: column; align-items: flex-start; row-gap: 4px; } .walk.big .walk-hint { margin-left: 0; } }
+.walk video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-sm);
 }
-.cover-stack { position: relative; }
-.cover-stack::before { /* the sheet underneath */
-  content: ""; position: absolute; inset: 0; background: #fbfaf7;
-  border: 1px solid #e2ded5; border-radius: var(--r-paper); transform: rotate(-3deg) translate(-.5rem, .375rem);
-}
-.cover-sheet p { margin: 0; }
-.cs-kicker { font-family: var(--sans); font-size: .6875rem; font-weight: 500; color: #c62828; }
-.cs-title { font-size: 1.375rem; line-height: 1.15; margin: .75rem 0 .375rem !important; }
-.cs-org { font-size: .875rem; color: #4a5468; }
-.cs-posture { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-family: var(--sans); font-size: .75rem; font-weight: 500; margin: 1rem 0 !important; padding: .625rem 0; border-top: 1px solid #e2ded5; border-bottom: 1px solid #e2ded5; }
-.cs-head { font-size: .875rem; border-bottom: 1px solid #1d2433; padding-bottom: .25rem; margin: 1rem 0 .5rem !important; }
-.cs-list { list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: .75rem; }
-.cs-list li { display: flex; align-items: center; gap: .5rem; padding: .25rem 0; }
-.cs-list .badge { min-width: 3.5rem; text-align: center; font-size: .625rem; }
-.cover-preview figcaption { font-size: .875rem; color: var(--ink-muted); margin-top: 1rem; text-align: center; }
 
 /* "See a sample report first" and "Start your own": two boxes side by side, buttons on one line */
 .start-cards { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.25rem; align-items: stretch; margin: 0 0 2.5rem; }

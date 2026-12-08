@@ -992,6 +992,26 @@
     renderReport();
   }
 
+  // "Watch larger" on the walkthrough video, as in the Policy Builder: floats it over a dimmed page without
+  // stopping playback (moving the video would pause it). The figure keeps its height while enlarged so the
+  // page behind doesn't shift. Escape, the button or a click on the dimmed area closes it.
+  const walk = document.querySelector(".walk");
+  const walkBig = $("walk-big");
+  function setWalkBig(on) {
+    walk.style.height = on ? walk.getBoundingClientRect().height + "px" : "";
+    walk.classList.toggle("big", on);
+    walkBig.setAttribute("aria-pressed", String(on));
+    walkBig.textContent = on ? "Close larger view" : "Watch larger";
+    walkBig.focus({ preventScroll: true });
+  }
+  walkBig.addEventListener("click", function () { setWalkBig(!walk.classList.contains("big")); });
+  walk.querySelector(".walk-box").addEventListener("click", function (e) {
+    if (e.target === e.currentTarget && walk.classList.contains("big")) setWalkBig(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && walk.classList.contains("big") && !document.fullscreenElement) setWalkBig(false);
+  });
+
   renderScaleHelp();
   renderAll();
 })();

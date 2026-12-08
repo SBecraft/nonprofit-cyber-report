@@ -7,7 +7,11 @@ THIRD-PARTY SOFTWARE
 This software contains no third-party code, libraries or fonts.
 
 THIRD-PARTY MATERIAL
-This project references the following third-party material:
+This project includes or references the following third-party material:
+
+Walkthrough video narration
+  Voice: Piper TTS, en_US-lessac-medium
+  License: non-commercial use only
 
 Framework references
   CIS Critical Security Controls v8.1, © Center for Internet Security,

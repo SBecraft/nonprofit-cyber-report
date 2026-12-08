@@ -94,39 +94,24 @@
 
               <h3>More help</h3>
               <p><a href="how.html" target="_blank" rel="noopener">How this app works</a> (opens in a new tab). The app&rsquo;s help page explains how risks are scored, the framework labels, what happens to your data, printing, and how the app is protected.</p>
-              <!-- Walkthrough video line: when the video is made, remove this paragraph (see the "Walkthrough video" comment just after the hero). -->
-              <p><strong>Walkthrough video:</strong> coming soon. It will show the sample nonprofit from the first tab to the printed board report.</p>
               <p class="before-close"><button type="button" class="btn primary" id="before-close">Close this section</button></p>
             </div>
           </details>
         </div>
 
-        <!-- A paper copy of the sample's report cover: what the board receives. Static; it does not change with the form.
-             When the walkthrough video is made, it takes this spot: replace this figure with the video figure
-             described in the "Walkthrough video" comment just after this hero. -->
-        <figure class="cover-preview">
-          <div class="cover-stack" aria-hidden="true"><div class="cover-sheet">
-            <p class="cs-kicker">Confidential &middot; For board use only</p>
-            <p class="cs-title">Board Risk Report: Cybersecurity</p>
-            <p class="cs-org">Riverside Community Food Bank<br>Q4 2026</p>
-            <p class="cs-posture">Overall risk level <span class="badge badge-critical">Critical Risk</span></p>
-            <p class="cs-head">Top risks</p>
-            <ol class="cs-list">
-              <li><span class="badge badge-critical">Critical</span> No tested, offline backups</li>
-              <li><span class="badge badge-high">High</span> No multi-factor authentication</li>
-              <li><span class="badge badge-high">High</span> No incident response plan</li>
-            </ol>
-          </div></div>
-          <figcaption>The board report for the fictional sample food bank. Yours is built from your answers.</figcaption>
+        <!-- Walkthrough video (about 2 minutes): the sample nonprofit from the first tab to the board report,
+             saving and importing, privacy and the downloadable app. Captions come from the narration script.
+             preload="none": nothing is fetched until someone presses play. -->
+        <figure class="walk">
+          <div class="walk-box">
+            <figcaption><span id="walk-label">How to use Nonprofit Cyber Report (2&nbsp;min)</span> <span class="walk-hint"><span class="key">Press Esc or click outside to close</span><span class="touch">Tap outside to close</span></span> <button type="button" class="walk-big" id="walk-big" aria-pressed="false">Watch larger</button></figcaption>
+            <video src="Nonprofit_Cyber_Report_Walkthrough.mp4" poster="walkthrough-poster.png" controls preload="none" playsinline width="1920" height="1080" aria-labelledby="walk-label">
+              <track kind="captions" src="Nonprofit_Cyber_Report_Walkthrough.vtt" srclang="en" label="English">
+              Your browser can&rsquo;t play this video.
+            </video>
+          </div>
         </figure>
       </div>
-
-      <!-- Walkthrough video: until it is made, "Before you start" has a one-line "coming soon" under More help.
-           To add it, put a <figure class="walk"> in place of the report cover at the top of this tab
-           (and remove the "coming soon" line), holding
-           <video src="walkthrough.mp4" poster="walkthrough-poster.png" controls preload="none" playsinline width="1920" height="1080">
-           and add media-src 'self' to the policy in _headers. The .walk styles left styles.css with the old placeholder;
-           copy them back from the main branch. -->
 
       <!-- Two ways in: try the sample, or start with a blank report -->
       <div class="start-cards">

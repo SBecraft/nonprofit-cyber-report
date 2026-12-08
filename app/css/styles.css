@@ -146,6 +146,7 @@ h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; line-height: 1
 main.shell { padding-top: 2.5rem; padding-bottom: 3rem; }
 .lede { color: var(--ink-soft); margin: 0 0 2rem; max-width: 68ch; }
 .lede:has(+ .lede) { margin-bottom: .75rem; } /* two intro paragraphs sit close together */
+#panel-assess > h2 { margin-bottom: 1.25rem; } /* a little more room above the four intro paragraphs */
 .status-head { margin: 1rem 0 .25rem; }
 .status-list { padding-left: 1.25rem; margin: 0 0 1rem; max-width: 70ch; }
 .status-list li + li { margin-top: .25rem; }
@@ -647,6 +648,10 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 /* A footer link lands on one of these headings: the bar shows which one */
 .how #links h3 { scroll-margin-top: .75rem; }
 .how #links h3:not(:first-of-type) { border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 1.5rem; }
+/* Free and low-cost help: the same spacing and light line between each source */
+.how #help h3 { margin-top: 1.5rem; }
+.how #help h3:not(:first-of-type) { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.how #help h3 + p { margin: .25rem 0 .5rem; } /* each source's name, description and address hold together */
 .how #links h3:target { color: var(--accent); border-left: 3px solid var(--accent); padding-left: .5rem; }
 .how:has(#links h3:target), .how:has(#about:target) { padding-bottom: 100vh; }
 .how .totop { margin: 1.5rem 0 0; max-width: none; text-align: center; font-family: var(--display); font-size: .875rem; }

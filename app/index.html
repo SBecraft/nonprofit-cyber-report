@@ -210,13 +210,15 @@
 
     <!-- 2. ASSESS ------------------------------------------------------ -->
     <section role="tabpanel" id="panel-assess" aria-labelledby="tab-assess" class="panel" hidden>
-      <h2>Which of these problems does your organization have?</h2>
-      <p class="lede">Tick each one that applies. Each problem is explained in plain English and linked to two recognized security standards (<a href="how.html#frameworks" target="_blank" rel="noopener">what these standards are</a>).</p>
-      <p class="lede"><strong>Not sure?</strong> Leave it unticked and ask your IT provider or volunteer. To add a problem that isn&rsquo;t listed, use <strong>Add a problem that isn&rsquo;t listed</strong> below the list.</p>
+      <h2>Which of these security problems apply to your organization?</h2>
+      <p class="lede"><strong>Tick each one that applies.</strong> Each problem is explained in plain English. Its label (Critical, High, Medium or Low) shows how serious it usually is for a small nonprofit; you can adjust it for your organization on the Risk register tab.</p>
+      <p class="lede"><strong>Every problem is also linked to two recognized security standards:</strong> the NIST Cybersecurity Framework (CSF) 2.0, from the U.S. National Institute of Standards and Technology, and the CIS Controls v8.1, from the Center for Internet Security. This shows your board, funders and insurers that the list follows recognized standards. Open &ldquo;Security standards&rdquo; under a problem to see its links; the board report lists them in its appendix. <a href="how.html#frameworks" target="_blank" rel="noopener">What these standards are</a></p>
+      <p class="lede"><strong>To add a problem that isn&rsquo;t listed,</strong> open &ldquo;Add your own problem&rdquo; below the list, describe it and its business impact, set its likelihood and impact, and select &ldquo;Add to register&rdquo;.</p>
+      <p class="lede"><strong>Not sure?</strong> Leave it unticked until you find out. You don&rsquo;t need an IT department to answer: ask whoever set up your email and computers, such as a staff member, volunteer or board member, or the company you pay for email or tech support. Some answers are in your own account settings, for example whether staff must enter a code from their phone to sign in. For free step-by-step guides, try the <a href="https://gcatoolkit.org" target="_blank" rel="noopener noreferrer">Global Cyber Alliance Cybersecurity Toolkit</a>; the board report lists more free help in its appendix.</p>
       <div id="library-list" class="library-list"></div>
 
       <details class="card">
-        <summary>Add a problem that isn&rsquo;t listed</summary>
+        <summary>Add your own problem</summary>
         <form id="custom-form" class="grid-form" autocomplete="off">
           <label class="span-2">Problem <input type="text" id="c-title" maxlength="200" required></label>
           <label class="span-2">Business impact (plain language) <textarea id="c-impact" maxlength="1000" rows="2" required></textarea></label>

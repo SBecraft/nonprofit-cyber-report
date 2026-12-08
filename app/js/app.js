@@ -44,7 +44,7 @@
   // Closing or reloading the tab with unsaved work asks first. Browsers show
   // their own "Leave site?" wording; pages cannot set the text.
   window.addEventListener("beforeunload", function (e) {
-    // A half-filled "Add a problem that isn't listed" form counts too: it is not saved anywhere.
+    // A half-filled "Add your own problem" form counts too: it is not saved anywhere.
     const draft = ["c-title", "c-impact", "c-rec"].some(function (id) { return $(id).value.trim(); });
     if (!draft && (!unsaved || !hasWork())) return;
     e.preventDefault();
@@ -703,6 +703,7 @@
   }
 
   // Free and low-cost help, printed with each link written out because the report is read on paper.
+  // The same list is on the help page (how.html#help): keep the two in step.
   const RESOURCES = [
     ["TechSoup", "https://www.techsoup.org", "Donated and discounted software, hardware and training for nonprofits."],
     ["Microsoft for Nonprofits", "https://www.microsoft.com/nonprofits", "Donated and discounted Microsoft 365 plans, which include multi-factor sign-in and security tools."],

@@ -148,7 +148,7 @@ main.shell { padding-top: 2.5rem; padding-bottom: 3rem; }
 .lede:has(+ .lede) { margin-bottom: .75rem; } /* two intro paragraphs sit close together */
 #panel-assess > h2 { margin-bottom: 1.25rem; } /* a little more room above the four intro paragraphs */
 /* Risk register intro: the paragraph, then "Choose a status:" and the four statuses, read as one block */
-.lede:has(+ .status-head) { margin-bottom: .75rem; }
+.lede:has(+ .status-head), .lede:has(+ .status-list) { margin-bottom: .75rem; }
 .status-head { margin: 0 0 .25rem; color: var(--ink-soft); }
 .status-list { padding-left: 1.25rem; margin: 0 0 1.5rem; max-width: 68ch; color: var(--ink-soft); }
 .status-list li + li { margin-top: .25rem; }
@@ -520,6 +520,7 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .hm-caption span { display: block; } /* each sentence on its own line, centered under the map (user's choice) */
 
 /* Report -------------------------------------------------------------- */
+.report-intro { max-width: 900px; margin: 0 auto; } /* the headline and instructions line up with the buttons and the report below */
 .report-actions { max-width: 900px; margin: 0 auto 1.5rem; }
 .report {
   background: #fff; color: #1d2433;

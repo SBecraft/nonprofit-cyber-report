@@ -712,6 +712,7 @@
   ];
 
   function reportHtml() {
+    secCount = 0;
     const org = state.organization;
     // One person per line: "Name, Title and department".
     const preparedBy = (org.preparers || []).map(RE.formatPreparer).filter(Boolean).map(esc).join("<br>");
@@ -762,13 +763,13 @@
         "</dl>" +
       "</header>" +
 
-      "<section>" + secHead("1.", "Executive summary") +
+      "<section>" + secHead("Executive summary") +
         '<div class="rep-posture"><span>Overall cyber risk level</span>' +
           postureBadge(summary.overall) + "</div>" +
-        // Same rule as the dashboard note; no link, because the report is read on paper.
-        '<p class="rep-posture-note">This is the level of the most serious risk that isn&rsquo;t fixed yet. The risk level isn&rsquo;t an average of all the risks. One serious gap is enough for an attacker to get in, so fixing smaller risks won&rsquo;t lower the level until that one is fixed. ' +
-          "Risks marked Mitigated (fixed) don&rsquo;t count; all the others do, including Accepted ones. Each risk&rsquo;s score is in the <strong>Appendix: full risk register &amp; framework mapping</strong> at the end of this report.</p>" +
         "<p>" + esc(RE.executiveSummary(summary, org.name)) + "</p>" +
+        // The main point first, then how the level is set (same rule as the dashboard); no link, because the report is read on paper.
+        '<p class="rep-posture-note"><strong>How the overall level is set:</strong> it is the level of the most serious risk that isn&rsquo;t fixed yet. The risk level isn&rsquo;t an average of all the risks. One serious gap is enough for an attacker to get in, so fixing smaller risks won&rsquo;t lower the level until that one is fixed. ' +
+          "Risks marked Mitigated (fixed) don&rsquo;t count; all the others do, including Accepted ones. Each risk&rsquo;s score is in the <strong>Appendix: full risk register &amp; framework mapping</strong> at the end of this report.</p>" +
         // Open risks by rating: four tiles across the page (user's choice). The dot is decoration;
         // the word names the rating.
         '<div class="rep-tiles" role="list" aria-label="Open risks by rating">' +
@@ -779,16 +780,16 @@
           }).join("") +
         "</div></section>" +
 
-      "<section>" + secHead("2.", "Top risks") +
+      "<section>" + secHead("Top risks") +
         (topRows ? '<table class="rep-table"><thead><tr><th>#</th><th>Problem</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table>"
                  : "<p>No open risks.</p>") +
       "</section>" +
 
-      '<section class="rep-avoid-break">' + secHead("3.", "Risk heat map") +
+      '<section class="rep-avoid-break">' + secHead("Risk heat map") +
         (open.length ? heatMapHtml(state.risks) : "<p>No open risks to plot.</p>") +
       "</section>" +
 
-      "<section>" + secHead("4.", "Recommended board actions") +
+      "<section>" + secHead("Recommended board actions") +
         (actions ? "<p>The board is asked to endorse management&rsquo;s plan to address the following critical and high risks:</p><ol>" + actions + "</ol>"
                  : "<p>No critical or high risks are open. Management will continue routine monitoring.</p>") +
         '<div class="rep-motion rep-avoid-break"><p class="rep-motion-head">Proposed resolution</p>' +
@@ -800,14 +801,14 @@
         "</div>" +
       "</section>" +
 
-      (questions ? "<section>" + secHead("5.", "Questions directors should ask") + "<ul>" + questions + "</ul></section>" : "") +
+      (questions ? "<section>" + secHead("Questions directors should ask") + "<ul>" + questions + "</ul></section>" : "") +
 
-      (accepted ? "<section><h2>Risks formally accepted</h2><p>The organization has chosen to live with these risks for now instead of fixing them. The board should review each decision at least once a year.</p><ul>" + accepted + "</ul></section>" : "") +
+      (accepted ? "<section>" + secHead("Risks formally accepted") + "<p>The organization has chosen to live with these risks for now instead of fixing them. The board should review each decision at least once a year.</p><ul>" + accepted + "</ul></section>" : "") +
 
-      (fixed ? "<section><h2>Risks already fixed</h2><p>These problems have been fixed, or improved enough that they are no longer a concern. " +
+      (fixed ? "<section>" + secHead("Risks already fixed") + "<p>These problems have been fixed, or improved enough that they are no longer a concern. " +
         "They no longer count toward the overall cyber risk level.</p><ul>" + fixed + "</ul></section>" : "") +
 
-      '<section class="rep-signoff rep-avoid-break"><h2>Board review</h2>' +
+      '<section class="rep-signoff rep-avoid-break">' + secHead("Board review") +
         "<p>To be completed when the board discusses this report.</p>" +
         '<dl class="rep-sign">' +
           '<div><dt>Presented to the board on</dt><dd><span class="fill"></span></dd></div>' +
@@ -833,8 +834,12 @@
   }
 
   // Numbered like a board paper: "1. Executive summary", all in the serif.
-  function secHead(num, title) {
-    return '<h2><span class="sec-num">' + num + "</span>" + esc(title) + "</h2>";
+  // Report sections are numbered in the order they appear ("1. Executive summary" … "8. Board review");
+  // some appear only when needed, so the number comes from a counter that reportHtml() resets.
+  let secCount = 0;
+  function secHead(title) {
+    secCount++;
+    return '<h2><span class="sec-num">' + secCount + ".</span>" + esc(title) + "</h2>";
   }
 
   function renderReport() {

@@ -306,7 +306,7 @@
     const top = summary.top[0];
     let text = org + " currently has " + summary.open + " open cybersecurity " +
       (summary.open === 1 ? "risk" : "risks") + " (" + parts.join(", ") + "). " +
-      "The overall cyber risk level is rated " + summary.overall.label.toUpperCase() + " RISK. " +
+      "The overall cyber risk level is rated " + summary.overall.label + ". " +
       "The most serious risk is “" + top.title + "”: " + top.businessImpact;
     if (summary.counts.critical > 0) {
       text += " Critical risks need a plan to fix them, with a timeline, approved by the board.";

@@ -71,15 +71,16 @@ test("executive summary mentions counts and top risk", () => {
   const s = RE.summarize([RE.fromLibrary("no-backups"), RE.fromLibrary("no-training")]);
   const text = RE.executiveSummary(s, "Test Org");
   assert.match(text, /Test Org currently has 2 open/);
-  assert.match(text, /rated CRITICAL RISK\./);
+  assert.match(text, /rated Critical\./);
   assert.match(text, /backups/i);
 });
 
-test("executive summary follows the posture level with the word RISK", () => {
+test("executive summary names the overall level in sentence case, not capitals", () => {
   const high = RE.executiveSummary(RE.summarize([RE.fromLibrary("no-mfa")]), "Test Org");
-  assert.match(high, /rated HIGH RISK\./);
+  assert.match(high, /rated High\./);
   const medium = RE.executiveSummary(RE.summarize([RE.fromLibrary("no-training")]), "Test Org");
-  assert.match(medium, /rated MEDIUM RISK\./);
+  assert.match(medium, /rated Medium\./);
+  assert.doesNotMatch(high + medium, /RISK/);
 });
 
 test("import validation rejects junk and sanitizes fields", () => {

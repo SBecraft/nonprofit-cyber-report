@@ -180,38 +180,41 @@ The security headers in `app/_headers` are sent by Cloudflare, so they only appl
 
 ```
 nonprofit-cyber-report/
-├── app/                        # Everything needed to run the app
-│   ├── index.html              # The app (open this)
-│   ├── how.html                # Help page: scoring, privacy, security, terms, license
-│   ├── css/styles.css          # Styles, incl. print stylesheet for the report
-│   ├── favicon.ico, favicon.svg, apple-touch-icon.png  # Browser tab and home-screen icons
+├── app/                                        # Everything needed to run the app
+│   ├── index.html                              # The app (open this)
+│   ├── how.html                                # Help page: scoring, privacy, security, terms, license
+│   ├── css/styles.css                          # Styles, incl. print stylesheet for the report
+│   ├── js/
+│   │   ├── risk-engine.js                      # Pure logic: issue library, scoring, validation (testable in Node)
+│   │   └── app.js                              # UI: tabs, forms, register, dashboard, report
+│   ├── favicon.ico                             # Browser tab icon for older browsers
+│   ├── favicon.svg                             # Browser tab icon (light and dark mode)
+│   ├── apple-touch-icon.png                    # Home-screen icon on phones and tablets
 │   ├── Nonprofit_Cyber_Report_Walkthrough.mp4  # 2-minute how-to video on the Organization tab
 │   ├── Nonprofit_Cyber_Report_Walkthrough.vtt  # Its captions
-│   ├── walkthrough-poster.png  # The video's first picture before it plays
-│   ├── _headers                # Security headers for the website host (Cloudflare Pages)
-│   ├── robots.txt              # Lets search engines list the site; asks AI training crawlers to stay out
-│   ├── sitemap.xml             # Lists the site's two pages for search engines
-│   └── js/
-│       ├── risk-engine.js      # Pure logic: issue library, scoring, validation (testable in Node)
-│       └── app.js              # UI: tabs, forms, register, dashboard, report
-├── coming-soon/                # Placeholder page for the website until the app is published
-├── .github/ISSUE_TEMPLATE/     # Forms for reporting a problem or suggesting an improvement
-├── .github/workflows/semgrep.yml  # Semgrep code scan on every push
-├── assets/
-│   ├── methodology.md          # Risk scales, mappings, limitations
-│   ├── board-report.png        # README picture: top of the sample Board report
-│   └── board-report-full-page.png  # The whole sample Board report
+│   ├── walkthrough-poster.png                  # The video's first picture before it plays
+│   ├── _headers                                # Security headers for the website host (Cloudflare Pages)
+│   ├── robots.txt                              # Lets search engines list the site; asks AI training crawlers to stay out
+│   └── sitemap.xml                             # Lists the site's two pages for search engines
+├── coming-soon/                                # Placeholder page for the website until the app is published
+├── .github/
+│   ├── ISSUE_TEMPLATE/                         # Forms for reporting a problem or suggesting an improvement
+│   └── workflows/semgrep.yml                   # Semgrep code scan on every push
+├── assets/                                     # Pictures and notes used by this README
+│   ├── methodology.md                          # Risk scales, mappings, limitations
+│   ├── board-report.png                        # README picture: top of the sample Board report
+│   └── board-report-full-page.png              # The whole sample Board report
 ├── sample-data/
-│   └── sample-assessment.json  # Fictional nonprofit to demo Import
-├── tests/risk-engine.test.js   # Unit tests (Node built-in test runner)
-├── .gitignore
-├── CLAUDE.md                   # Guidance for Claude Code when working on this repo
-├── LICENSE                     # Nonprofit Cyber Report License
-├── NOTICE                      # Framework attributions; not an audit opinion
-├── package.json                # `npm test` shortcut (no dependencies)
-├── README.md
-├── SECURITY.md                 # How to report a security problem
-└── TERMS-OF-USE                # Terms of Use as a plain-text file, for the release package
+│   └── sample-assessment.json                  # Fictional nonprofit to demo Import
+├── tests/risk-engine.test.js                   # Unit tests (Node built-in test runner)
+├── .gitignore                                  # Files kept out of the repository
+├── CLAUDE.md                                   # Guidance for Claude Code when working on this repo
+├── LICENSE                                     # Nonprofit Cyber Report License
+├── NOTICE                                      # Framework attributions; not an audit opinion
+├── package.json                                # `npm test` shortcut (no dependencies)
+├── README.md                                   # This file
+├── SECURITY.md                                 # How to report a security problem
+└── TERMS-OF-USE                                # Terms of Use as a plain-text file, for the release package
 ```
 
 ## How it was built

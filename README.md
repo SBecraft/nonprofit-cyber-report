@@ -188,7 +188,7 @@ nonprofit-cyber-report/
 │   │   ├── risk-engine.js                      # Pure logic: issue library, scoring, validation (testable in Node)
 │   │   └── app.js                              # UI: tabs, forms, register, dashboard, report
 │   ├── favicon.ico                             # Browser tab icon for older browsers
-│   ├── favicon.svg                             # Browser tab icon (light and dark mode)
+│   ├── favicon.svg                             # Browser tab icon
 │   ├── apple-touch-icon.png                    # Home-screen icon on phones and tablets
 │   ├── Nonprofit_Cyber_Report_Walkthrough.mp4  # 2-minute how-to video on the Organization tab
 │   ├── Nonprofit_Cyber_Report_Walkthrough.vtt  # Its captions

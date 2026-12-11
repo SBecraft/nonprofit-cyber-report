@@ -13,9 +13,3 @@
 # Report-To and NEL (browser error reports to Cloudflare when a page fails to load). They are added
 # after this file is read, so "! Report-To" and "! NEL" had no effect on a pages.dev address; they
 # can only be turned off on a custom domain, in Cloudflare's settings. how.html#security says so.
-
-# The icon switches color in dark mode with one <style> rule inside the SVG.
-# Replace the page policy for this file only: inline style allowed, nothing else.
-/favicon.svg
-  ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'

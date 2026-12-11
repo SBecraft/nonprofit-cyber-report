@@ -140,7 +140,7 @@ The app is a security tool, so it follows the practices it recommends:
 ## Using the app
 
 1. Open the live site (https://nonprofit-cyber-report.pages.dev). No sign-up, download or login.
-2. Watch the two-minute walkthrough video on the Organization tab, and open **Before you start** to see what to gather first.
+2. Watch the three-minute walkthrough video on the Organization tab, and open **Before you start** to see what to gather first.
 3. To see how it works, click **Load sample nonprofit** and look through the tabs. When you're ready, click **Enter my organization's details** (it asks before clearing the sample).
 4. Work through the tabs in order: tick the problems that apply, adjust the ratings and fill in owners and due dates on the Risk register, check the Dashboard, then print or download the Board report.
 5. Click **Export assessment (.json)** whenever you stop, so you can import it and carry on later. Share the report only with people who need it.
@@ -190,7 +190,7 @@ nonprofit-cyber-report/
 │   ├── favicon.ico                             # Browser tab icon for older browsers
 │   ├── favicon.svg                             # Browser tab icon
 │   ├── apple-touch-icon.png                    # Home-screen icon on phones and tablets
-│   ├── Nonprofit_Cyber_Report_Walkthrough.mp4  # 2-minute how-to video on the Organization tab
+│   ├── Nonprofit_Cyber_Report_Walkthrough.mp4  # 3-minute how-to video on the Organization tab
 │   ├── Nonprofit_Cyber_Report_Walkthrough.vtt  # Its captions
 │   ├── walkthrough-poster.png                  # The video's first picture before it plays
 │   ├── _headers                                # Security headers for the website host (Cloudflare Pages)

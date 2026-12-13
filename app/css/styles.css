@@ -686,6 +686,8 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
   background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-sm);
   padding: .5rem .75rem; margin: .5rem 0;
 }
+/* Each piece of an address stays whole, so on a phone it wraps only after a "/" (the <wbr> in how.html), never mid-word */
+.how code.url span { white-space: nowrap; }
 .how .note { border-left: 3px solid var(--warn); padding: .25rem .75rem; margin: .75rem 0; }
 .how .note b { color: var(--warn); }
 .how .tablewrap { overflow-x: auto; }

@@ -17,7 +17,7 @@
 
 <table>
   <tr>
-    <td valign="middle"><a href="assets/board-report-full-page.png"><img src="assets/board-report.png" width="640" alt="The Nonprofit Cyber Report Board report tab for a fictional food bank: the Print / Save as PDF, Download report and Export assessment buttons, then the report with overall cyber risk level Critical Risk, the executive summary, counts by rating and the top risks"></a></td>
+    <td valign="middle"><a href="assets/board-report-full-page.png?v=2"><img src="assets/board-report.png?v=2" width="640" alt="The Nonprofit Cyber Report Board report tab for a fictional food bank: the Print / Save as PDF, Download report and Export assessment buttons, then the report with overall cyber risk level Critical Risk, the executive summary, counts by rating and the top risks"></a></td>
     <td valign="middle" align="center"><em>The Board Report with its sample answers.</em><br><em>The sample organization is fictional.</em><br><br><strong>Click the picture to see the whole page.</strong></td>
   </tr>
 </table>

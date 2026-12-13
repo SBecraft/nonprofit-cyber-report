@@ -909,7 +909,7 @@
 
   // Minimal standalone stylesheet for the downloaded report (no external links).
   const REPORT_CSS = [
-    "body{font-family:Charter,'Bitstream Charter',Cambria,Georgia,'Times New Roman',serif;color:#1d2433;max-width:900px;margin:2rem auto;padding:0 1.5rem;line-height:1.6;font-size:16px;font-variant-numeric:tabular-nums}",
+    ":root{color-scheme:only light}body{background:#fff;font-family:Charter,'Bitstream Charter',Cambria,Georgia,'Times New Roman',serif;color:#1d2433;max-width:900px;margin:2rem auto;padding:0 1.5rem;line-height:1.6;font-size:16px;font-variant-numeric:tabular-nums}",
     "h1{font-size:1.875rem;font-weight:400;line-height:1.15;margin:.5rem 0 .5rem}",
     "h2{font-size:1.375rem;font-weight:400;border-bottom:1px solid #1d2433;padding-bottom:.375rem;margin:2.5rem 0 1rem;display:flex;align-items:baseline;gap:.5rem}",
     ".sec-num{color:#656d7d}a{color:#1f3a5f}",

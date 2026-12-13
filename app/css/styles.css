@@ -72,6 +72,12 @@
     --low-bg: #4caf50;
     --shadow-sm: none;
   }
+  /* The Print / Save as PDF tab stays light in dark mode: it shows the report as the paper it will print on */
+  .print-view {
+    --ink: #1d2433; --ink-soft: #4a5468; --ink-muted: #656d7d;
+    --paper: #f7f5f0; --surface: #ffffff; --raised: #f1eee7; --line: #e2ded5; --line-strong: #cfcabf;
+    --warn: #9a5b10; --accent: #1f3a5f; --accent-hover: #172d4a; --accent-ink: #ffffff; --focus: #1f3a5f;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -525,6 +531,8 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .rep-screen-only { display: none; } /* the screen wording of the resolution is only for the downloaded web page; here the report is shown as it will print */
 .report-intro { max-width: 900px; margin: 0 auto; } /* the headline and instructions line up with the buttons and the report below */
 .report-actions { max-width: 900px; margin: 0 auto 1.5rem; }
+/* The report is always a white sheet, in dark mode too; "only light" also stops a browser's forced dark mode from darkening it */
+.report, .print-view { color-scheme: only light; }
 .report {
   background: #fff; color: #1d2433;
   border: 1px solid var(--line); border-radius: var(--r-paper);

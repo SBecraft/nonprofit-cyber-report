@@ -64,8 +64,26 @@
       t.tabIndex = selected ? 0 : -1;
       $(t.getAttribute("aria-controls")).hidden = !selected;
     });
+    showSelectedTab(tab);
     renderAll();
   }
+
+  // On a phone the tab row scrolls sideways: keep the chosen tab in view (also after "Next: …" buttons
+  // and links that switch tabs), and fade the edge where more tabs are hidden.
+  const tabList = document.querySelector(".tab-list");
+  function updateTabEdges() {
+    tabList.classList.toggle("more-left", tabList.scrollLeft > 1);
+    tabList.classList.toggle("more-right", tabList.scrollWidth - tabList.clientWidth - tabList.scrollLeft > 1);
+  }
+  function showSelectedTab(tab) {
+    const list = tabList.getBoundingClientRect(), t = tab.getBoundingClientRect(), room = 48;
+    if (t.left < list.left + room) tabList.scrollLeft -= list.left + room - t.left;
+    else if (t.right > list.right - room) tabList.scrollLeft += t.right - (list.right - room);
+    updateTabEdges();
+  }
+  tabList.addEventListener("scroll", updateTabEdges, { passive: true });
+  window.addEventListener("resize", updateTabEdges);
+  updateTabEdges();
 
   tabs.forEach(function (tab, i) {
     tab.addEventListener("click", function () { selectTab(tab); });
@@ -657,7 +675,8 @@
       '<colgroup><col class="hm-col-axis"><col class="hm-col"><col class="hm-col"><col class="hm-col"><col class="hm-col"><col class="hm-col"></colgroup><tbody>' +
       '<tr><th scope="col" class="hm-axis-title hm-axis-y">Impact<span>How much harm</span></th><td colspan="5"></td></tr>';
     for (let imp = 5; imp >= 1; imp--) {
-      html += '<tr><th scope="row" class="hm-axis">' + imp + " " + esc(RE.IMPACT[imp].label) + "</th>";
+      // On phones the word goes under the number (like the Likelihood labels), so "3 Moderate" doesn't run into the squares
+      html += '<tr><th scope="row" class="hm-axis">' + imp + ' <span class="hm-axis-word">' + esc(RE.IMPACT[imp].label) + "</span></th>";
       for (let lik = 1; lik <= 5; lik++) {
         const cell = grid[imp - 1][lik - 1];
         const rating = RE.ratingForScore(imp * lik);
@@ -673,8 +692,9 @@
       return '<th scope="col" class="hm-axis hm-x">' + l + "<br>" + esc(RE.LIKELIHOOD[l].label) + "</th>";
     }).join("") + "</tr>" +
       '<tr><td></td><th scope="col" colspan="5" class="hm-axis-title hm-axis-x">Likelihood<span>How likely to happen</span></th></tr>' +
-      // The caption sits under the squares (not the row labels), so it centers on the map itself
-      '<tr><td></td><td colspan="5" class="hm-caption"><span>Numbers count the open risks in each square.</span> <span>Pale squares have none.</span></td></tr>' +
+      // The caption spans the whole row, padded past the row labels so it centers on the squares;
+      // on a phone the padding goes, so the first sentence fits on one line
+      '<tr><td colspan="6" class="hm-caption"><span>Numbers count the open risks in each square.</span> <span>Pale squares have none.</span></td></tr>' +
       "</tbody></table>";
     return html;
   }
@@ -924,7 +944,7 @@
     ".hm-empty.hm-critical{background:#f6d6d6}.hm-empty.hm-high{background:#fde4cc}.hm-empty.hm-medium{background:#fef2c7}.hm-empty.hm-low{background:#dbefdc}",
     ".hm-axis-title{font-family:system-ui,sans-serif;font-size:.75rem;font-weight:600;color:#1d2433;text-align:left;padding:0 0 .25rem}.hm-axis-title span{display:block;font-weight:400;color:#656d7d}.hm-axis-x{text-align:center;padding:.5rem 0 0}.hm-axis-y{white-space:nowrap}",
     ".hm-count{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#fff;color:#1d2433;box-shadow:0 0 0 1px rgba(29,36,51,.2);font-weight:600;font-size:.875rem}",
-    ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;vertical-align:top;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.875rem;color:#4a5468;text-align:center}.heatmap td.hm-caption{padding-top:.75rem}.hm-caption span{display:block}",
+    ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;vertical-align:top;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.875rem;color:#4a5468;text-align:center}.heatmap td.hm-caption{padding-top:.75rem;padding-left:20%}.hm-caption span{display:block}",
     ".visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
     ".rep-kicker{font-family:system-ui,sans-serif;font-size:.875rem;font-weight:500;color:#c62828;margin:0 0 .5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-org{font-size:1.125rem;margin:0 0 1.5rem;color:#4a5468}.rep-sector{display:block;font-size:1rem}",
     ".rep-meta-list{display:flex;flex-wrap:wrap;gap:2.5rem;font-family:system-ui,sans-serif;margin:0;padding-top:1rem;border-top:1px solid #e2ded5}.rep-meta-list dt{font-size:.75rem;color:#656d7d;margin-bottom:.25rem}.rep-meta-list dd{margin:0;font-weight:500}",
@@ -935,7 +955,7 @@
     ".rep-small{font-size:.75rem}.rep-top th:nth-child(1){width:4%}.rep-top th:nth-child(2){width:25%}.rep-top th:nth-child(3){width:10%}.rep-top th:nth-child(5){width:15%}.rep-top td:nth-child(6){white-space:nowrap}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.625rem}.nw{white-space:nowrap}",
     ".rep-screen-only{display:none}@media screen{.rep-print-only{display:none!important}.rep-screen-only{display:block}}" +
     // Phones: the two tables scroll sideways inside the page instead of squeezing their columns (same as styles.css)
-    "@media screen and (max-width:640px){body{margin:1.25rem auto;padding:0 1rem}.rep-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rep-sign{grid-template-columns:1fr}.rep-scroll{overflow-x:auto}.rep-top{min-width:40rem}.rep-small{min-width:36rem}}" +
+    "@media screen and (max-width:640px){body{margin:1.25rem auto;padding:0 1rem}.rep-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rep-sign{grid-template-columns:1fr}.rep-scroll{overflow-x:auto}.heatmap td.hm-caption{padding-left:0}.hm-axis-word{display:block}.hm-col-axis{width:24%}.hm-col{width:15.2%}.rep-top{min-width:40rem}.rep-small{min-width:36rem}}" +
     "@media print{@page{margin:16mm 16mm 20mm}body{margin:0;padding:0;max-width:none}p{orphans:3;widows:3}.rep-newpage{break-before:page}h2{margin:1.75rem 0 .75rem}th,td{padding-top:.375rem;padding-bottom:.375rem}.rep-heat .heatmap{width:72%;margin:0 auto}.rep-heat .hm-cell{height:2.25rem}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
   ].join("");
 

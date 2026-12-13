@@ -37,6 +37,13 @@ Guidance for Claude Code when working in this repository. For where the work sta
 - `app/_headers` removes Cloudflare's default `Access-Control-Allow-Origin: *`. Cloudflare's `Report-To`/`NEL` headers can't be removed on a `pages.dev` address (tested December 7, 2026); `how.html#security` tells users about them. Test results and scripts are in `docs/testing/` (local only). Issue forms live in `.github/ISSUE_TEMPLATE/`.
 - The README's Terms of Use section and the plain-text `TERMS-OF-USE` file (for the release package, beside `LICENSE` and `NOTICE`) are word-for-word copies of `app/how.html#terms`; the README's top table, Board report picture and section list (Why it exists, What it does, Works on any device, Framework mappings, Privacy, Search engines and AI crawlers, Security, Using the app, Download the app, Running it locally, Project structure, How it was built, Tools used, Limitations, Terms of Use, License) follow the Nonprofit Policy Builder README. In the Contents line, write the spaces inside each link as `&nbsp;` so no section name breaks across two lines; the tab names in the "What it does" table ("1.&nbsp;Organization") are written the same way. When the terms change, update all three. When the report's look changes, retake `assets/board-report.png` and `assets/board-report-full-page.png` with the sample loaded: the Board report tab without its instructions (only the three buttons and the report), 1280px window, device scale 2; the first ends after the second Top risks row, the second is the whole report, then scaled down to 1208px wide (the width of the Policy Builder's `app-full-page.png`). The script is `docs/readme_screenshots.js` (local only). After a retake, raise the `?v=` number on both picture addresses in the README (now `?v=2`), or browsers and GitHub keep showing the old picture.
 
+## Releases
+
+- The version number is in three places: the footer in `app/index.html` ("Version 1.1.0"), the README's top table (and its download example), and `package.json`. Change all three, run the tests, commit and push.
+- Build the zip from that commit: `python docs/release/build_release_zip.py <version> docs/release` (local only). It puts `LICENSE`, `NOTICE` and `TERMS-OF-USE` at the top, then `app/`, with fixed dates, so building again gives the same SHA-256 hash.
+- Write the notes in `docs/release/release-notes-<version>.md`, laid out like the last ones (download steps, the hash and how to check it, what's new in plain words), then `gh release create v<version> <zip> --target <commit> --notes-file <notes> --latest`. Download the zip back and check its hash matches.
+- The live site does not update itself: the user uploads `app/` to Cloudflare Pages by hand.
+
 ## Data model
 
 ```js

@@ -435,7 +435,7 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .register { width: 100%; border-collapse: collapse; font-size: .875rem; min-width: 1060px; }
 .register th, .register td { padding: .75rem .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .register tbody tr:last-child > * { border-bottom: none; }
-.register thead th { font-size: .875rem; font-weight: 500; color: var(--ink-muted); background: var(--raised); }
+.register thead th { font-size: .875rem; font-weight: 500; color: var(--ink-soft); background: var(--raised); }
 .th-sub { display: block; font-size: .75rem; font-weight: 400; margin-top: .125rem; } /* plain-English line under a column name */
 .register tbody th { font-weight: 600; min-width: 200px; }
 .register tbody tr:hover { background: color-mix(in srgb, var(--raised) 50%, transparent); }

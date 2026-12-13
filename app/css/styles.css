@@ -178,6 +178,13 @@ main.shell { padding-top: 2.5rem; padding-bottom: 3rem; }
 .get-started a { color: var(--accent); text-underline-offset: 3px; }
 .section-head h2 { font-size: 1.375rem; font-weight: 400; margin-bottom: .75rem; }
 .section-head p { color: var(--ink-muted); font-size: .875rem; margin: -.5rem 0 1rem; }
+/* Phones: the heading and its line stay together, and "Clear all data on every tab" goes under the line */
+@media (max-width: 640px) {
+  .section-head { display: flex; flex-direction: column; align-items: flex-start; }
+  .section-head-row { display: contents; }
+  .section-head p { margin-bottom: .5rem; }
+  .section-head-row .btn-link { order: 1; margin-bottom: 1rem; }
+}
 
 /* Cards & forms ------------------------------------------------------- */
 .card {

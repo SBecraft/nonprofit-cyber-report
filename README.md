@@ -6,7 +6,7 @@
   <tr>
     <td><strong>Live site</strong></td>
     <td><a href="https://nonprofit-cyber-report.pages.dev">nonprofit-cyber-report.pages.dev</a></td>
-    <td rowspan="4" valign="middle" align="center"><a href="#terms-of-use">Terms of Use</a></td>
+    <td rowspan="4" valign="middle" align="center"><a href="TERMS-OF-USE">Terms of Use</a></td>
   </tr>
   <tr><td><strong>Version</strong></td><td>1.0.0</td></tr>
   <tr><td><strong>Download</strong></td><td><a href="#download-the-app">Get the app</a></td></tr>

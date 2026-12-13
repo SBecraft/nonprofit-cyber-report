@@ -176,13 +176,24 @@
 
   const orgFields = { "org-name": "name", "org-sector": "sector", "org-period": "reportingPeriod" };
 
+  // A box with the cursor in it is left alone, so typing never jumps, unless it no longer matches the
+  // assessment: Load sample, Clear, Import or Enter my organization's details can replace everything while
+  // the cursor is still in a box (Safari keeps it there when a button is tapped; "+ Add another person"
+  // puts it in the new row), and the screen must then show the new details, not the old ones.
   function renderOrg() {
     Object.keys(orgFields).forEach(function (id) {
-      const el = $(id);
-      if (document.activeElement !== el) el.value = state.organization[orgFields[id]] || "";
+      const el = $(id), value = state.organization[orgFields[id]] || "";
+      if (document.activeElement !== el || el.value !== value) el.value = value;
     });
-    // Rebuilding the rows while someone types in one would lose their place.
-    if (!$("preparers").contains(document.activeElement)) renderPreparers();
+    if (!$("preparers").contains(document.activeElement) || !preparersMatchState()) renderPreparers();
+  }
+
+  function preparersMatchState() {
+    const rows = $("preparers").querySelectorAll(".preparer-row"), list = preparerList();
+    return rows.length === list.length && Array.prototype.every.call(rows, function (row, i) {
+      return row.querySelector('[data-field="name"]').value === (list[i].name || "") &&
+        row.querySelector('[data-field="title"]').value === (list[i].title || "");
+    });
   }
 
   // "Prepared by": one row per person (name; title and department). Built with

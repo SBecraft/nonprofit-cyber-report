@@ -731,6 +731,9 @@
     ["Global Cyber Alliance Cybersecurity Toolkit", "https://gcatoolkit.org", "Free step-by-step guides and tools for small organizations."]
   ];
 
+  // Shown above the two report tables on phones only (they scroll sideways there); never printed
+  const SCROLL_HINT = '<p class="scroll-hint scroll-hint-phone">Scroll sideways to see all the columns</p>';
+
   function reportHtml() {
     secCount = 0;
     const org = state.organization;
@@ -804,7 +807,7 @@
         (topRows ? "<p>" + (open.length > summary.top.length
             ? "The " + summary.top.length + " most serious of the " + open.length + " open risks. Every risk is listed in the appendix."
             : "Every open risk, most serious first. The appendix also lists any that are fixed.") + "</p>" : "") +
-        (topRows ? '<div class="rep-scroll"><table class="rep-table rep-top"><thead><tr><th>#</th><th>Problem</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table></div>"
+        (topRows ? SCROLL_HINT + '<div class="rep-scroll"><table class="rep-table rep-top"><thead><tr><th>#</th><th>Problem</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table></div>"
                  : "<p>No open risks.</p>") +
       "</section>" +
 
@@ -845,7 +848,7 @@
         "</dl></section>" +
 
       '<section class="rep-appendix"><h2>Appendix: full risk register &amp; framework mapping</h2>' +
-        '<div class="rep-scroll"><table class="rep-table rep-small"><thead><tr><th>Problem</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8.1</th></tr></thead><tbody>' +
+        SCROLL_HINT + '<div class="rep-scroll"><table class="rep-table rep-small"><thead><tr><th>Problem</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8.1</th></tr></thead><tbody>' +
         (appendix || '<tr><td colspan="6">No risks recorded.</td></tr>') + "</tbody></table></div>" +
         '<p class="rep-note">Scoring: likelihood (1&ndash;5) &times; impact (1&ndash;5). Critical is 20&ndash;25, High 12&ndash;19, Medium 6&ndash;11 and Low 1&ndash;5. ' +
         "In the Status column, <strong>Mitigated</strong> means fixed, and <strong>Accepted</strong> means the organization has chosen to live with the risk for now. " +
@@ -946,6 +949,7 @@
     ".hm-count{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#fff;color:#1d2433;box-shadow:0 0 0 1px rgba(29,36,51,.2);font-weight:600;font-size:.875rem}",
     ".hm-axis{font-size:.75rem;font-weight:400;color:#656d7d;text-align:right;padding-right:.5rem;vertical-align:middle}.hm-x{text-align:center;vertical-align:top;padding:.25rem 0 0}.hm-caption{font-family:system-ui,sans-serif;font-size:.875rem;color:#4a5468;text-align:center}.heatmap td.hm-caption{padding-top:.75rem;padding-left:20%}.hm-caption span{display:block}",
     ".visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
+    ".scroll-hint{display:none;margin:0 0 .5rem;font-family:system-ui,sans-serif;font-size:.875rem;color:#656d7d;text-align:right}",
     ".rep-kicker{font-family:system-ui,sans-serif;font-size:.875rem;font-weight:500;color:#c62828;margin:0 0 .5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-org{font-size:1.125rem;margin:0 0 1.5rem;color:#4a5468}.rep-sector{display:block;font-size:1rem}",
     ".rep-meta-list{display:flex;flex-wrap:wrap;gap:2.5rem;font-family:system-ui,sans-serif;margin:0;padding-top:1rem;border-top:1px solid #e2ded5}.rep-meta-list dt{font-size:.75rem;color:#656d7d;margin-bottom:.25rem}.rep-meta-list dd{margin:0;font-weight:500}",
     ".rep-posture{display:flex;gap:1rem;align-items:center;font-family:system-ui,sans-serif;font-weight:500;margin:1rem 0}.rep-posture-note{font-family:system-ui,sans-serif;font-size:.875rem;color:#4a5468;margin:-.5rem 0 1rem}.rep-meta{display:block;color:#4a5468;font-size:.875rem;font-family:system-ui,sans-serif;margin-top:.125rem}",
@@ -955,7 +959,7 @@
     ".rep-small{font-size:.75rem}.rep-top th:nth-child(1){width:4%}.rep-top th:nth-child(2){width:25%}.rep-top th:nth-child(3){width:10%}.rep-top th:nth-child(5){width:15%}.rep-top td:nth-child(6){white-space:nowrap}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.625rem}.nw{white-space:nowrap}",
     ".rep-screen-only{display:none}@media screen{.rep-print-only{display:none!important}.rep-screen-only{display:block}}" +
     // Phones: the two tables scroll sideways inside the page instead of squeezing their columns (same as styles.css)
-    "@media screen and (max-width:640px){body{margin:1.25rem auto;padding:0 1rem}.rep-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rep-sign{grid-template-columns:1fr}.rep-scroll{overflow-x:auto}.heatmap td.hm-caption{padding-left:0}.hm-axis-word{display:block}.hm-col-axis{width:24%}.hm-col{width:15.2%}.rep-top{min-width:40rem}.rep-small{min-width:36rem}}" +
+    "@media screen and (max-width:640px){body{margin:1.25rem auto;padding:0 1rem}.rep-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rep-sign{grid-template-columns:1fr}.rep-scroll{overflow-x:auto}.scroll-hint{display:block}.heatmap td.hm-caption{padding-left:0}.hm-axis-word{display:block}.hm-col-axis{width:24%}.hm-col{width:15.2%}.rep-top{min-width:40rem}.rep-small{min-width:36rem}}" +
     "@media print{@page{margin:16mm 16mm 20mm}body{margin:0;padding:0;max-width:none}p{orphans:3;widows:3}.rep-newpage{break-before:page}h2{margin:1.75rem 0 .75rem}th,td{padding-top:.375rem;padding-bottom:.375rem}.rep-heat .heatmap{width:72%;margin:0 auto}.rep-heat .hm-cell{height:2.25rem}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
   ].join("");
 

@@ -691,6 +691,12 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
     @bottom-left { content: "Board Risk Report \00B7  Confidential"; font: 8pt system-ui, "Segoe UI", sans-serif; color: #656d7d; }
     @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt system-ui, "Segoe UI", sans-serif; color: #656d7d; }
   }
+  /* Paper is white: printing from dark mode uses the light colors (the help page uses these variables; the report has its own) */
+  :root {
+    --ink: #1d2433; --ink-soft: #4a5468; --ink-muted: #656d7d;
+    --paper: #f7f5f0; --surface: #ffffff; --raised: #f1eee7; --line: #e2ded5; --line-strong: #cfcabf;
+    --warn: #9a5b10; --accent: #1f3a5f; --accent-hover: #172d4a; --accent-ink: #ffffff; --focus: #1f3a5f;
+  }
   body:has(.report) { page: report; } /* the whole page, not just the report, or Chrome adds a blank page before and after it; the help page has no report, so it keeps the browser's own header and footer */
   body { background: #fff; }
   .no-print, .app-header, .tabs, .app-footer { display: none !important; }

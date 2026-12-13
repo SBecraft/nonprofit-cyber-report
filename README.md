@@ -40,11 +40,11 @@ You work through five tabs, in order:
 
 | Tab | What you do |
 |---|---|
-| **1. Organization** | Enter the organization's name, its sector (choose a type of nonprofit or type your own), the people preparing the report and the reporting period. Or load the sample nonprofit to see how it works |
-| **2. Assess** | Tick the security problems that apply, from a checklist of 14 common nonprofit problems grouped under plain headings, and add your own for anything not listed |
-| **3. Risk register** | Adjust each problem's likelihood and impact, and give it an owner, a due date and a status (Open, In progress, Accepted or Mitigated) |
-| **4. Dashboard** | See the overall cyber risk level and why, every open risk most serious first with any gaps (no owner, no due date, past due), and a 5×5 heat map |
-| **5. Board report** | Print it, save it as a PDF, or download it as a single web page |
+| **1.&nbsp;Organization** | Enter the organization's name, its sector (choose a type of nonprofit or type your own), the people preparing the report and the reporting period. Or load the sample nonprofit to see how it works |
+| **2.&nbsp;Assess** | Tick the security problems that apply, from a checklist of 14 common nonprofit problems grouped under plain headings, and add your own for anything not listed |
+| **3.&nbsp;Risk&nbsp;register** | Adjust each problem's likelihood and impact, and give it an owner, a due date and a status (Open, In progress, Accepted or Mitigated) |
+| **4.&nbsp;Dashboard** | See the overall cyber risk level and why, every open risk most serious first with any gaps (no owner, no due date, past due), and a 5×5 heat map |
+| **5.&nbsp;Board&nbsp;report** | Print it, save it as a PDF, or download it as a single web page |
 
 **Every problem comes pre-written in plain English:** what it means for the organization (donors, money, mission, reputation), a question a director could ask management word for word, a budget-aware recommendation with an estimated cost and time to put in place, and its links to two security standards.
 

@@ -439,7 +439,11 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 @media (prefers-color-scheme: dark) {
   .is-scrolled .register > * > tr > :first-child::after { background: linear-gradient(to right, rgba(0, 0, 0, .5), transparent); }
 }
-@media (max-width: 640px) { .register > * > tr > :first-child { position: static; } }
+@media (max-width: 640px) {
+  .register > * > tr > :first-child { position: static; }
+  /* no fixed column on phones, so no edge shadow either: without a sticky cell to sit on, it drew a stray dark bar across the table */
+  .is-scrolled .register > * > tr > :first-child::after { display: none; }
+}
 /* One 8px step between the parts under an issue title: badge, score, status words, Why it matters */
 .reg-title { display: block; margin-bottom: .5rem; }
 .reg-score { display: block; font-size: .75rem; color: var(--ink-muted); font-weight: 400; margin-top: .5rem; }

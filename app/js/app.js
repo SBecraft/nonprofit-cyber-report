@@ -152,14 +152,16 @@
 
   // Today's date as YYYY-MM-DD in the user's own time zone. (toISOString() uses UTC,
   // which gave tomorrow's date in the evening in US time zones.)
-  // Dates people read are written "Dec 15, 2026": plain for non-IT readers, and the same on every tab
-  // and in the report. Stored dates and file names stay YYYY-MM-DD. Built by hand, not with
+  // Dates people read are written "Dec 15, 2026" on the tabs: plain for non-IT readers.
+  // Stored dates and file names stay YYYY-MM-DD. Built by hand, not with
   // toLocaleDateString, so the text is the same on every computer.
+  // The board report spells the month out ("December 15, 2026", the user's choice): it is a formal paper.
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  function plainDate(iso) {
+  const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function plainDate(iso, long) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
     if (!m || Number(m[2]) < 1 || Number(m[2]) > 12) return String(iso || "");
-    return MONTHS[Number(m[2]) - 1] + " " + Number(m[3]) + ", " + m[1];
+    return (long ? MONTHS_LONG : MONTHS)[Number(m[2]) - 1] + " " + Number(m[3]) + ", " + m[1];
   }
 
   function todayIso() {
@@ -756,7 +758,7 @@
         return "<li><strong>" + esc(r.title) + ".</strong> " + esc(r.recommendation || "Management will propose how to fix this.") +
           ' <span class="rep-meta">Estimated cost: ' + esc(costText(r.cost)) + ". " +
           "Time to put in place: " + esc((r.effort || "to be estimated").toLowerCase()) + "." +
-          (r.targetDate ? ' Due <span class="nw">' + esc(plainDate(r.targetDate)) + "</span>." : " <strong>No due date set.</strong>") + "</span></li>";
+          (r.targetDate ? ' Due <span class="nw">' + esc(plainDate(r.targetDate, true)) + "</span>." : " <strong>No due date set.</strong>") + "</span></li>";
       }).join("");
 
     const questions = open.filter(function (r) { return r.boardQuestion; }).slice(0, 6)
@@ -782,7 +784,7 @@
         '<dl class="rep-meta-list">' +
           "<div><dt>Reporting period</dt><dd>" + esc(org.reportingPeriod || "—") + "</dd></div>" +
           "<div><dt>Prepared by</dt><dd>" + (preparedBy || "—") + "</dd></div>" +
-          "<div><dt>Date generated</dt><dd>" + esc(plainDate(todayIso())) + "</dd></div>" +
+          "<div><dt>Date generated</dt><dd>" + esc(plainDate(todayIso(), true)) + "</dd></div>" +
         "</dl>" +
       "</header>" +
 

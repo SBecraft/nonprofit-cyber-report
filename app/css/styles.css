@@ -586,6 +586,13 @@ details.before-start summary:focus-visible { outline: 2px solid var(--accent); o
 .rep-table th, .rep-table td { border-bottom: 1px solid #e2ded5; padding: .5rem .75rem .5rem 0; text-align: left; vertical-align: top; }
 .rep-table thead th { font-size: .75rem; font-weight: 500; color: #656d7d; border-bottom-color: #1d2433; }
 .rep-small { font-size: .75rem; }
+/* Phones: the Top risks and appendix tables scroll sideways inside the white sheet instead of spilling past it
+   (screen only: a scrolling box would not break across printed pages; REPORT_CSS has the same rule) */
+@media screen and (max-width: 640px) {
+  .rep-scroll { overflow-x: auto; }
+  .rep-top { min-width: 40rem; }
+  .rep-small { min-width: 36rem; }
+}
 /* Top risks: room for the problem's name so it wraps less; "In progress" stays on one line */
 .rep-top th:nth-child(1) { width: 4%; } .rep-top th:nth-child(2) { width: 25%; } .rep-top th:nth-child(3) { width: 10%; }
 .rep-top th:nth-child(5) { width: 15%; } .rep-top td:nth-child(6) { white-space: nowrap; }

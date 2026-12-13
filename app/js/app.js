@@ -784,7 +784,7 @@
         (topRows ? "<p>" + (open.length > summary.top.length
             ? "The " + summary.top.length + " most serious of the " + open.length + " open risks. Every risk is listed in the appendix."
             : "Every open risk, most serious first. The appendix also lists any that are fixed.") + "</p>" : "") +
-        (topRows ? '<table class="rep-table rep-top"><thead><tr><th>#</th><th>Problem</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table>"
+        (topRows ? '<div class="rep-scroll"><table class="rep-table rep-top"><thead><tr><th>#</th><th>Problem</th><th>Rating</th><th>What it means for us</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + topRows + "</tbody></table></div>"
                  : "<p>No open risks.</p>") +
       "</section>" +
 
@@ -825,8 +825,8 @@
         "</dl></section>" +
 
       '<section class="rep-appendix"><h2>Appendix: full risk register &amp; framework mapping</h2>' +
-        '<table class="rep-table rep-small"><thead><tr><th>Problem</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8.1</th></tr></thead><tbody>' +
-        (appendix || '<tr><td colspan="6">No risks recorded.</td></tr>') + "</tbody></table>" +
+        '<div class="rep-scroll"><table class="rep-table rep-small"><thead><tr><th>Problem</th><th class="rep-lxi">Likelihood<br>&times;<br>Impact</th><th>Rating</th><th>Status</th><th>NIST CSF 2.0</th><th>CIS v8.1</th></tr></thead><tbody>' +
+        (appendix || '<tr><td colspan="6">No risks recorded.</td></tr>') + "</tbody></table></div>" +
         '<p class="rep-note">Scoring: likelihood (1&ndash;5) &times; impact (1&ndash;5). Critical is 20&ndash;25, High 12&ndash;19, Medium 6&ndash;11 and Low 1&ndash;5. ' +
         "In the Status column, <strong>Mitigated</strong> means fixed, and <strong>Accepted</strong> means the organization has chosen to live with the risk for now. " +
         "Ratings are indicative, based on management self-assessment, and are not an audit opinion.</p>" +
@@ -934,12 +934,15 @@
     ".rep-sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;font-family:system-ui,sans-serif;margin:1rem 0 0}.rep-sign dt{font-size:.75rem;color:#656d7d;margin-bottom:1.75rem}.rep-sign dd{margin:0}.rep-sign .fill{display:block;min-width:0;width:100%}",
     ".rep-small{font-size:.75rem}.rep-top th:nth-child(1){width:4%}.rep-top th:nth-child(2){width:25%}.rep-top th:nth-child(3){width:10%}.rep-top th:nth-child(5){width:15%}.rep-top td:nth-child(6){white-space:nowrap}th.rep-lxi{line-height:1.3}.rep-note{font-size:.75rem;color:#656d7d;font-family:system-ui,sans-serif;margin-top:1rem}li{margin-bottom:.625rem}.nw{white-space:nowrap}",
     ".rep-screen-only{display:none}@media screen{.rep-print-only{display:none!important}.rep-screen-only{display:block}}" +
+    // Phones: the two tables scroll sideways inside the page instead of squeezing their columns (same as styles.css)
+    "@media screen and (max-width:640px){body{margin:1.25rem auto;padding:0 1rem}.rep-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rep-sign{grid-template-columns:1fr}.rep-scroll{overflow-x:auto}.rep-top{min-width:40rem}.rep-small{min-width:36rem}}" +
     "@media print{@page{margin:16mm 16mm 20mm}body{margin:0;padding:0;max-width:none}p{orphans:3;widows:3}.rep-newpage{break-before:page}h2{margin:1.75rem 0 .75rem}th,td{padding-top:.375rem;padding-bottom:.375rem}.rep-heat .heatmap{width:72%;margin:0 auto}.rep-heat .hm-cell{height:2.25rem}.badge,.dot,.hm-cell,.hm-count{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-avoid-break,tr,li{break-inside:avoid}h2,h2+p{break-after:avoid}.rep-appendix{break-before:page}}"
   ].join("");
 
   $("btn-download-report").addEventListener("click", function () {
     const title = "Board Risk Report - " + (state.organization.name || "Organization");
     const doc = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" + // phones show it at their own width
       "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">" +
       "<title>" + esc(title) + "</title><style>" + REPORT_CSS +
       // The printed footer (see footerText); filling a header slot too makes Chrome and Edge leave out their own.
